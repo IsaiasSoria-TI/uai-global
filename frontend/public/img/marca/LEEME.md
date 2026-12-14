@@ -1,8 +1,6 @@
 # Logo de la universidad
 
-Copie aquí el logo con el nombre **`logo.png`** (en minúsculas).
+- `logo.png`: letras oscuras, para fondos claros.
+- `logo-claro.png`: letras blancas, para la cabecera y el panel azul.
 
-- Fondo transparente, de preferencia en versión clara: se muestra sobre azul oscuro.
-- Alto recomendado: 160 px o más.
-
-La cabecera y la pantalla de inicio de sesión lo muestran solas. Mientras no exista, se ve un recuadro «Logo».
+Ambos con fondo transparente. Al reemplazar el logo, actualice los dos.
