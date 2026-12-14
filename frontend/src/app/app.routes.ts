@@ -33,20 +33,24 @@ export const routes: Routes = [
           { path: '', pathMatch: 'full', redirectTo: 'convocatorias' },
           {
             path: 'convocatorias',
+            title: 'Convocatorias',
             loadComponent: () =>
               import('./features/estudiante/convocatorias/convocatorias').then((m) => m.Convocatorias),
           },
           {
             path: 'convocatorias/:id',
+            title: 'Detalle de convocatoria',
             loadComponent: () => import('./features/estudiante/detalle/detalle').then((m) => m.Detalle),
           },
           {
             path: 'calculadora',
+            title: 'Calculadora',
             loadComponent: () =>
               import('./features/estudiante/calculadora/calculadora').then((m) => m.Calculadora),
           },
           {
             path: 'expediente',
+            title: 'Mi expediente',
             loadComponent: () =>
               import('./features/estudiante/expediente/expediente').then((m) => m.Expediente),
           },

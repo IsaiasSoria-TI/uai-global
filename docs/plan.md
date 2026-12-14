@@ -9,7 +9,7 @@ Requisitos del reto: (1) convocatorias y cronogramas con alertas de fechas, vaca
 - [x] Fase 1B: solo login (sin registro ni perfil), bloqueo y sesión expirada
 - [x] Fase 2: datos y API
 - [x] Fase 3: catálogo, alertas y comparador
-- [ ] Fase 4: detalle y calculadora
+- [x] Fase 4: detalle y calculadora
 - [ ] Fase 6: postulación, documentos y formatos
 - [ ] Fase 5: administración
 - [ ] Fase 7: acabado, README y pruebas de recorrido
