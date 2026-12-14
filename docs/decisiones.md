@@ -35,9 +35,19 @@
 - Una convocatoria se crea como borrador. Para publicarla necesita al menos una carrera, un cierre vigente y un convenio activo. Una cerrada se puede volver a publicar.
 - Solo se eliminan borradores sin postulaciones. La copia nace como borrador, sin postulaciones ni formatos.
 - No se pueden bajar las vacantes por debajo de las postulaciones ya aceptadas.
-- El convenio se edita junto con su universidad, su imagen (solo enlace) y los costos del destino. Si la universidad ya existe (mismo nombre y país) se reutiliza y sus datos cambian para todos sus convenios. Los convenios no se eliminan: se marcan como inactivos.
+- El convenio se edita junto con su universidad, su imagen y los costos del destino. Si la universidad ya existe (mismo nombre y país) se reutiliza y sus datos cambian para todos sus convenios. Los convenios no se eliminan: se marcan como inactivos.
 - Una carrera usada por un estudiante o una convocatoria no se puede eliminar.
 - Reportes: solo cuentan las postulaciones enviadas. La tasa es el porcentaje de estudiantes activos con al menos una.
+
+## Imágenes de los destinos
+- El administrador sube la foto desde el formulario del convenio o pega un enlace. Es de la universidad: la comparten todos sus convenios.
+- Se guarda en la base (`imagen_universidad`, hasta 2 MB) y no en Storage: no necesita la clave de servicio y funciona igual en local y en Vercel. Va en su propia tabla para que los listados no la carguen.
+- El navegador la reduce a 1280 px y la convierte a JPEG antes de enviarla; así pesa poco y pierde los metadatos (por ejemplo, la ubicación). El backend solo acepta JPEG y lo comprueba por su contenido.
+- Se ve sin iniciar sesión, porque la etiqueta `<img>` no puede enviar el token. Solo el administrador la sube.
+
+## Inicio de sesión
+- Una sola columna centrada sobre fondo blanco: logo grande, título y formulario, sin tarjeta ni panel lateral.
+- «Olvidé mi contraseña» se ve junto a la etiqueta, pero con el teclado se llega después del campo.
 
 ## Acabado (Fase 7)
 - Los textos de PrimeNG que leen los lectores de pantalla están en español (`app.config.ts`). Los diálogos necesitan `closeAriaLabel`.

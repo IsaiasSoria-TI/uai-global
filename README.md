@@ -37,7 +37,8 @@ En Supabase, abra **SQL Editor** y ejecute, en este orden:
 | `01_tablas.sql` | `01_tablas.sql` |
 | `02_datos_prueba.sql` | `03_diseno_portal.sql` |
 | `03_diseno_portal.sql` | `05_datos_base.sql` |
-| `04_datos_prueba_diseno.sql` | |
+| `04_datos_prueba_diseno.sql` | `06_imagenes.sql` |
+| `06_imagenes.sql` | |
 
 `05_datos_base.sql` crea solo los roles y las sedes. No crea cuentas: en producción hay que cargar el primer administrador aparte.
 
@@ -118,7 +119,7 @@ Guía para Supabase y Vercel, con las variables necesarias: [docs/despliegue.md]
 
 ## API
 
-Todas las rutas, salvo el inicio de sesión, exigen el token (`Authorization: Bearer …`). Los errores responden con `{ fecha, estado, mensaje, errores }`.
+Todas las rutas, salvo el inicio de sesión y las imágenes de los destinos, exigen el token (`Authorization: Bearer …`). Los errores responden con `{ fecha, estado, mensaje, errores }`.
 
 | Ruta                                   | Métodos                | Acceso     | Uso |
 |----------------------------------------|------------------------|------------|-----|
@@ -135,6 +136,8 @@ Todas las rutas, salvo el inicio de sesión, exigen el token (`Authorization: Be
 | `/api/admin/convocatorias/{id}/publicar`, `/cerrar`, `/duplicar` | POST | ADMIN | Acciones |
 | `/api/admin/convocatorias/{id}/formatos`, `/api/admin/formatos/{id}` | POST, DELETE | ADMIN | Formatos |
 | `/api/admin/convenios`, `/{id}`        | GET, POST, PUT         | ADMIN      | Convenios, universidad y costos |
+| `/api/admin/convenios/{id}/imagen`     | POST                   | ADMIN      | Subir la imagen del destino |
+| `/api/imagenes/universidades/{id}`     | GET                    | Público    | Ver la imagen subida |
 | `/api/admin/carreras`, `/{id}`         | GET, POST, DELETE      | ADMIN      | Carreras |
 | `/api/admin/postulaciones`, `/{id}/estado`, `/{id}/documentos/{documentoId}/archivo` | GET, PUT, GET | ADMIN | Revisión |
 | `/api/admin/reportes`, `/indicadores`  | GET                    | ADMIN      | Reportes y panel |
@@ -181,6 +184,6 @@ Para probar, use los usuarios de prueba.
 
 ## Problemas frecuentes
 
-- **`Schema validation` al arrancar:** falta ejecutar `01_tablas.sql` o `03_diseno_portal.sql`.
+- **`Schema validation` al arrancar:** falta ejecutar `01_tablas.sql`, `03_diseno_portal.sql` o `06_imagenes.sql`.
 - **Maven no puede borrar `target` o `pnpm` falla con archivos bloqueados:** ocurre con el proyecto dentro de OneDrive. Pause la sincronización o mueva la carpeta, por ejemplo a `C:\dev\uai-global`.
 - **`node` o `pnpm` no se reconocen:** cierre y vuelva a abrir el editor para actualizar el `PATH`.

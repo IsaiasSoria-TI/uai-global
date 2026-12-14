@@ -4,9 +4,13 @@ import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -38,6 +42,9 @@ import pe.edu.uai.global.auth.UsuarioRepository;
 import pe.edu.uai.global.config.AppConfig;
 import pe.edu.uai.global.config.JwtProperties;
 import pe.edu.uai.global.convenio.Convenio;
+import pe.edu.uai.global.convenio.ConvenioController;
+import pe.edu.uai.global.convenio.ConvenioService;
+import pe.edu.uai.global.convenio.ImagenController;
 import pe.edu.uai.global.convenio.Universidad;
 import pe.edu.uai.global.convocatoria.Convocatoria;
 import pe.edu.uai.global.convocatoria.ConvocatoriaController;
@@ -49,7 +56,8 @@ import pe.edu.uai.global.security.SecurityConfig;
 import pe.edu.uai.global.security.UsuarioDetailsService;
 
 /** Login, listado y permisos, con los repositorios simulados (no necesita base de datos). */
-@WebMvcTest(controllers = { AuthController.class, ConvocatoriaController.class },
+@WebMvcTest(controllers = { AuthController.class, ConvocatoriaController.class, ConvenioController.class,
+        ImagenController.class },
         properties = "app.jwt.secret=clave-solo-para-pruebas-automaticas-0123456789")
 @Import({ SecurityConfig.class, AppConfig.class, JwtService.class, UsuarioDetailsService.class,
         AuthService.class, ConvocatoriaService.class, pe.edu.uai.global.costo.CostoService.class,
@@ -77,6 +85,9 @@ class LoginYConvocatoriasTest {
 
     @MockitoBean
     private pe.edu.uai.global.costo.CostoDestinoRepository costosDestino;
+
+    @MockitoBean
+    private ConvenioService convenios;
 
     @BeforeEach
     void usuarioDePrueba() {
@@ -148,6 +159,22 @@ class LoginYConvocatoriasTest {
     void estudianteNoAccedeARutasDeAdministracion() throws Exception {
         mvc.perform(get("/api/admin/reportes").header(HttpHeaders.AUTHORIZATION, "Bearer " + token()))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void lasImagenesSeVenSinSesionPeroSoloElAdministradorLasSube() throws Exception {
+        when(convenios.imagen(7L)).thenReturn(new byte[] { 1, 2, 3 });
+        mvc.perform(get("/api/imagenes/universidades/7"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.IMAGE_JPEG))
+                .andExpect(content().bytes(new byte[] { 1, 2, 3 }));
+
+        mvc.perform(multipart("/api/admin/convenios/1/imagen").file("archivo", new byte[] { 1 }))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(multipart("/api/admin/convenios/1/imagen").file("archivo", new byte[] { 1 })
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + token()))
+                .andExpect(status().isForbidden());
+        verify(convenios, never()).subirImagen(any(), any());
     }
 
     @Test

@@ -204,28 +204,68 @@
       <input pInputText id="clima" formControlName="clima" maxlength="120" />
     </div>
     <div class="flex flex-col gap-1 sm:col-span-2">
-      <label for="imagen" class="text-sm font-semibold">Imagen (enlace)</label>
-      <input
-        pInputText
-        id="imagen"
-        type="url"
-        formControlName="imagenUrl"
-        [attr.aria-invalid]="invalido('imagenUrl')"
-        [attr.aria-describedby]="invalido('imagenUrl') ? 'error-imagenUrl' : null"
-        maxlength="500"
-        placeholder="https://…"
-      />
-      @if (invalido('imagenUrl')) {
-        <small id="error-imagenUrl" class="text-red-700"
-          >Debe ser un enlace http:// o https://</small
-        >
-      }
-      <img
-        [src]="vistaPrevia() || 'img/campus.svg'"
-        alt="Vista previa de la imagen"
-        (error)="imagenFallida($event)"
-        class="mt-1 h-28 w-44 rounded-lg object-cover"
-      />
+      <span id="titulo-imagen" class="text-sm font-semibold">Imagen del destino</span>
+      <div
+        role="group"
+        aria-labelledby="titulo-imagen"
+        class="flex flex-col gap-3 sm:flex-row sm:items-start"
+      >
+        <img
+          [src]="vistaPrevia() || 'img/campus.svg'"
+          alt="Vista previa de la imagen"
+          (error)="imagenFallida($event)"
+          class="h-28 w-44 shrink-0 rounded-lg object-cover"
+        />
+        <div class="flex min-w-0 flex-1 flex-col gap-2">
+          <input
+            #archivo
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            class="hidden"
+            (change)="elegirImagen(archivo)"
+          />
+          <div class="flex flex-wrap gap-2">
+            <p-button
+              [label]="imagenSubida() ? 'Cambiar imagen' : 'Subir imagen'"
+              icon="pi pi-upload"
+              [outlined]="true"
+              [disabled]="guardando()"
+              (onClick)="archivo.click()"
+            />
+            @if (vistaPrevia()) {
+              <p-button
+                label="Quitar"
+                icon="pi pi-times"
+                severity="secondary"
+                [text]="true"
+                [disabled]="guardando()"
+                (onClick)="quitarImagen()"
+              />
+            }
+          </div>
+          @if (!imagenSubida()) {
+            <label for="imagen" class="text-sm">o pegue un enlace</label>
+            <input
+              pInputText
+              id="imagen"
+              type="url"
+              formControlName="imagenUrl"
+              [attr.aria-invalid]="invalido('imagenUrl')"
+              [attr.aria-describedby]="invalido('imagenUrl') ? 'error-imagenUrl' : null"
+              maxlength="500"
+              placeholder="https://…"
+            />
+            @if (invalido('imagenUrl')) {
+              <small id="error-imagenUrl" class="text-red-700"
+                >Debe ser un enlace http:// o https://</small
+              >
+            }
+          }
+          <small class="text-slate-500"
+            >JPG, PNG o WebP. La comparten todos los convenios de la universidad.</small
+          >
+        </div>
+      </div>
     </div>
 
     <h3 class="font-semibold sm:col-span-2">Costos referenciales en soles</h3>

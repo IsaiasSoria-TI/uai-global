@@ -10,6 +10,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { PaginatorModule } from 'primeng/paginator';
 import { TextareaModule } from 'primeng/textarea';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
+import { of, switchMap, tap } from 'rxjs';
 
 import { crearCarga } from '../../../core/api/carga';
 import { mensajeError } from '../../../core/api/errores';
@@ -17,12 +18,15 @@ import { Estado } from '../../../shared/components/estado/estado';
 import { ConvenioAdmin, DatosConvenio } from '../../../shared/models/admin.model';
 import { IMAGEN_POR_DEFECTO } from '../../../shared/models/convocatoria.model';
 import { enfocarPrimerError } from '../../../shared/utils/formulario';
+import { reducirImagen } from '../../../shared/utils/imagen';
 import { sinAcentos } from '../../../shared/utils/texto';
 import { AdminService } from '../admin.service';
 
 const POR_PAGINA = 8;
 const ENLACE = /^https?:\/\/\S+$/;
-const IMAGEN = /^(https?:\/\/\S+|img\/[\w./-]+)$/;
+/** Prefijo de las imágenes subidas desde esta pantalla. */
+const SUBIDA = '/api/imagenes/';
+const IMAGEN = /^(https?:\/\/\S+|img\/[\w./-]+|\/api\/imagenes\/\S+)$/;
 
 @Component({
   selector: 'app-convenios',
@@ -81,6 +85,11 @@ export class Convenios implements OnInit {
   protected readonly editando = signal<{ id: number | null } | null>(null);
   protected readonly guardando = signal(false);
   protected readonly vistaPrevia = signal('');
+  /** Foto elegida que aún no se envía; se sube al guardar, cuando el convenio ya existe. */
+  private readonly imagenNueva = signal<Blob | null>(null);
+  protected readonly imagenSubida = computed(
+    () => !!this.imagenNueva() || this.vistaPrevia().startsWith(SUBIDA),
+  );
 
   private readonly monto = () =>
     this.fb.control<number | null>(0, [Validators.required, Validators.min(0)]);
@@ -129,6 +138,7 @@ export class Convenios implements OnInit {
       this.formulario.patchValue(convenio);
     }
     this.vistaPrevia.set(convenio?.imagenUrl ?? '');
+    this.imagenNueva.set(null);
     this.guardando.set(false);
     this.editando.set({ id: convenio?.id ?? null });
   }
@@ -145,6 +155,37 @@ export class Convenios implements OnInit {
     }
   }
 
+  protected async elegirImagen(campo: HTMLInputElement): Promise<void> {
+    const archivo = campo.files?.[0];
+    campo.value = '';
+    if (!archivo) {
+      return;
+    }
+    const dialogo = this.editando();
+    try {
+      const { jpeg, vista } = await reducirImagen(archivo);
+      if (this.editando() !== dialogo) {
+        return;
+      }
+      const enlace = this.formulario.controls.imagenUrl;
+      if (enlace.invalid) {
+        enlace.setValue(null);
+      }
+      this.imagenNueva.set(jpeg);
+      this.vistaPrevia.set(vista);
+    } catch {
+      this.toast.add({
+        severity: 'error',
+        summary: 'No se pudo leer la imagen. Use un archivo JPG, PNG o WebP.',
+      });
+    }
+  }
+
+  protected quitarImagen(): void {
+    this.imagenNueva.set(null);
+    this.formulario.controls.imagenUrl.setValue(null);
+  }
+
   protected guardar(): void {
     if (this.formulario.invalid) {
       this.formulario.markAllAsTouched();
@@ -154,19 +195,45 @@ export class Convenios implements OnInit {
     }
     this.guardando.set(true);
     const datos = this.formulario.getRawValue() as DatosConvenio;
-    this.service.guardarConvenio(this.editando()!.id, datos).subscribe({
-      next: () => {
-        this.editando.set(null);
-        this.toast.add({ severity: 'success', summary: 'Convenio guardado.' });
-        this.service.convenios().subscribe({
-          next: (lista) => this.carga.datos.set(lista),
-          error: () => this.carga.cargar(),
-        });
-      },
-      error: (e: HttpErrorResponse) => {
-        this.guardando.set(false);
-        this.toast.add({ severity: 'error', summary: mensajeError(e) });
-      },
+    const imagen = this.imagenNueva();
+    let guardado = false;
+    this.service
+      .guardarConvenio(this.editando()!.id, datos)
+      .pipe(
+        // Si falla la imagen, al reintentar se actualiza este convenio en vez de crear otro.
+        tap((convenio) => {
+          guardado = true;
+          this.editando.set({ id: convenio.id });
+        }),
+        switchMap((convenio) =>
+          imagen ? this.service.subirImagen(convenio.id, imagen) : of(undefined),
+        ),
+      )
+      .subscribe({
+        next: () => {
+          this.editando.set(null);
+          this.toast.add({ severity: 'success', summary: 'Convenio guardado.' });
+          this.actualizarLista();
+        },
+        error: (e: HttpErrorResponse) => {
+          this.guardando.set(false);
+          this.toast.add({
+            severity: 'error',
+            summary: guardado
+              ? `El convenio se guardó, pero la imagen no: ${mensajeError(e)}`
+              : mensajeError(e),
+          });
+          if (guardado) {
+            this.actualizarLista();
+          }
+        },
+      });
+  }
+
+  private actualizarLista(): void {
+    this.service.convenios().subscribe({
+      next: (lista) => this.carga.datos.set(lista),
+      error: () => this.carga.cargar(),
     });
   }
 }

@@ -49,6 +49,12 @@ export class AdminService {
       : this.http.post<ConvenioAdmin>(base, datos);
   }
 
+  subirImagen(convenioId: number, jpeg: Blob): Observable<void> {
+    const cuerpo = new FormData();
+    cuerpo.append('archivo', jpeg, 'imagen.jpg');
+    return this.http.post<void>(`/api/admin/convenios/${convenioId}/imagen`, cuerpo);
+  }
+
   carreras(): Observable<Carrera[]> {
     return this.http.get<Carrera[]>('/api/admin/carreras');
   }

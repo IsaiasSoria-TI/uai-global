@@ -7,7 +7,7 @@ La base de datos ya se probó con un proyecto real de Supabase (conexión, tabla
 ## 1. Supabase
 
 1. El proyecto está en **us-east-1 (Virginia)**, junto a la región `iad1` de `vercel.json`. Si usa otra región, cambie también esa línea para que la API quede cerca de la base.
-2. En **SQL Editor** ejecute los scripts de producción, en orden: `01_tablas.sql`, `03_diseno_portal.sql`, `05_datos_base.sql`. No ejecute los `*_datos_prueba*`.
+2. En **SQL Editor** ejecute los scripts de producción, en orden: `01_tablas.sql`, `03_diseno_portal.sql`, `05_datos_base.sql`, `06_imagenes.sql`. No ejecute los `*_datos_prueba*`.
 3. En **Storage** confirme que existe el bucket `documentos` y que es **privado**.
 4. Botón **Connect** → **Session pooler** (puerto 5432): de ahí salen `DB_URL` y `DB_USERNAME`. La conexión directa (`db.….supabase.co`) solo funciona con IPv6. No use el puerto 6543 (Transaction pooler): da errores con Hibernate.
 5. **Project Settings → API Keys**: cree una clave secreta (`sb_secret_…`). También sirve la antigua `service_role`.

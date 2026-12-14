@@ -24,7 +24,7 @@ pnpm exec prettier --write src                      # formato (printWidth 100, c
 ```
 No hay linter ni pruebas de frontend configurados.
 
-- Scripts SQL en orden: `01_tablas` → `02_datos_prueba` → `03_diseno_portal` → `04_datos_prueba_diseno`. Los `*_datos_prueba*` son solo para desarrollo; 02 a 05 se pueden repetir. Producción: 01, 03 y `05_datos_base` (roles y sedes).
+- Scripts SQL en orden: `01_tablas` → `02_datos_prueba` → `03_diseno_portal` → `04_datos_prueba_diseno` → `06_imagenes`. Los `*_datos_prueba*` son solo para desarrollo; 02 a 06 se pueden repetir. Producción: 01, 03, `05_datos_base` (roles y sedes) y 06.
 - Sin Supabase, el backend funciona contra cualquier PostgreSQL local pasando `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` y `JWT_SECRET` como variables de entorno. Usuarios de prueba: ver `README.md`.
 - Hibernate usa `ddl-auto=validate`: una columna nueva en una entidad exige su script, o el backend no arranca.
 
@@ -36,6 +36,7 @@ No hay linter ni pruebas de frontend configurados.
 
 **Catálogo** (`convocatoria/`, `costo/`, `convenio/`): el destino es `universidad` (costos únicos, clima, imagen) + `costo_destino` (mensuales, solo PEN); `convenio` aporta el beneficio y `convocatoria` las fechas y requisitos.
 - El estado visible (Abierta, Próxima, Cerrada) y el alcance (Nacional si el país es Perú) se calculan al consultar; no se guardan.
+- La imagen de la universidad es un enlace o un JPEG subido (`imagen_universidad`). `ConvenioService` la enlaza en `imagen_url` como `/api/imagenes/…?v=`; esa ruta es pública porque `<img>` no envía el token.
 - Las consultas del estudiante filtran `BORRADOR` en el repositorio.
 - El total del presupuesto sale de `DesgloseCostos.calcular`. La calculadora de Angular (`totalPresupuesto`) repite la fórmula más «otros» para recalcular al editar: cambiar ambas a la vez. COIL tiene costo cero.
 

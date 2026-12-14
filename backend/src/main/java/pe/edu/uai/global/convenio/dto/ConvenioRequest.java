@@ -23,7 +23,7 @@ public record ConvenioRequest(
         @NotBlank(message = "Escriba el país") @Size(max = 80, message = "País: hasta 80 caracteres") String pais,
         @NotBlank(message = "Escriba la ciudad") @Size(max = 80, message = "Ciudad: hasta 80 caracteres") String ciudad,
         @Size(max = 200, message = "Sitio web: hasta 200 caracteres") @Pattern(regexp = "^$|https?://\\S+", message = "El sitio web debe empezar con http:// o https://") String sitioWeb,
-        @Size(max = 500, message = "Imagen: hasta 500 caracteres") @Pattern(regexp = "^$|https?://\\S+|img/[\\w./-]+", message = "La imagen debe ser un enlace http:// o https://") String imagenUrl,
+        @Size(max = 500, message = "Imagen: hasta 500 caracteres") @Pattern(regexp = "^$|https?://\\S+|img/[\\w./-]+|/api/imagenes/universidades/\\d+\\?v=\\d+", message = "La imagen debe ser un enlace http:// o https://") String imagenUrl,
         @Size(max = 120, message = "Clima: hasta 120 caracteres") String clima,
         @NotNull(message = "Indique el costo del pasaje") @DecimalMin(value = "0", message = "Los costos no pueden ser negativos") @DecimalMax(value = "99999999", message = "Monto demasiado alto") BigDecimal costoPasaje,
         @NotNull(message = "Indique el costo de la visa") @DecimalMin(value = "0", message = "Los costos no pueden ser negativos") @DecimalMax(value = "99999999", message = "Monto demasiado alto") BigDecimal costoVisa,

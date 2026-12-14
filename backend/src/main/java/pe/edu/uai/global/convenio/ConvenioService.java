@@ -1,11 +1,14 @@
 package pe.edu.uai.global.convenio;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import lombok.RequiredArgsConstructor;
 import pe.edu.uai.global.common.error.DatoInvalidoException;
@@ -21,10 +24,14 @@ import pe.edu.uai.global.costo.CostoService;
 @RequiredArgsConstructor
 public class ConvenioService {
 
+    static final int MAXIMO_IMAGEN = 2 * 1024 * 1024;
+    private static final String RUTA_IMAGEN = "/api/imagenes/universidades/";
+
     private final ConvenioRepository repository;
     private final UniversidadRepository universidades;
     private final CostoDestinoRepository costosDestino;
     private final CostoService costos;
+    private final ImagenUniversidadRepository imagenes;
 
     @Transactional(readOnly = true)
     public List<ConvenioResponse> listar() {
@@ -48,9 +55,42 @@ public class ConvenioService {
 
     @Transactional
     public ConvenioResponse actualizar(Long id, ConvenioRequest datos) {
-        Convenio convenio = repository.findById(id)
+        return guardar(buscar(id), datos);
+    }
+
+    /** La imagen es de la universidad: la comparten todos sus convenios. */
+    @Transactional
+    public void subirImagen(Long id, MultipartFile archivo) {
+        Universidad universidad = buscar(id).getUniversidad();
+        imagenes.save(new ImagenUniversidad(universidad.getId(), jpeg(archivo)));
+        universidad.setImagenUrl(RUTA_IMAGEN + universidad.getId() + "?v=" + System.currentTimeMillis());
+    }
+
+    @Transactional(readOnly = true)
+    public byte[] imagen(Long universidadId) {
+        return imagenes.findById(universidadId).map(ImagenUniversidad::getContenido)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Imagen no encontrada"));
+    }
+
+    private Convenio buscar(Long id) {
+        return repository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Convenio no encontrado"));
-        return guardar(convenio, datos);
+    }
+
+    /** Se valida por su contenido, no por la extensión ni por el tipo que declare el navegador. */
+    private static byte[] jpeg(MultipartFile archivo) {
+        if (archivo.getSize() > MAXIMO_IMAGEN) {
+            throw new DatoInvalidoException("La imagen supera los 2 MB");
+        }
+        try {
+            byte[] bytes = archivo.getBytes();
+            if (bytes.length < 4 || bytes[0] != (byte) 0xFF || bytes[1] != (byte) 0xD8 || bytes[2] != (byte) 0xFF) {
+                throw new DatoInvalidoException("La imagen debe ser JPEG");
+            }
+            return bytes;
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     private ConvenioResponse guardar(Convenio c, ConvenioRequest d) {
@@ -72,6 +112,9 @@ public class ConvenioService {
         u.setCostoVisa(d.costoVisa());
         u.setCostoSeguro(d.costoSeguro());
         universidades.save(u);
+        if (u.getImagenUrl() == null || !u.getImagenUrl().startsWith(RUTA_IMAGEN)) {
+            imagenes.deleteById(u.getId());
+        }
 
         c.setCodigo(codigo);
         c.setFechaInicio(d.fechaInicio());
