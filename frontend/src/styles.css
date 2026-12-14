@@ -1,0 +1,12 @@
+/* Orden de capas: las utilidades de Tailwind quedan por encima de PrimeNG. */
+@layer theme, base, primeng, components, utilities;
+
+@import 'tailwindcss';
+@import 'tailwindcss-primeui';
+@import 'primeicons/primeicons.css';
+
+@layer base {
+  body {
+    @apply bg-surface-50 text-surface-800 antialiased;
+  }
+}

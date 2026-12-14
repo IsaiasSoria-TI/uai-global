@@ -1,0 +1,75 @@
+<h1 class="mb-1 text-2xl font-bold">Convocatorias vigentes</h1>
+<p class="mb-5 text-surface-500">Programas de movilidad con postulación abierta o por abrir.</p>
+
+@if (error()) {
+  <div class="flex flex-col items-start gap-3">
+    <p-message severity="error">No se pudieron cargar las convocatorias.</p-message>
+    <p-button label="Reintentar" icon="pi pi-refresh" (onClick)="cargar()" />
+  </div>
+} @else {
+  <!-- Escritorio: tabla -->
+  <div class="hidden overflow-hidden rounded-xl border border-surface-200 md:block">
+    <p-table [value]="convocatorias()" [loading]="cargando()" dataKey="id">
+      <ng-template #header>
+        <tr>
+          <th>Convocatoria</th>
+          <th>Destino</th>
+          <th>Carreras</th>
+          <th>Vacantes</th>
+          <th>Cierre</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-c>
+        <tr>
+          <td>
+            <div class="font-semibold">{{ c.titulo }}</div>
+            <div class="text-sm text-surface-500">{{ c.periodo }}</div>
+          </td>
+          <td>
+            <div>{{ c.universidad }}</div>
+            <div class="text-sm text-surface-500">{{ c.pais }}</div>
+          </td>
+          <td>
+            <div class="flex flex-wrap gap-1">
+              @for (carrera of c.carreras; track carrera) {
+                <p-tag [value]="carrera" severity="secondary" />
+              }
+            </div>
+          </td>
+          <td>{{ c.vacantes }}</td>
+          <td class="whitespace-nowrap">{{ c.fechaCierrePostulacion | date: 'dd/MM/yyyy' }}</td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="5" class="text-center">No hay convocatorias vigentes.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Celular: tarjetas -->
+  <div class="flex flex-col gap-3 md:hidden">
+    @if (cargando()) {
+      <p class="text-center text-surface-500">Cargando…</p>
+    } @else {
+      @for (c of convocatorias(); track c.id) {
+        <article class="rounded-xl border border-surface-200 bg-white p-4">
+          <h2 class="font-semibold">{{ c.titulo }}</h2>
+          <p class="text-sm text-surface-500">{{ c.universidad }} · {{ c.pais }} · {{ c.periodo }}</p>
+          <div class="my-3 flex flex-wrap gap-1">
+            @for (carrera of c.carreras; track carrera) {
+              <p-tag [value]="carrera" severity="secondary" />
+            }
+          </div>
+          <div class="flex justify-between text-sm">
+            <span>Vacantes: {{ c.vacantes }}</span>
+            <span>Cierra: {{ c.fechaCierrePostulacion | date: 'dd/MM/yyyy' }}</span>
+          </div>
+        </article>
+      } @empty {
+        <p class="text-center text-surface-500">No hay convocatorias vigentes.</p>
+      }
+    }
+  </div>
+}

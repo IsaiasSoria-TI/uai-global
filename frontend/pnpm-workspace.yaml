@@ -1,0 +1,6 @@
+# Scripts de instalación permitidos (herramientas de compilación de Angular).
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true

@@ -1,0 +1,48 @@
+<main class="flex min-h-screen items-center justify-center p-4">
+  <p-card class="w-full max-w-sm">
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl font-bold text-primary">UAI Global</h1>
+      <p class="text-sm text-surface-500">Movilidad académica · Universidad Autónoma de Ica</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="ingresar()" class="flex flex-col gap-4" novalidate>
+      <div class="flex flex-col gap-1">
+        <label for="email" class="text-sm font-medium">Correo</label>
+        <input
+          pInputText
+          id="email"
+          type="email"
+          formControlName="email"
+          autocomplete="username"
+          [invalid]="invalido('email')"
+          class="w-full"
+        />
+        @if (invalido('email')) {
+          <small class="text-red-600">Ingrese un correo válido.</small>
+        }
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label for="password" class="text-sm font-medium">Contraseña</label>
+        <p-password
+          inputId="password"
+          formControlName="password"
+          autocomplete="current-password"
+          [feedback]="false"
+          [toggleMask]="true"
+          [invalid]="invalido('password')"
+          [fluid]="true"
+        />
+        @if (invalido('password')) {
+          <small class="text-red-600">Ingrese su contraseña.</small>
+        }
+      </div>
+
+      @if (error(); as mensaje) {
+        <p-message severity="error">{{ mensaje }}</p-message>
+      }
+
+      <p-button type="submit" label="Ingresar" [loading]="cargando()" styleClass="w-full" />
+    </form>
+  </p-card>
+</main>
