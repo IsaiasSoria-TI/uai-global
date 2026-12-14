@@ -55,6 +55,7 @@
           },
           "configurations": {
             "production": {
+              "define": { "MOSTRAR_CUENTAS_PRUEBA": "false" },
               "budgets": [
                 {
                   "type": "initial",
@@ -75,6 +76,7 @@
               }
             },
             "development": {
+              "define": { "MOSTRAR_CUENTAS_PRUEBA": "true" },
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true

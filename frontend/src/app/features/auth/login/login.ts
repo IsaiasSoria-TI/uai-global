@@ -13,6 +13,16 @@ import { mensajeError } from '../../../core/api/errores';
 import { enfocarPrimerError } from '../../../shared/utils/formulario';
 import { PanelMarca } from '../../../shared/components/panel-marca/panel-marca';
 
+/** Se define en angular.json: solo en desarrollo. Con `false` las cuentas no llegan al archivo publicado. */
+declare const MOSTRAR_CUENTAS_PRUEBA: boolean;
+
+const CUENTAS_PRUEBA = MOSTRAR_CUENTAS_PRUEBA
+  ? [
+      { rol: 'Estudiante', email: 'estudiante@uai.test', password: 'Prueba2026!' },
+      { rol: 'Administrador', email: 'admin@ejemplo.edu.pe', password: 'Prueba2026!' },
+    ]
+  : [];
+
 @Component({
   selector: 'app-login',
   imports: [ReactiveFormsModule, ButtonModule, InputTextModule, MessageModule, PasswordModule, PanelMarca],
@@ -34,10 +44,16 @@ export class Login {
   protected readonly cargando = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly ayuda = signal(false);
+  protected readonly cuentas = CUENTAS_PRUEBA;
 
   protected invalido(campo: 'email' | 'password'): boolean {
     const control = this.form.controls[campo];
     return control.invalid && control.touched;
+  }
+
+  protected usar({ email, password }: { email: string; password: string }): void {
+    this.error.set(null);
+    this.form.setValue({ email, password });
   }
 
   protected ingresar(): void {

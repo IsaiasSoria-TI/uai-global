@@ -40,4 +40,21 @@
       </p-message>
     }
   </div>
+
+  @if (cuentas.length) {
+    <section class="mt-5 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm" aria-labelledby="titulo-cuentas">
+      <h2 id="titulo-cuentas" class="mb-2 font-semibold">Cuentas de prueba</h2>
+      <ul class="flex flex-col gap-2">
+        @for (c of cuentas; track c.email) {
+          <li class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-medium">{{ c.rol }}</p>
+              <p class="break-words text-slate-600">{{ c.email }}<br />{{ c.password }}</p>
+            </div>
+            <p-button type="button" label="Usar" size="small" severity="secondary" [ariaLabel]="'Usar la cuenta de ' + c.rol" (onClick)="usar(c)" />
+          </li>
+        }
+      </ul>
+    </section>
+  }
 </app-panel-marca>

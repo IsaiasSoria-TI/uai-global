@@ -1,7 +1,7 @@
 @let c = convocatoria();
 <article class="tarjeta group flex h-full flex-col overflow-hidden transition duration-200 hover:-translate-y-[5px] hover:shadow-xl">
   <div class="relative h-40 overflow-hidden bg-marino">
-    <img decoding="async" [loading]="inmediata() ? 'eager' : 'lazy'" [src]="c.imagenUrl || 'img/campus.svg'" [alt]="'Campus de ' + c.universidad" (error)="imagenFallida($event)"
+    <img decoding="async" loading="lazy" [src]="c.imagenUrl || 'img/campus.svg'" [alt]="'Campus de ' + c.universidad" (error)="imagenFallida($event)"
       class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
     <div class="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
       <app-etiqueta-alcance [valor]="c.alcance" />

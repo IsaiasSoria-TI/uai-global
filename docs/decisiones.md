@@ -55,3 +55,4 @@
 - Los listados del administrador cuentan las postulaciones en una sola consulta.
 - El contenedor no arranca sin Supabase Storage, para no guardar documentos en un disco que se borra.
 - Las claves `sb_secret_…` de Supabase van solo en `apikey`; la `service_role`, también en `Authorization`.
+- El login muestra las cuentas de prueba solo en desarrollo (`MOSTRAR_CUENTAS_PRUEBA` en `angular.json`); la versión publicada no las contiene.

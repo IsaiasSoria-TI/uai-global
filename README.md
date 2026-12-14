@@ -99,6 +99,10 @@ Usuarios de prueba (contraseña `Prueba2026!`):
 | `estudiante@uai.test` | ESTUDIANTE |
 | `admin@uai.test`      | ADMIN      |
 
+En el proyecto de Supabase de prueba el administrador es `admin@ejemplo.edu.pe`, con la misma contraseña.
+
+Con `pnpm start`, el login muestra estas cuentas con un botón para completarlas. `pnpm build` las excluye; para mostrarlas en una demostración publicada, cambie `MOSTRAR_CUENTAS_PRUEBA` a `"true"` en la configuración `production` de `frontend/angular.json`.
+
 ## Compilar y probar
 
 ```powershell

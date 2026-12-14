@@ -24,7 +24,7 @@ pnpm exec prettier --write src                      # formato (printWidth 100, c
 ```
 No hay linter ni pruebas de frontend configurados.
 
-- Scripts SQL en orden: `01_tablas` → `02_datos_prueba` → `03_diseno_portal` → `04_datos_prueba_diseno`. Los `*_datos_prueba*` son solo para desarrollo; 03, 04 y 05 se pueden repetir. Producción: 01, 03 y `05_datos_base` (roles y sedes).
+- Scripts SQL en orden: `01_tablas` → `02_datos_prueba` → `03_diseno_portal` → `04_datos_prueba_diseno`. Los `*_datos_prueba*` son solo para desarrollo; 02 a 05 se pueden repetir. Producción: 01, 03 y `05_datos_base` (roles y sedes).
 - Sin Supabase, el backend funciona contra cualquier PostgreSQL local pasando `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` y `JWT_SECRET` como variables de entorno. Usuarios de prueba: ver `README.md`.
 - Hibernate usa `ddl-auto=validate`: una columna nueva en una entidad exige su script, o el backend no arranca.
 
