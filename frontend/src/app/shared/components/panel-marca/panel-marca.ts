@@ -8,7 +8,7 @@ import { Logo } from '../logo/logo';
   imports: [Logo],
   template: `
     <div class="grid min-h-screen lg:grid-cols-2">
-      <section class="degradado-hero hidden flex-col justify-center gap-6 p-12 text-white lg:flex">
+      <section class="fondo-hero hidden flex-col justify-center gap-6 p-12 text-white lg:flex">
         <app-logo alto="h-24" class="self-start" [claro]="true" />
         <div>
           <p class="text-4xl font-bold">UAI Global</p>

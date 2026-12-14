@@ -19,4 +19,5 @@
 - El listado incluye las cerradas. Los filtros se aplican en el navegador y se reflejan en la URL.
 - El menú va en una barra lateral y los filtros en otra (en celular: menú arriba y filtros en un panel desplegable).
 - No hay campana de notificaciones: las alertas se muestran como avisos en el inicio del estudiante.
+- Colores sólidos, sin degradados (reemplaza lo indicado en el prompt original).
 - Alertas: novedades de los últimos 14 días y cierres en 7 días, de la carrera y nivel del estudiante, y cambios de sus postulaciones. Sin correos.

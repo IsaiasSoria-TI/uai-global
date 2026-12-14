@@ -6,7 +6,7 @@
   @if (carga.datos(); as c) {
     <header class="relative mb-5 h-56 overflow-hidden rounded-2xl bg-marino">
       <img [src]="c.imagenUrl || 'img/campus.svg'" [alt]="'Campus de ' + c.universidad" (error)="imagenFallida($event)" class="h-full w-full object-cover opacity-70" />
-      <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-marino to-transparent p-5 text-white">
+      <div class="absolute inset-x-0 bottom-0 bg-marino/85 p-5 text-white">
         <div class="mb-2 flex flex-wrap gap-2">
           <app-etiqueta-alcance [valor]="c.alcance" />
           <app-etiqueta-estado [valor]="c.estado" />

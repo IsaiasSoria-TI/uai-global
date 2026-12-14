@@ -3,7 +3,7 @@
     Saltar al contenido
   </button>
 
-  <header class="bg-linear-135 from-marino to-marino-claro text-white">
+  <header class="bg-marino text-white">
     <div class="flex items-center justify-between gap-3 px-4 py-3">
       <a routerLink="/" class="flex items-center" aria-label="Inicio">
         <app-logo alto="h-12" [claro]="true" />
@@ -22,7 +22,7 @@
     <!-- En escritorio queda solo con iconos y se despliega sobre el contenido al pasar el cursor o al usar el teclado. -->
     <div class="shrink-0 lg:relative lg:z-30 lg:w-16">
       <nav
-        class="group h-full overflow-x-auto bg-linear-to-b from-[#0b192c] to-[#132a4a] p-3 text-slate-300 lg:absolute lg:inset-y-0 lg:left-0 lg:w-16 lg:overflow-clip lg:transition-[width,box-shadow] lg:duration-200 lg:hover:w-56 lg:hover:shadow-2xl lg:has-[:focus-visible]:w-56 motion-reduce:transition-none"
+        class="group h-full overflow-x-auto bg-[#0b192c] p-3 text-slate-300 lg:absolute lg:inset-y-0 lg:left-0 lg:w-16 lg:overflow-clip lg:transition-[width,box-shadow] lg:duration-200 lg:hover:w-56 lg:hover:shadow-2xl lg:has-[:focus-visible]:w-56 motion-reduce:transition-none"
         [attr.aria-label]="esAdmin() ? 'Administración' : 'Principal'"
       >
         <div class="flex gap-1 lg:sticky lg:top-3 lg:flex-col">
