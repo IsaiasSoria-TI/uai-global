@@ -22,8 +22,14 @@ Funcionan el **inicio de sesión** y el **listado de convocatorias**. Detalle, c
 
 En Supabase, abra **SQL Editor** y ejecute, en este orden:
 
-1. `database/01_tablas.sql`
-2. `database/02_datos_prueba.sql` (solo desarrollo)
+| Desarrollo | Producción |
+|---|---|
+| `01_tablas.sql` | `01_tablas.sql` |
+| `02_datos_prueba.sql` | `03_diseno_portal.sql` |
+| `03_diseno_portal.sql` | `05_datos_base.sql` |
+| `04_datos_prueba_diseno.sql` | |
+
+`05_datos_base.sql` crea solo los roles y las sedes. No crea cuentas: en producción hay que cargar el primer administrador aparte.
 
 ## 2. Variables de entorno
 
@@ -98,13 +104,13 @@ El backend reserva `/api/admin/**` para ADMIN y `/api/estudiante/**` para ESTUDI
 
 ## Antes de producción
 
-- No ejecutar `02_datos_prueba.sql` ni conservar sus usuarios.
+- No ejecutar `02_datos_prueba.sql` ni `04_datos_prueba_diseno.sql`, ni conservar sus usuarios.
 - Limitar los intentos de inicio de sesión (todavía no hay límite).
 - Servir el frontend y la API bajo HTTPS y en el mismo origen, o configurar CORS.
 - Revisar la versión de Java: la 26 no es LTS.
 
 ## Problemas frecuentes
 
-- **`Schema validation` al arrancar:** falta ejecutar `01_tablas.sql`.
+- **`Schema validation` al arrancar:** falta ejecutar `01_tablas.sql` o `03_diseno_portal.sql`.
 - **Maven no puede borrar `target` o `pnpm` falla con archivos bloqueados:** ocurre con el proyecto dentro de OneDrive. Pause la sincronización o mueva la carpeta, por ejemplo a `C:\dev\uai-global`.
 - **`node` o `pnpm` no se reconocen:** cierre y vuelva a abrir el editor para actualizar el `PATH`.
