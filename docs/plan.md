@@ -13,4 +13,4 @@ Requisitos del reto: (1) convocatorias y cronogramas con alertas de fechas, vaca
 - [x] Fase 6: postulación, documentos y formatos
 - [x] Fase 5: administración
 - [x] Fase 7: acabado, README y pruebas de recorrido
-- [x] Rendimiento y preparación para Supabase y Vercel (`despliegue.md`); falta estrenarlo con proyectos reales
+- [x] Rendimiento y preparación para Supabase y Vercel (`despliegue.md`); la base de Supabase ya funciona; faltan Storage y completar las comprobaciones en Vercel

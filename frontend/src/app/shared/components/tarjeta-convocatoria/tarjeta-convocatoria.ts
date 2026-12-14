@@ -14,8 +14,6 @@ import { EtiquetaAlcance, EtiquetaEstado } from '../etiquetas/etiquetas';
 export class TarjetaConvocatoria {
   readonly convocatoria = input.required<Convocatoria>();
   readonly seleccionada = input(false);
-  /** Las primeras tarjetas cargan su imagen sin esperar; el resto, al acercarse. */
-  readonly inmediata = input(false);
   readonly comparar = output<boolean>();
   /** Falso cuando ya hay el máximo elegido. */
   readonly puedeAgregar = input(true);

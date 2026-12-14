@@ -2,7 +2,7 @@
 
 Un solo proyecto de Vercel publica las dos partes con el mismo dominio (`vercel.json`): Angular como archivos estáticos y la API de Spring Boot en un contenedor (`backend/Dockerfile`). `/api/...` va a la API y el resto a Angular, así que no hace falta CORS.
 
-Nada de esto se probó todavía contra un proyecto real de Supabase o de Vercel. En local se comprobaron el esquema de `vercel.json`, sus reglas, los pasos del contenedor y el portal compilado.
+La base de datos ya se probó con un proyecto real de Supabase (conexión, tablas, inicio de sesión y consultas). En Vercel ya se corrigieron los primeros fallos de instalación y arranque; falta completar allí la lista de comprobación del paso 2. Supabase Storage todavía no se probó.
 
 ## 1. Supabase
 
