@@ -11,7 +11,7 @@ import { Usuario } from '../../../core/auth/auth.models';
 import { AuthService } from '../../../core/auth/auth.service';
 import { mensajeError } from '../../../core/api/errores';
 import { enfocarPrimerError } from '../../../shared/utils/formulario';
-import { PanelMarca } from '../../../shared/components/panel-marca/panel-marca';
+import { Logo } from '../../../shared/components/logo/logo';
 
 /** Se define en angular.json: solo en desarrollo. Con `false` las cuentas no llegan al archivo publicado. */
 declare const MOSTRAR_CUENTAS_PRUEBA: boolean;
@@ -25,7 +25,14 @@ const CUENTAS_PRUEBA = MOSTRAR_CUENTAS_PRUEBA
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, ButtonModule, InputTextModule, MessageModule, PasswordModule, PanelMarca],
+  imports: [
+    ReactiveFormsModule,
+    ButtonModule,
+    InputTextModule,
+    MessageModule,
+    PasswordModule,
+    Logo,
+  ],
   templateUrl: './login.html',
 })
 export class Login {

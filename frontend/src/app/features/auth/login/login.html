@@ -1,60 +1,105 @@
-<app-panel-marca>
-  <h1 class="text-2xl font-bold">Iniciar sesión</h1>
-  <p class="mb-5 text-sm text-slate-500">Ingrese con su correo institucional.</p>
-
-  <form [formGroup]="form" (ngSubmit)="ingresar()" class="flex flex-col gap-4" novalidate>
-    @if (expirada()) {
-      <p-message severity="warn">Su sesión expiró. Ingrese de nuevo.</p-message>
-    }
-
-    <div class="flex flex-col gap-1">
-      <label for="email" class="text-sm font-medium">Correo</label>
-      <input pInputText id="email" type="email" formControlName="email" autocomplete="username" [invalid]="invalido('email')" [attr.aria-invalid]="invalido('email')" [attr.aria-describedby]="invalido('email') ? 'error-email' : null" class="w-full" />
-      @if (invalido('email')) {
-        <small id="error-email" role="alert" class="text-red-700">Ingrese un correo válido.</small>
-      }
+<main class="flex min-h-dvh flex-col items-center justify-center bg-white px-4 py-6">
+  <div class="w-full max-w-md">
+    <div class="mb-6 flex flex-col items-center text-center">
+      <app-logo alto="h-20 sm:h-28" />
+      <h1 class="mt-6 text-3xl font-bold sm:text-4xl">Iniciar sesión</h1>
+      <p class="mt-2 text-slate-600">Ingrese con su correo institucional.</p>
     </div>
 
-    <div class="flex flex-col gap-1">
-      <label for="password" class="text-sm font-medium">Contraseña</label>
-      <p-password inputId="password" formControlName="password" autocomplete="current-password" [feedback]="false" [toggleMask]="true" [invalid]="invalido('password')" [fluid]="true" />
-      @if (invalido('password')) {
-        <small id="error-password" role="alert" class="text-red-700">Ingrese su contraseña.</small>
+    <form [formGroup]="form" (ngSubmit)="ingresar()" class="flex flex-col gap-5" novalidate>
+      @if (expirada()) {
+        <p-message severity="warn">Su sesión expiró. Ingrese de nuevo.</p-message>
       }
-    </div>
 
-    @if (error(); as mensaje) {
-      <p-message severity="error">{{ mensaje }}</p-message>
-    }
-
-    <p-button type="submit" label="Ingresar" [loading]="cargando()" styleClass="w-full" />
-  </form>
-
-  <div class="mt-2 flex flex-col gap-2 text-sm">
-    <button type="button" class="cursor-pointer self-start py-2 text-primary underline" (click)="ayuda.set(!ayuda())" [attr.aria-expanded]="ayuda()">
-      Olvidé mi contraseña
-    </button>
-    @if (ayuda()) {
-      <p-message severity="info">
-        Su cuenta la administra la universidad. Contacte a la oficina de convenios de su sede.
-      </p-message>
-    }
-  </div>
-
-  @if (cuentas.length) {
-    <section class="mt-5 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm" aria-labelledby="titulo-cuentas">
-      <h2 id="titulo-cuentas" class="mb-2 font-semibold">Cuentas de prueba</h2>
-      <ul class="flex flex-col gap-2">
-        @for (c of cuentas; track c.email) {
-          <li class="flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <p class="font-medium">{{ c.rol }}</p>
-              <p class="break-words text-slate-600">{{ c.email }}<br />{{ c.password }}</p>
-            </div>
-            <p-button type="button" label="Usar" size="small" severity="secondary" [ariaLabel]="'Usar la cuenta de ' + c.rol" (onClick)="usar(c)" />
-          </li>
+      <div class="flex flex-col gap-2">
+        <label for="email" class="font-semibold">Correo</label>
+        <input
+          pInputText
+          id="email"
+          type="email"
+          formControlName="email"
+          autocomplete="username"
+          [invalid]="invalido('email')"
+          [attr.aria-invalid]="invalido('email')"
+          [attr.aria-describedby]="invalido('email') ? 'error-email' : null"
+          class="w-full py-3"
+        />
+        @if (invalido('email')) {
+          <small id="error-email" role="alert" class="text-red-700"
+            >Ingrese un correo válido.</small
+          >
         }
-      </ul>
-    </section>
-  }
-</app-panel-marca>
+      </div>
+
+      <!-- La ayuda va después del campo para que, con el teclado, se pase del correo a la contraseña. -->
+      <div class="relative flex flex-col gap-2">
+        <label for="password" class="font-semibold">Contraseña</label>
+        <p-password
+          inputId="password"
+          formControlName="password"
+          autocomplete="current-password"
+          [feedback]="false"
+          [toggleMask]="true"
+          [invalid]="invalido('password')"
+          [fluid]="true"
+          inputStyleClass="py-3"
+        />
+        <button
+          type="button"
+          class="absolute -top-2 right-0 cursor-pointer py-2 font-medium text-primary hover:underline"
+          (click)="ayuda.set(!ayuda())"
+          [attr.aria-expanded]="ayuda()"
+        >
+          Olvidé mi contraseña
+        </button>
+        @if (invalido('password')) {
+          <small id="error-password" role="alert" class="text-red-700"
+            >Ingrese su contraseña.</small
+          >
+        }
+      </div>
+
+      @if (ayuda()) {
+        <p-message severity="info">
+          Su cuenta la administra la universidad. Contacte a la oficina de convenios de su sede.
+        </p-message>
+      }
+      @if (error(); as mensaje) {
+        <p-message severity="error">{{ mensaje }}</p-message>
+      }
+
+      <p-button
+        type="submit"
+        label="Ingresar"
+        size="large"
+        [loading]="cargando()"
+        styleClass="w-full"
+      />
+    </form>
+
+    @if (cuentas.length) {
+      <section class="mt-6" aria-labelledby="titulo-cuentas">
+        <h2 id="titulo-cuentas" class="mb-2 text-center text-sm text-slate-600">
+          Cuentas de prueba: pulse una para usarla
+        </h2>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          @for (c of cuentas; track c.email) {
+            <button
+              type="button"
+              class="cursor-pointer rounded-lg border border-slate-300 p-3 text-left text-sm hover:bg-slate-100"
+              (click)="usar(c)"
+            >
+              <span class="block font-semibold">{{ c.rol }}</span>
+              <span class="block wrap-anywhere text-slate-600">{{ c.email }}</span>
+              <span class="block text-slate-600">{{ c.password }}</span>
+            </button>
+          }
+        </div>
+      </section>
+    }
+
+    <p class="mt-6 text-center text-sm text-slate-600">
+      UAI Global · Movilidad académica · Sedes Chincha, Ica y Huacho
+    </p>
+  </div>
+</main>
