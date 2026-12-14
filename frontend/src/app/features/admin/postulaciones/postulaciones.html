@@ -1,0 +1,156 @@
+<h1 class="mb-4 text-2xl font-bold">Postulaciones</h1>
+
+<div class="mb-4">
+  <app-estado
+    [cargando]="carga.cargando()"
+    [error]="carga.error()"
+    [vacio]="!carga.datos().length"
+    textoVacio="Todavía no hay postulaciones enviadas."
+    (reintentar)="carga.cargar()"
+  >
+    <section class="tarjeta mb-4 grid gap-3 p-4 md:grid-cols-3" aria-label="Filtros">
+      <input
+        pInputText
+        type="search"
+        aria-label="Buscar por estudiante, correo o universidad"
+        placeholder="Buscar estudiante o universidad"
+        [ngModel]="texto()"
+        (ngModelChange)="texto.set($event)"
+      />
+      <p-select
+        ariaLabel="Estado"
+        [options]="estados"
+        [ngModel]="estado()"
+        (ngModelChange)="estado.set($event)"
+        [showClear]="true"
+        placeholder="Todos los estados"
+        appendTo="body"
+      />
+      <p-select
+        ariaLabel="Convocatoria"
+        [options]="convocatorias()"
+        [ngModel]="convocatoria()"
+        (ngModelChange)="convocatoria.set($event)"
+        [showClear]="true"
+        placeholder="Todas las convocatorias"
+        appendTo="body"
+      />
+    </section>
+
+    @if (resultados().length) {
+      <div class="grid gap-4 md:grid-cols-2">
+        @for (p of pagina(); track p.id) {
+          <article class="tarjeta flex flex-col gap-2 p-4">
+            <div class="flex items-start justify-between gap-2">
+              <h2 class="font-semibold">{{ p.estudiante }}</h2>
+              <app-etiqueta-postulacion [valor]="p.estado" />
+            </div>
+            <p class="text-sm text-slate-600">{{ p.convocatoria }} · {{ p.universidad }}</p>
+            <p class="text-sm text-slate-500">
+              {{ p.carrera }} · {{ p.sede }} · {{ p.documentos.length }} documento(s) ·
+              {{ p.actualizadoEn | date: 'dd/MM/yyyy' }}
+            </p>
+            <div class="mt-auto flex items-center justify-between gap-2">
+              <span class="text-sm text-slate-500"
+                >Aceptadas: {{ p.aceptadas }} de {{ p.vacantes }}</span
+              >
+              <p-button label="Revisar" icon="pi pi-eye" size="small" (onClick)="revisar(p)" />
+            </div>
+          </article>
+        }
+      </div>
+      @if (resultados().length > porPagina) {
+        <p-paginator
+          [rows]="porPagina"
+          [first]="primero()"
+          [totalRecords]="resultados().length"
+          (onPageChange)="irA($event.first ?? 0)"
+        />
+      }
+    } @else {
+      <p class="tarjeta p-8 text-center text-slate-600">
+        Ninguna postulación coincide con los filtros.
+      </p>
+    }
+  </app-estado>
+</div>
+
+<app-gestion-formatos />
+
+<p-dialog
+  header="Revisar postulación"
+  [visible]="!!abierta()"
+  (visibleChange)="abierta.set(null)"
+  [modal]="true"
+  [style]="{ width: '36rem' }"
+  [breakpoints]="{ '640px': '95vw' }"
+>
+  @if (abierta(); as p) {
+    <p class="font-semibold">{{ p.estudiante }}</p>
+    <p class="text-sm text-slate-600">{{ p.email }} · {{ p.carrera }} · {{ p.sede }}</p>
+    <p class="mb-3 text-sm text-slate-600">{{ p.convocatoria }} · {{ p.universidad }}</p>
+
+    <h3 class="mb-1 text-sm font-semibold text-slate-500">Documentos</h3>
+    <ul class="mb-4 divide-y divide-slate-100">
+      @for (d of p.documentos; track d.id) {
+        <li class="flex items-center justify-between gap-2 py-1 text-sm">
+          <span class="min-w-0 truncate"
+            ><strong>{{ d.tipo }}</strong> · {{ d.nombreArchivo }} ({{
+              d.tamanoBytes / 1024 | number: '1.0-0'
+            }}
+            KB)</span
+          >
+          <p-button
+            icon="pi pi-download"
+            [text]="true"
+            [ariaLabel]="'Descargar ' + d.nombreArchivo"
+            (onClick)="bajar(p, d)"
+          />
+        </li>
+      } @empty {
+        <li class="py-1 text-sm text-slate-500">Sin documentos.</li>
+      }
+    </ul>
+
+    <div class="flex flex-col gap-3">
+      <div class="flex flex-col gap-1">
+        <label for="decision" class="text-sm font-semibold">Estado</label>
+        <p-select
+          inputId="decision"
+          [options]="decisiones"
+          [ngModel]="decision()"
+          (ngModelChange)="decision.set($event)"
+          appendTo="body"
+        />
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="observacion" class="text-sm font-semibold">
+          Observación {{ decision() === 'RECHAZADA' ? '(obligatoria)' : '(opcional)' }}
+        </label>
+        <textarea
+          pTextarea
+          id="observacion"
+          rows="3"
+          maxlength="500"
+          [ngModel]="observacion()"
+          (ngModelChange)="observacion.set($event)"
+        ></textarea>
+      </div>
+      <div class="flex justify-end gap-2">
+        <p-button
+          label="Cancelar"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="abierta.set(null)"
+        />
+        <p-button
+          label="Guardar"
+          icon="pi pi-check"
+          [loading]="guardando()"
+          [disabled]="!decision() || (decision() === 'RECHAZADA' && !observacion().trim())"
+          (onClick)="guardar(p)"
+        />
+      </div>
+    </div>
+  }
+</p-dialog>

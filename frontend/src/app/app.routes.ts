@@ -35,12 +35,15 @@ export const routes: Routes = [
             path: 'convocatorias',
             title: 'Convocatorias',
             loadComponent: () =>
-              import('./features/estudiante/convocatorias/convocatorias').then((m) => m.Convocatorias),
+              import('./features/estudiante/convocatorias/convocatorias').then(
+                (m) => m.Convocatorias,
+              ),
           },
           {
             path: 'convocatorias/:id',
             title: 'Detalle de convocatoria',
-            loadComponent: () => import('./features/estudiante/detalle/detalle').then((m) => m.Detalle),
+            loadComponent: () =>
+              import('./features/estudiante/detalle/detalle').then((m) => m.Detalle),
           },
           {
             path: 'calculadora',
@@ -63,15 +66,20 @@ export const routes: Routes = [
           { path: '', pathMatch: 'full', redirectTo: 'panel' },
           {
             path: 'panel',
+            title: 'Panel',
             loadComponent: () => import('./features/admin/panel/panel').then((m) => m.Panel),
           },
           {
             path: 'convocatorias',
+            title: 'Administrar convocatorias',
             loadComponent: () =>
-              import('./features/admin/convocatorias/convocatorias').then((m) => m.AdminConvocatorias),
+              import('./features/admin/convocatorias/convocatorias').then(
+                (m) => m.AdminConvocatorias,
+              ),
           },
           {
             path: 'postulaciones',
+            title: 'Postulaciones',
             loadComponent: () =>
               import('./features/admin/postulaciones/postulaciones').then((m) => m.Postulaciones),
           },

@@ -1,0 +1,129 @@
+<h1 class="mb-4 text-2xl font-bold">Mi expediente</h1>
+
+<app-estado
+  [cargando]="carga.cargando()"
+  [error]="carga.error()"
+  [vacio]="!carga.datos().length"
+  textoVacio="Aún no tiene postulaciones. Abra una convocatoria y pulse «Postular»."
+  (reintentar)="carga.cargar()"
+>
+  <div class="flex flex-col gap-4">
+    @for (p of carga.datos(); track p.id) {
+      <article class="tarjeta p-5">
+        <header class="mb-3 flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-semibold">
+              <a
+                [routerLink]="['/estudiante/convocatorias', p.convocatoriaId]"
+                class="hover:underline"
+                >{{ p.convocatoria }}</a
+              >
+            </h2>
+            <p class="text-sm text-slate-500">
+              {{ p.universidad }} · {{ p.periodo }} · Actualizado el
+              {{ p.actualizadoEn | date: 'dd/MM/yyyy HH:mm' }}
+            </p>
+          </div>
+          <app-etiqueta-postulacion [valor]="p.estado" />
+        </header>
+
+        @if (p.observacion) {
+          <p class="mb-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm">
+            <strong>Observación de la oficina:</strong> {{ p.observacion }}
+          </p>
+        }
+
+        <div class="grid gap-5 lg:grid-cols-[1fr_16rem]">
+          <section>
+            <h3 class="mb-2 text-sm font-semibold text-slate-500">Documentos</h3>
+            @if (p.documentos.length) {
+              <ul class="divide-y divide-slate-100">
+                @for (d of p.documentos; track d.id) {
+                  <li class="flex items-center justify-between gap-2 py-2 text-sm">
+                    <div class="min-w-0">
+                      <p class="font-semibold">{{ d.tipo }}</p>
+                      <p class="truncate text-slate-500">
+                        {{ d.nombreArchivo }} · {{ d.tamanoBytes / 1024 | number: '1.0-0' }} KB
+                      </p>
+                    </div>
+                    <div class="flex shrink-0">
+                      <p-button
+                        icon="pi pi-download"
+                        [text]="true"
+                        [ariaLabel]="'Descargar ' + d.nombreArchivo"
+                        (onClick)="bajar(p, d)"
+                      />
+                      @if (p.editable) {
+                        <p-button
+                          icon="pi pi-trash"
+                          severity="danger"
+                          [text]="true"
+                          [ariaLabel]="'Quitar ' + d.nombreArchivo"
+                          [disabled]="ocupado()"
+                          (onClick)="quitar(p, d)"
+                        />
+                      }
+                    </div>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="text-sm text-slate-500">Todavía no adjuntó documentos.</p>
+            }
+
+            @if (p.editable) {
+              <div class="mt-3 flex flex-wrap items-center gap-2">
+                <p-select
+                  [inputId]="'tipo-' + p.id"
+                  ariaLabel="Tipo de documento"
+                  [options]="tipos"
+                  [ngModel]="elegidos()[p.id] ?? null"
+                  (ngModelChange)="elegir(p.id, $event)"
+                  placeholder="Tipo de documento"
+                  appendTo="body"
+                  class="w-full sm:w-64"
+                />
+                <input
+                  #campo
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  class="hidden"
+                  (change)="subir(p, campo)"
+                />
+                <p-button
+                  label="Adjuntar PDF"
+                  icon="pi pi-upload"
+                  [outlined]="true"
+                  [disabled]="!elegidos()[p.id] || ocupado()"
+                  (onClick)="campo.click()"
+                />
+                <span class="text-xs text-slate-500">PDF, máximo 5 MB</span>
+              </div>
+            }
+          </section>
+
+          <aside>
+            <h3 class="mb-2 text-sm font-semibold text-slate-500">Formatos para descargar</h3>
+            <app-formatos [formatos]="p.formatos" />
+          </aside>
+        </div>
+
+        @if (p.estado === 'BORRADOR') {
+          <footer
+            class="mt-4 flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-3"
+          >
+            @if (!p.documentos.length) {
+              <span class="text-sm text-slate-500">Adjunte al menos un documento para enviar.</span>
+            }
+            <p-button
+              label="Enviar postulación"
+              icon="pi pi-send"
+              [disabled]="!p.documentos.length || ocupado()"
+              (onClick)="enviar(p)"
+            />
+          </footer>
+        }
+      </article>
+    }
+  </div>
+</app-estado>

@@ -5,6 +5,7 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -68,6 +69,8 @@ public class AlertaService {
                         p.getConvocatoria().getId(), LocalDate.ofInstant(p.getActualizadoEn(), clock.getZone())));
             }
         }
+        // Primero lo que afecta al estudiante (su postulación), luego los cierres y al final las novedades.
+        alertas.sort(Comparator.comparing(AlertaResponse::tipo).reversed());
         return alertas;
     }
 

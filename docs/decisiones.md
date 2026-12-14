@@ -21,3 +21,12 @@
 - No hay campana de notificaciones: las alertas se muestran como avisos en el inicio del estudiante.
 - Colores sólidos, sin degradados (reemplaza lo indicado en el prompt original).
 - Alertas: novedades de los últimos 14 días y cierres en 7 días, de la carrera y nivel del estudiante, y cambios de sus postulaciones. Sin correos.
+
+## Postulación y expediente (Fase 6)
+- Estados: Borrador → Enviada → En revisión → Aceptada o Rechazada. El borrador solo lo ve el estudiante.
+- Se postula solo a una convocatoria abierta, de su carrera y nivel, con el ciclo mínimo, y una vez.
+- Los documentos se agregan o quitan en Borrador o Enviada; hasta 10 por postulación, PDF de 5 MB como máximo (se valida el contenido).
+- Rechazar exige observación. No se aceptan más postulantes que vacantes.
+- Archivos: bucket privado de Supabase Storage si hay `SUPABASE_URL` y `SUPABASE_SERVICE_KEY`; si no, carpeta `almacen-local/` (solo desarrollo, fuera de Git). La integración con Supabase Storage aún no se probó contra un proyecto real.
+- Los formatos (PDF o enlace) se administran por ahora en la pantalla de Postulaciones.
+- Los avisos del inicio muestran primero los cambios de la postulación, luego los cierres y al final las novedades.

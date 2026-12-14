@@ -1,11 +1,19 @@
-<a routerLink="/estudiante/convocatorias" class="mb-3 inline-block text-sm font-semibold text-primary hover:underline">
+<a
+  routerLink="/estudiante/convocatorias"
+  class="mb-3 inline-block text-sm font-semibold text-primary hover:underline"
+>
   <i class="pi pi-arrow-left mr-1" aria-hidden="true"></i>Volver a convocatorias
 </a>
 
 <app-estado [cargando]="carga.cargando()" [error]="carga.error()" (reintentar)="carga.cargar()">
   @if (carga.datos(); as c) {
     <header class="relative mb-5 h-56 overflow-hidden rounded-2xl bg-marino">
-      <img [src]="c.imagenUrl || 'img/campus.svg'" [alt]="'Campus de ' + c.universidad" (error)="imagenFallida($event)" class="h-full w-full object-cover opacity-70" />
+      <img
+        [src]="c.imagenUrl || 'img/campus.svg'"
+        [alt]="'Campus de ' + c.universidad"
+        (error)="imagenFallida($event)"
+        class="h-full w-full object-cover opacity-70"
+      />
       <div class="absolute inset-x-0 bottom-0 bg-marino/85 p-5 text-white">
         <div class="mb-2 flex flex-wrap gap-2">
           <app-etiqueta-alcance [valor]="c.alcance" />
@@ -19,15 +27,41 @@
     <section class="tarjeta mb-4 p-5">
       <h2 class="text-lg font-semibold">{{ c.titulo }}</h2>
       <p class="mt-1 text-slate-600">{{ c.descripcion }}</p>
-      <dl class="mt-4 grid gap-3 text-sm sm:grid-cols-3 lg:grid-cols-4 [&_dt]:text-slate-500 [&_dd]:font-semibold">
-        <div><dt>Apertura</dt><dd>{{ c.fechaInicioPostulacion | date: 'dd/MM/yyyy' }}</dd></div>
-        <div><dt>Cierre</dt><dd>{{ c.fechaCierrePostulacion | date: 'dd/MM/yyyy' }}</dd></div>
-        <div><dt>Vacantes</dt><dd>{{ c.vacantes }}</dd></div>
-        <div><dt>Duración</dt><dd>{{ c.costos.meses }} meses</dd></div>
-        <div><dt>Nivel</dt><dd>{{ c.nivel === 'PREGRADO' ? 'Pregrado' : 'Posgrado' }}</dd></div>
-        <div><dt>Ciclo mínimo</dt><dd>{{ c.cicloMinimo }}</dd></div>
-        <div><dt>Modalidad</dt><dd>{{ modalidades[c.modalidad] }}</dd></div>
-        <div><dt>Doble titulación</dt><dd>{{ c.dobleTitulacion ? 'Sí' : 'No' }}</dd></div>
+      <dl
+        class="mt-4 grid gap-3 text-sm sm:grid-cols-3 lg:grid-cols-4 [&_dt]:text-slate-500 [&_dd]:font-semibold"
+      >
+        <div>
+          <dt>Apertura</dt>
+          <dd>{{ c.fechaInicioPostulacion | date: 'dd/MM/yyyy' }}</dd>
+        </div>
+        <div>
+          <dt>Cierre</dt>
+          <dd>{{ c.fechaCierrePostulacion | date: 'dd/MM/yyyy' }}</dd>
+        </div>
+        <div>
+          <dt>Vacantes</dt>
+          <dd>{{ c.vacantes }}</dd>
+        </div>
+        <div>
+          <dt>Duración</dt>
+          <dd>{{ c.costos.meses }} meses</dd>
+        </div>
+        <div>
+          <dt>Nivel</dt>
+          <dd>{{ c.nivel === 'PREGRADO' ? 'Pregrado' : 'Posgrado' }}</dd>
+        </div>
+        <div>
+          <dt>Ciclo mínimo</dt>
+          <dd>{{ c.cicloMinimo }}</dd>
+        </div>
+        <div>
+          <dt>Modalidad</dt>
+          <dd>{{ modalidades[c.modalidad] }}</dd>
+        </div>
+        <div>
+          <dt>Doble titulación</dt>
+          <dd>{{ c.dobleTitulacion ? 'Sí' : 'No' }}</dd>
+        </div>
       </dl>
       <h3 class="mt-4 mb-1 text-sm text-slate-500">Carreras</h3>
       <ul class="flex flex-wrap gap-1">
@@ -37,29 +71,93 @@
       </ul>
     </section>
 
+    <section class="tarjeta mb-4 p-5" aria-labelledby="titulo-postulacion">
+      <h2 id="titulo-postulacion" class="mb-3 font-semibold text-primary">
+        <i class="pi pi-folder-open mr-2" aria-hidden="true"></i>Postulación y formatos
+      </h2>
+      <app-estado
+        [cargando]="postulacion.cargando()"
+        [error]="postulacion.error()"
+        (reintentar)="postulacion.cargar()"
+      >
+        <div class="grid gap-4 lg:grid-cols-2">
+          <div>
+            @if (postulacion.datos().elegibilidad; as e) {
+              @if (e.puedePostular) {
+                <p class="mb-2 text-sm">Cumple las condiciones para postular.</p>
+                <p-button
+                  label="Postular"
+                  icon="pi pi-send"
+                  [loading]="postulando()"
+                  (onClick)="postular(c.id)"
+                />
+              } @else {
+                <p class="mb-2 text-sm text-slate-600">{{ e.motivo }}</p>
+                @if (e.postulacionId) {
+                  <a
+                    routerLink="/estudiante/expediente"
+                    class="text-sm font-semibold text-primary hover:underline"
+                    >Ver en mi expediente</a
+                  >
+                }
+              }
+            }
+          </div>
+          <div>
+            <h3 class="mb-2 text-sm font-semibold text-slate-500">Formatos para descargar</h3>
+            <app-formatos [formatos]="postulacion.datos().formatos" />
+          </div>
+        </div>
+      </app-estado>
+    </section>
+
     <div class="mb-4 grid gap-4 lg:grid-cols-2">
       <section class="tarjeta p-5">
-        <h2 class="mb-2 font-semibold text-primary"><i class="pi pi-verified mr-2" aria-hidden="true"></i>Beneficio</h2>
+        <h2 class="mb-2 font-semibold text-primary">
+          <i class="pi pi-verified mr-2" aria-hidden="true"></i>Beneficio
+        </h2>
         <p class="font-semibold">{{ c.categoriaBeneficio }}</p>
         <p class="text-sm text-slate-600">{{ c.descripcionBeneficio }}</p>
-        <h2 class="mt-4 mb-2 font-semibold text-primary"><i class="pi pi-sun mr-2" aria-hidden="true"></i>Clima en destino</h2>
+        <h2 class="mt-4 mb-2 font-semibold text-primary">
+          <i class="pi pi-sun mr-2" aria-hidden="true"></i>Clima en destino
+        </h2>
         <p class="text-sm">{{ c.clima ?? 'Sin información' }}</p>
       </section>
       <section class="tarjeta p-5">
-        <h2 class="mb-2 font-semibold text-primary"><i class="pi pi-send mr-2" aria-hidden="true"></i>Condiciones de viaje y documentos</h2>
-        <p class="text-sm">{{ c.modalidad === 'COIL' ? 'Modalidad en línea: no requiere viaje.' : (c.condicionesViaje ?? 'Sin información') }}</p>
-        <h2 class="mt-4 mb-2 font-semibold text-primary"><i class="pi pi-check-square mr-2" aria-hidden="true"></i>Requisitos académicos</h2>
+        <h2 class="mb-2 font-semibold text-primary">
+          <i class="pi pi-send mr-2" aria-hidden="true"></i>Condiciones de viaje y documentos
+        </h2>
+        <p class="text-sm">
+          {{
+            c.modalidad === 'COIL'
+              ? 'Modalidad en línea: no requiere viaje.'
+              : (c.condicionesViaje ?? 'Sin información')
+          }}
+        </p>
+        <h2 class="mt-4 mb-2 font-semibold text-primary">
+          <i class="pi pi-check-square mr-2" aria-hidden="true"></i>Requisitos académicos
+        </h2>
         <p class="text-sm">{{ c.requisitosAcademicos ?? 'Sin información' }}</p>
-        <h2 class="mt-4 mb-2 font-semibold text-primary"><i class="pi pi-comments mr-2" aria-hidden="true"></i>Idioma</h2>
+        <h2 class="mt-4 mb-2 font-semibold text-primary">
+          <i class="pi pi-comments mr-2" aria-hidden="true"></i>Idioma
+        </h2>
         <p class="text-sm">{{ c.idiomaRequerido ?? 'No se exige un idioma adicional.' }}</p>
-        <p class="text-sm text-slate-500">Dudas sobre el nivel de inglés u otro idioma: consulte en la oficina de convenios.</p>
+        <p class="text-sm text-slate-500">
+          Dudas sobre el nivel de inglés u otro idioma: consulte en la oficina de convenios.
+        </p>
       </section>
     </div>
 
     <section class="tarjeta mb-4 p-5">
-      <h2 class="mb-2 font-semibold text-primary"><i class="pi pi-graduation-cap mr-2" aria-hidden="true"></i>Convalidación y doble grado</h2>
+      <h2 class="mb-2 font-semibold text-primary">
+        <i class="pi pi-graduation-cap mr-2" aria-hidden="true"></i>Convalidación y doble grado
+      </h2>
       <p-message [severity]="c.dobleTitulacion ? 'success' : 'info'" class="mb-3 block">
-        {{ c.dobleTitulacion ? 'Esta convocatoria permite optar a doble titulación.' : 'Esta convocatoria no incluye doble titulación; los cursos se pueden convalidar.' }}
+        {{
+          c.dobleTitulacion
+            ? 'Esta convocatoria permite optar a doble titulación.'
+            : 'Esta convocatoria no incluye doble titulación; los cursos se pueden convalidar.'
+        }}
       </p-message>
       @if (pasos().length) {
         <ol class="list-decimal pl-5 text-sm">
@@ -68,14 +166,22 @@
           }
         </ol>
       } @else {
-        <p class="text-sm text-slate-500">La oficina de convenios aún no registró los pasos de convalidación.</p>
+        <p class="text-sm text-slate-500">
+          La oficina de convenios aún no registró los pasos de convalidación.
+        </p>
       }
     </section>
 
     <section class="tarjeta p-5">
-      <h2 class="mb-4 text-lg font-semibold"><i class="pi pi-calculator mr-2 text-green-700" aria-hidden="true"></i>Calcule su presupuesto</h2>
+      <h2 class="mb-4 text-lg font-semibold">
+        <i class="pi pi-calculator mr-2 text-green-700" aria-hidden="true"></i>Calcule su
+        presupuesto
+      </h2>
       @if (c.modalidad === 'COIL') {
-        <p class="mb-3 text-sm text-slate-600">Al ser en línea, no se consideran costos de viaje. Puede agregar gastos propios en «Otros».</p>
+        <p class="mb-3 text-sm text-slate-600">
+          Al ser en línea, no se consideran costos de viaje. Puede agregar gastos propios en
+          «Otros».
+        </p>
       }
       <app-calculadora-presupuesto [costos]="c.costos" />
     </section>

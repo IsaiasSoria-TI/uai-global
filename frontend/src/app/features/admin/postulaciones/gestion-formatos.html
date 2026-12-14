@@ -1,0 +1,125 @@
+<section class="tarjeta p-5" aria-labelledby="titulo-formatos">
+  <h2 id="titulo-formatos" class="mb-3 text-lg font-semibold">Formatos descargables</h2>
+  <app-estado
+    [cargando]="convocatorias.cargando()"
+    [error]="convocatorias.error()"
+    (reintentar)="convocatorias.cargar()"
+  >
+    <p-select
+      inputId="formato-convocatoria"
+      ariaLabel="Convocatoria"
+      [options]="convocatorias.datos()"
+      optionLabel="titulo"
+      optionValue="id"
+      [ngModel]="seleccionada()"
+      (ngModelChange)="seleccionar($event)"
+      placeholder="Elija una convocatoria"
+      appendTo="body"
+      class="w-full max-w-xl"
+    />
+
+    @if (seleccionada()) {
+      <div class="mt-4">
+        <app-estado
+          [cargando]="formatos.cargando()"
+          [error]="formatos.error()"
+          [vacio]="!formatos.datos().length"
+          textoVacio="Esta convocatoria no tiene formatos."
+          (reintentar)="formatos.cargar()"
+        >
+          <ul class="divide-y divide-slate-100">
+            @for (f of formatos.datos(); track f.id) {
+              <li class="flex items-center justify-between gap-2 py-2 text-sm">
+                <span class="min-w-0 truncate font-semibold"
+                  >{{ f.nombre }}
+                  <span class="font-normal text-slate-500"
+                    >· {{ f.url ? 'Enlace' : 'PDF' }}</span
+                  ></span
+                >
+                <span class="flex shrink-0 items-center">
+                  @if (f.url) {
+                    <a
+                      [href]="f.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="p-2 text-primary"
+                      [attr.aria-label]="'Abrir ' + f.nombre"
+                    >
+                      <i class="pi pi-external-link" aria-hidden="true"></i>
+                    </a>
+                  } @else {
+                    <p-button
+                      icon="pi pi-download"
+                      [text]="true"
+                      [ariaLabel]="'Descargar ' + f.nombre"
+                      (onClick)="bajar(f)"
+                    />
+                  }
+                  <p-button
+                    icon="pi pi-trash"
+                    severity="danger"
+                    [text]="true"
+                    [ariaLabel]="'Eliminar ' + f.nombre"
+                    (onClick)="eliminar(f)"
+                  />
+                </span>
+              </li>
+            }
+          </ul>
+        </app-estado>
+      </div>
+
+      <form
+        class="mt-4 grid gap-3 border-t border-slate-100 pt-4 md:grid-cols-3"
+        (ngSubmit)="agregar(campo)"
+      >
+        <div class="flex flex-col gap-1">
+          <label for="formato-nombre" class="text-sm font-semibold">Nombre del formato</label>
+          <input
+            pInputText
+            id="formato-nombre"
+            name="nombre"
+            maxlength="150"
+            [ngModel]="nombre()"
+            (ngModelChange)="nombre.set($event)"
+          />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="formato-url" class="text-sm font-semibold">Enlace</label>
+          <input
+            pInputText
+            id="formato-url"
+            name="url"
+            type="url"
+            maxlength="500"
+            placeholder="https://…"
+            [disabled]="!!archivo()"
+            [ngModel]="url()"
+            (ngModelChange)="url.set($event)"
+          />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="formato-archivo" class="text-sm font-semibold">o un PDF (máx. 5 MB)</label>
+          <input
+            #campo
+            id="formato-archivo"
+            type="file"
+            accept="application/pdf,.pdf"
+            class="text-sm"
+            [disabled]="!!url()"
+            (change)="adjuntar(campo)"
+          />
+        </div>
+        <div class="md:col-span-3">
+          <p-button
+            type="submit"
+            label="Agregar formato"
+            icon="pi pi-plus"
+            [loading]="guardando()"
+            [disabled]="!nombre().trim() || (!url().trim() && !archivo())"
+          />
+        </div>
+      </form>
+    }
+  </app-estado>
+</section>

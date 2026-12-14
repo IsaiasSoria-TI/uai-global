@@ -90,7 +90,7 @@ class CatalogoTest {
                 .de("a@uai.test");
 
         assertThat(alertas).extracting(AlertaResponse::tipo)
-                .containsExactly(AlertaResponse.Tipo.NUEVA, AlertaResponse.Tipo.CIERRE);
+                .containsExactly(AlertaResponse.Tipo.CIERRE, AlertaResponse.Tipo.NUEVA);
     }
 
     private Convocatoria convocatoria(int inicio, int cierre) {
