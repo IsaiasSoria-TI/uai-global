@@ -1,0 +1,235 @@
+<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-bold">Convenios y destinos</h1>
+  <p-button label="Nuevo convenio" icon="pi pi-plus" (onClick)="abrir(null)" />
+</div>
+
+<app-estado
+  [cargando]="carga.cargando()"
+  [error]="carga.error()"
+  [vacio]="!carga.datos().length"
+  textoVacio="Todavía no hay convenios."
+  (reintentar)="carga.cargar()"
+>
+  <input
+    pInputText
+    type="search"
+    aria-label="Buscar por código, universidad, país o ciudad"
+    placeholder="Buscar convenio"
+    class="mb-4 w-full max-w-md"
+    [ngModel]="texto()"
+    (ngModelChange)="texto.set($event)"
+  />
+
+  @if (resultados().length) {
+    <div class="grid gap-4 md:grid-cols-2">
+      @for (c of pagina(); track c.id) {
+        <article class="tarjeta flex gap-3 p-4">
+          <img
+            [src]="c.imagenUrl || 'img/campus.svg'"
+            alt=""
+            (error)="imagenFallida($event)"
+            class="h-20 w-24 shrink-0 rounded-lg object-cover"
+          />
+          <div class="min-w-0 grow">
+            <h2 class="font-semibold">{{ c.universidad }}</h2>
+            <p class="text-sm text-slate-500">{{ c.codigo }} · {{ c.ciudad }}, {{ c.pais }}</p>
+            <p class="text-sm">
+              {{ c.categoriaBeneficio }} · hasta {{ c.fechaFin | date: 'dd/MM/yyyy' }}
+            </p>
+            <p class="text-sm text-slate-500">
+              Mensual S/ {{ c.alojamiento + c.alimentacion + c.transporte | number: '1.0-0' }} ·
+              Únicos S/
+              {{ c.costoPasaje + c.costoVisa + c.costoSeguro | number: '1.0-0' }}
+            </p>
+            <div class="mt-1 flex items-center justify-between gap-2">
+              <span
+                class="rounded-md px-2 py-1 text-xs font-bold"
+                [class]="c.activo ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'"
+              >
+                {{ c.activo ? 'Activo' : 'Inactivo' }}
+              </span>
+              <p-button
+                label="Editar"
+                icon="pi pi-pencil"
+                size="small"
+                [outlined]="true"
+                (onClick)="abrir(c)"
+              />
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+    @if (resultados().length > porPagina) {
+      <p-paginator
+        [rows]="porPagina"
+        [first]="primero()"
+        [totalRecords]="resultados().length"
+        (onPageChange)="irA($event.first ?? 0)"
+      />
+    }
+  } @else {
+    <p class="tarjeta p-8 text-center text-slate-600">Ningún convenio coincide con la búsqueda.</p>
+  }
+</app-estado>
+
+<p-dialog
+  [header]="editando()?.id ? 'Editar convenio' : 'Nuevo convenio'"
+  [visible]="!!editando()"
+  (visibleChange)="editando.set(null)"
+  [modal]="true"
+  [style]="{ width: '48rem' }"
+  [breakpoints]="{ '800px': '95vw' }"
+>
+  <form
+    [formGroup]="formulario"
+    (ngSubmit)="guardar()"
+    class="grid gap-3 sm:grid-cols-2"
+    novalidate
+  >
+    <div class="flex flex-col gap-1">
+      <label for="codigo" class="text-sm font-semibold">Código *</label>
+      <input pInputText id="codigo" formControlName="codigo" maxlength="30" />
+      @if (invalido('codigo')) {
+        <small class="text-red-700">Escriba el código.</small>
+      }
+    </div>
+    <div class="flex items-center gap-2 sm:pt-6">
+      <p-toggleswitch inputId="activo" formControlName="activo" />
+      <label for="activo" class="text-sm font-semibold">Convenio activo</label>
+    </div>
+    <div class="flex flex-col gap-1">
+      <label for="inicio" class="text-sm font-semibold">Inicio *</label>
+      <input pInputText id="inicio" type="date" formControlName="fechaInicio" />
+      @if (invalido('fechaInicio')) {
+        <small class="text-red-700">Indique la fecha de inicio.</small>
+      }
+    </div>
+    <div class="flex flex-col gap-1">
+      <label for="fin" class="text-sm font-semibold">Fin *</label>
+      <input pInputText id="fin" type="date" formControlName="fechaFin" />
+      @if (invalido('fechaFin')) {
+        <small class="text-red-700">Indique la fecha de fin.</small>
+      }
+    </div>
+
+    <p class="text-sm text-slate-500 sm:col-span-2">
+      Si la universidad ya existe (mismo nombre y país), sus datos y costos se actualizan para todos
+      sus convenios.
+    </p>
+    <div class="flex flex-col gap-1 sm:col-span-2">
+      <label for="universidad" class="text-sm font-semibold">Universidad *</label>
+      <input pInputText id="universidad" formControlName="universidad" maxlength="150" />
+      @if (invalido('universidad')) {
+        <small class="text-red-700">Escriba la universidad.</small>
+      }
+    </div>
+    <div class="flex flex-col gap-1">
+      <label for="pais" class="text-sm font-semibold">País *</label>
+      <input pInputText id="pais" formControlName="pais" maxlength="80" />
+      @if (invalido('pais')) {
+        <small class="text-red-700">Escriba el país.</small>
+      }
+    </div>
+    <div class="flex flex-col gap-1">
+      <label for="ciudad" class="text-sm font-semibold">Ciudad *</label>
+      <input pInputText id="ciudad" formControlName="ciudad" maxlength="80" />
+      @if (invalido('ciudad')) {
+        <small class="text-red-700">Escriba la ciudad.</small>
+      }
+    </div>
+    <div class="flex flex-col gap-1">
+      <label for="sitio" class="text-sm font-semibold">Sitio web</label>
+      <input
+        pInputText
+        id="sitio"
+        type="url"
+        formControlName="sitioWeb"
+        maxlength="200"
+        placeholder="https://…"
+      />
+      @if (invalido('sitioWeb')) {
+        <small class="text-red-700">Debe empezar con http:// o https://</small>
+      }
+    </div>
+    <div class="flex flex-col gap-1">
+      <label for="clima" class="text-sm font-semibold">Clima</label>
+      <input pInputText id="clima" formControlName="clima" maxlength="120" />
+    </div>
+    <div class="flex flex-col gap-1 sm:col-span-2">
+      <label for="imagen" class="text-sm font-semibold">Imagen (enlace)</label>
+      <input
+        pInputText
+        id="imagen"
+        type="url"
+        formControlName="imagenUrl"
+        maxlength="500"
+        placeholder="https://…"
+      />
+      @if (invalido('imagenUrl')) {
+        <small class="text-red-700">Debe ser un enlace http:// o https://</small>
+      }
+      <img
+        [src]="vistaPrevia() || 'img/campus.svg'"
+        alt="Vista previa de la imagen"
+        (error)="imagenFallida($event)"
+        class="mt-1 h-28 w-44 rounded-lg object-cover"
+      />
+    </div>
+
+    <h3 class="font-semibold sm:col-span-2">Costos referenciales en soles</h3>
+    @for (costo of costos; track costo.campo) {
+      <div class="flex flex-col gap-1">
+        <label [for]="costo.campo" class="text-sm font-semibold">{{ costo.texto }} *</label>
+        <p-inputnumber
+          [inputId]="costo.campo"
+          [formControlName]="costo.campo"
+          [min]="0"
+          [maxFractionDigits]="2"
+          prefix="S/ "
+          [fluid]="true"
+        />
+      </div>
+    }
+
+    <div class="flex flex-col gap-1 sm:col-span-2">
+      <label for="beneficio" class="text-sm font-semibold">Tipo de beneficio *</label>
+      <input pInputText id="beneficio" formControlName="categoriaBeneficio" maxlength="60" />
+      @if (invalido('categoriaBeneficio')) {
+        <small class="text-red-700">Indique el tipo de beneficio.</small>
+      }
+    </div>
+    <div class="flex flex-col gap-1 sm:col-span-2">
+      <label for="detalle" class="text-sm font-semibold">Descripción del beneficio</label>
+      <textarea
+        pTextarea
+        id="detalle"
+        rows="2"
+        formControlName="descripcionBeneficio"
+        maxlength="500"
+      ></textarea>
+    </div>
+    <div class="flex flex-col gap-1 sm:col-span-2">
+      <label for="condiciones" class="text-sm font-semibold"
+        >Condiciones de viaje y documentos</label
+      >
+      <textarea
+        pTextarea
+        id="condiciones"
+        rows="3"
+        formControlName="condicionesViaje"
+        maxlength="2000"
+      ></textarea>
+    </div>
+
+    <div class="flex justify-end gap-2 sm:col-span-2">
+      <p-button
+        label="Cancelar"
+        severity="secondary"
+        [outlined]="true"
+        (onClick)="editando.set(null)"
+      />
+      <p-button type="submit" label="Guardar" icon="pi pi-check" [loading]="guardando()" />
+    </div>
+  </form>
+</p-dialog>

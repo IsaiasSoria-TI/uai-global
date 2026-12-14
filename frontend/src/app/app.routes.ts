@@ -78,6 +78,24 @@ export const routes: Routes = [
               ),
           },
           {
+            path: 'convenios',
+            title: 'Convenios',
+            loadComponent: () =>
+              import('./features/admin/convenios/convenios').then((m) => m.Convenios),
+          },
+          {
+            path: 'carreras',
+            title: 'Carreras',
+            loadComponent: () =>
+              import('./features/admin/carreras/carreras').then((m) => m.Carreras),
+          },
+          {
+            path: 'reportes',
+            title: 'Reportes',
+            loadComponent: () =>
+              import('./features/admin/reportes/reportes').then((m) => m.Reportes),
+          },
+          {
             path: 'postulaciones',
             title: 'Postulaciones',
             loadComponent: () =>

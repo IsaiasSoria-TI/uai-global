@@ -1,0 +1,220 @@
+<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-bold">Convocatorias</h1>
+  <p-button
+    label="Nueva convocatoria"
+    icon="pi pi-plus"
+    [disabled]="carga.cargando() || carga.error()"
+    (onClick)="formulario.set({ convocatoria: null })"
+  />
+</div>
+
+<app-estado
+  [cargando]="carga.cargando()"
+  [error]="carga.error()"
+  [vacio]="!carga.datos().convocatorias.length"
+  textoVacio="Todavía no hay convocatorias."
+  (reintentar)="carga.cargar()"
+>
+  <section class="tarjeta mb-4 grid gap-3 p-4 md:grid-cols-[1fr_16rem]" aria-label="Filtros">
+    <input
+      pInputText
+      type="search"
+      aria-label="Buscar por título, universidad, país o periodo"
+      placeholder="Buscar convocatoria"
+      [ngModel]="texto()"
+      (ngModelChange)="texto.set($event)"
+    />
+    <p-select
+      ariaLabel="Alcance"
+      [options]="alcances"
+      [ngModel]="alcance()"
+      (ngModelChange)="alcance.set($event)"
+      [showClear]="true"
+      placeholder="Todos los alcances"
+      appendTo="body"
+    />
+  </section>
+
+  @if (resultados().length) {
+    <div class="tarjeta hidden overflow-hidden md:block">
+      <p-table [value]="pagina()">
+        <ng-template #header>
+          <tr>
+            <th scope="col">Convocatoria</th>
+            <th scope="col">Cierre</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Postul.</th>
+            <th scope="col" class="text-right">Acciones</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-c>
+          <tr>
+            <td>
+              <div class="flex items-center gap-3">
+                <img
+                  [src]="c.imagenUrl || 'img/campus.svg'"
+                  alt=""
+                  (error)="imagenFallida($event)"
+                  class="h-12 w-16 shrink-0 rounded-lg object-cover"
+                />
+                <div>
+                  <p class="font-semibold">{{ c.titulo }}</p>
+                  <p class="text-sm text-slate-500">
+                    {{ c.universidad }} · {{ c.pais }} · {{ c.periodo }}
+                  </p>
+                  <app-etiqueta-alcance [valor]="c.alcance" />
+                </div>
+              </div>
+            </td>
+            <td>{{ c.fechaCierrePostulacion | date: 'dd/MM/yyyy' }}</td>
+            <td>
+              <ng-container
+                [ngTemplateOutlet]="estado"
+                [ngTemplateOutletContext]="{ $implicit: c }"
+              />
+            </td>
+            <td>{{ c.postulaciones }}</td>
+            <td>
+              <ng-container
+                [ngTemplateOutlet]="acciones"
+                [ngTemplateOutletContext]="{ $implicit: c }"
+              />
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+
+    <div class="flex flex-col gap-3 md:hidden">
+      @for (c of pagina(); track c.id) {
+        <article class="tarjeta p-4">
+          <div class="mb-2 flex gap-3">
+            <img
+              [src]="c.imagenUrl || 'img/campus.svg'"
+              alt=""
+              (error)="imagenFallida($event)"
+              class="h-12 w-16 shrink-0 rounded-lg object-cover"
+            />
+            <div class="min-w-0">
+              <h2 class="font-semibold">{{ c.titulo }}</h2>
+              <p class="text-sm text-slate-500">
+                {{ c.universidad }} · {{ c.pais }} · {{ c.periodo }}
+              </p>
+            </div>
+          </div>
+          <div class="mb-2 flex flex-wrap items-center gap-2 text-sm">
+            <app-etiqueta-alcance [valor]="c.alcance" />
+            <ng-container
+              [ngTemplateOutlet]="estado"
+              [ngTemplateOutletContext]="{ $implicit: c }"
+            />
+            <span
+              >Cierra {{ c.fechaCierrePostulacion | date: 'dd/MM/yyyy' }} ·
+              {{ c.postulaciones }} postulación(es)</span
+            >
+          </div>
+          <ng-container
+            [ngTemplateOutlet]="acciones"
+            [ngTemplateOutletContext]="{ $implicit: c }"
+          />
+        </article>
+      }
+    </div>
+
+    @if (resultados().length > porPagina) {
+      <p-paginator
+        [rows]="porPagina"
+        [first]="primero()"
+        [totalRecords]="resultados().length"
+        (onPageChange)="irA($event.first ?? 0)"
+      />
+    }
+  } @else {
+    <p class="tarjeta p-8 text-center text-slate-600">
+      Ninguna convocatoria coincide con los filtros.
+    </p>
+  }
+</app-estado>
+
+<ng-template #estado let-c>
+  @if (c.estado === 'BORRADOR') {
+    <span
+      class="rounded-md border border-slate-300 bg-slate-100 px-2 py-1 text-xs font-bold text-slate-700"
+      >Borrador</span
+    >
+  } @else {
+    <app-etiqueta-estado [valor]="c.estadoVisible" />
+  }
+</ng-template>
+
+<ng-template #acciones let-c>
+  <div class="flex flex-wrap justify-end">
+    <p-button
+      icon="pi pi-pencil"
+      [text]="true"
+      [ariaLabel]="'Editar ' + c.titulo"
+      title="Editar"
+      (onClick)="formulario.set({ convocatoria: c })"
+    />
+    @if (c.estado !== 'PUBLICADA') {
+      <p-button
+        icon="pi pi-globe"
+        [text]="true"
+        severity="success"
+        [ariaLabel]="'Publicar ' + c.titulo"
+        title="Publicar"
+        [disabled]="ocupado()"
+        (onClick)="publicar(c)"
+      />
+    } @else {
+      <p-button
+        icon="pi pi-lock"
+        [text]="true"
+        severity="warn"
+        [ariaLabel]="'Cerrar ' + c.titulo"
+        title="Cerrar"
+        [disabled]="ocupado()"
+        (onClick)="cerrar(c)"
+      />
+    }
+    <p-button
+      icon="pi pi-copy"
+      [text]="true"
+      severity="secondary"
+      [ariaLabel]="'Duplicar ' + c.titulo"
+      title="Duplicar"
+      [disabled]="ocupado()"
+      (onClick)="duplicar(c)"
+    />
+    @if (c.estado === 'BORRADOR' && !c.postulaciones) {
+      <p-button
+        icon="pi pi-trash"
+        [text]="true"
+        severity="danger"
+        [ariaLabel]="'Eliminar ' + c.titulo"
+        title="Eliminar"
+        [disabled]="ocupado()"
+        (onClick)="eliminar(c)"
+      />
+    }
+  </div>
+</ng-template>
+
+<p-dialog
+  [header]="formulario()?.convocatoria ? 'Editar convocatoria' : 'Nueva convocatoria'"
+  [visible]="!!formulario()"
+  (visibleChange)="formulario.set(null)"
+  [modal]="true"
+  [style]="{ width: '48rem' }"
+  [breakpoints]="{ '800px': '95vw' }"
+>
+  @if (formulario(); as f) {
+    <app-formulario-convocatoria
+      [convocatoria]="f.convocatoria"
+      [convenios]="carga.datos().convenios"
+      [carreras]="carga.datos().carreras"
+      (guardada)="guardada()"
+      (cancelar)="formulario.set(null)"
+    />
+  }
+</p-dialog>

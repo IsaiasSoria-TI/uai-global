@@ -21,6 +21,7 @@ import {
   ESTADOS_POSTULACION,
   PostulacionAdmin,
 } from '../../../shared/models/postulacion.model';
+import { sinAcentos } from '../../../shared/utils/texto';
 import { GestionFormatos } from './gestion-formatos';
 import { RevisionService } from './revision.service';
 
@@ -28,8 +29,6 @@ const POR_PAGINA = 8;
 
 const opciones = (estados: EstadoPostulacion[]) =>
   estados.map((value) => ({ value, label: ESTADOS_POSTULACION[value] }));
-
-const sinAcentos = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 @Component({
   selector: 'app-postulaciones',

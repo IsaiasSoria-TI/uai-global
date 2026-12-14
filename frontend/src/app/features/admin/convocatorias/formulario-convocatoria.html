@@ -1,0 +1,188 @@
+<form [formGroup]="formulario" (ngSubmit)="guardar()" class="grid gap-3 sm:grid-cols-2" novalidate>
+  <div class="flex flex-col gap-1 sm:col-span-2">
+    <label for="convenio" class="text-sm font-semibold">Convenio *</label>
+    <p-select
+      inputId="convenio"
+      formControlName="convenioId"
+      [options]="opcionesConvenio()"
+      [filter]="true"
+      filterBy="label"
+      placeholder="Elija un convenio"
+      appendTo="body"
+      [fluid]="true"
+    />
+    @if (invalido('convenioId')) {
+      <small class="text-red-700">Seleccione el convenio.</small>
+    }
+    @if (vistaPrevia(); as v) {
+      <figure class="mt-1 flex items-center gap-3">
+        <img
+          [src]="v.imagenUrl || 'img/campus.svg'"
+          [alt]="'Vista previa de la imagen de ' + v.universidad"
+          (error)="imagenFallida($event)"
+          class="h-24 w-36 rounded-lg object-cover"
+        />
+        <figcaption class="text-sm text-slate-500">
+          {{ v.universidad }} · {{ v.ciudad }}, {{ v.pais }}<br />La imagen y los costos se editan
+          en «Convenios».
+        </figcaption>
+      </figure>
+    }
+  </div>
+
+  <div class="flex flex-col gap-1 sm:col-span-2">
+    <label for="titulo" class="text-sm font-semibold">Título *</label>
+    <input
+      pInputText
+      id="titulo"
+      formControlName="titulo"
+      maxlength="150"
+      [attr.aria-invalid]="invalido('titulo')"
+    />
+    @if (invalido('titulo')) {
+      <small class="text-red-700">Escriba el título.</small>
+    }
+  </div>
+  <div class="flex flex-col gap-1 sm:col-span-2">
+    <label for="descripcion" class="text-sm font-semibold">Descripción *</label>
+    <textarea
+      pTextarea
+      id="descripcion"
+      rows="3"
+      formControlName="descripcion"
+      maxlength="1000"
+      [attr.aria-invalid]="invalido('descripcion')"
+    ></textarea>
+    @if (invalido('descripcion')) {
+      <small class="text-red-700">Escriba la descripción.</small>
+    }
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <label for="periodo" class="text-sm font-semibold">Periodo *</label>
+    <input pInputText id="periodo" formControlName="periodo" maxlength="20" placeholder="2027-I" />
+    @if (invalido('periodo')) {
+      <small class="text-red-700">Indique el periodo.</small>
+    }
+  </div>
+  <div class="flex flex-col gap-1">
+    <label for="vacantes" class="text-sm font-semibold">Vacantes *</label>
+    <p-inputnumber
+      inputId="vacantes"
+      formControlName="vacantes"
+      [min]="1"
+      [max]="1000"
+      [fluid]="true"
+    />
+    @if (invalido('vacantes')) {
+      <small class="text-red-700">Debe haber al menos 1 vacante.</small>
+    }
+  </div>
+  <div class="flex flex-col gap-1">
+    <label for="apertura" class="text-sm font-semibold">Apertura *</label>
+    <input pInputText id="apertura" type="date" formControlName="fechaInicioPostulacion" />
+    @if (invalido('fechaInicioPostulacion')) {
+      <small class="text-red-700">Indique la fecha de apertura.</small>
+    }
+  </div>
+  <div class="flex flex-col gap-1">
+    <label for="cierre" class="text-sm font-semibold">Cierre *</label>
+    <input pInputText id="cierre" type="date" formControlName="fechaCierrePostulacion" />
+    @if (invalido('fechaCierrePostulacion')) {
+      <small class="text-red-700">Indique la fecha de cierre.</small>
+    }
+  </div>
+
+  <div class="flex flex-col gap-1 sm:col-span-2">
+    <label for="carreras" class="text-sm font-semibold">Carreras (obligatorio para publicar)</label>
+    <p-multiselect
+      inputId="carreras"
+      formControlName="carreraIds"
+      [options]="carreras()"
+      optionLabel="nombre"
+      optionValue="id"
+      display="chip"
+      placeholder="Elija las carreras"
+      appendTo="body"
+      [fluid]="true"
+    />
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <label for="nivel" class="text-sm font-semibold">Nivel</label>
+    <p-select
+      inputId="nivel"
+      formControlName="nivel"
+      [options]="niveles"
+      appendTo="body"
+      [fluid]="true"
+    />
+  </div>
+  <div class="flex flex-col gap-1">
+    <label for="modalidad" class="text-sm font-semibold">Modalidad</label>
+    <p-select
+      inputId="modalidad"
+      formControlName="modalidad"
+      [options]="modalidades"
+      appendTo="body"
+      [fluid]="true"
+    />
+  </div>
+  <div class="flex flex-col gap-1">
+    <label for="meses" class="text-sm font-semibold">Duración en meses *</label>
+    <p-inputnumber
+      inputId="meses"
+      formControlName="duracionMeses"
+      [min]="1"
+      [max]="24"
+      [fluid]="true"
+    />
+    @if (invalido('duracionMeses')) {
+      <small class="text-red-700">Entre 1 y 24 meses.</small>
+    }
+  </div>
+  <div class="flex flex-col gap-1">
+    <label for="ciclo" class="text-sm font-semibold">Ciclo mínimo (vacío: el habitual)</label>
+    <p-inputnumber
+      inputId="ciclo"
+      formControlName="cicloMinimo"
+      [min]="1"
+      [max]="14"
+      [fluid]="true"
+    />
+  </div>
+  <div class="flex items-center gap-2 sm:col-span-2">
+    <p-toggleswitch inputId="doble" formControlName="dobleTitulacion" />
+    <label for="doble" class="text-sm font-semibold">Permite doble titulación</label>
+  </div>
+
+  <div class="flex flex-col gap-1 sm:col-span-2">
+    <label for="idioma" class="text-sm font-semibold">Idioma requerido</label>
+    <input pInputText id="idioma" formControlName="idiomaRequerido" maxlength="120" />
+  </div>
+  <div class="flex flex-col gap-1 sm:col-span-2">
+    <label for="requisitos" class="text-sm font-semibold">Requisitos académicos</label>
+    <textarea
+      pTextarea
+      id="requisitos"
+      rows="3"
+      formControlName="requisitosAcademicos"
+      maxlength="2000"
+    ></textarea>
+  </div>
+  <div class="flex flex-col gap-1 sm:col-span-2">
+    <label for="ruta" class="text-sm font-semibold">Pasos de convalidación (uno por línea)</label>
+    <textarea
+      pTextarea
+      id="ruta"
+      rows="3"
+      formControlName="rutaConvalidacion"
+      maxlength="2000"
+    ></textarea>
+  </div>
+
+  <div class="flex justify-end gap-2 sm:col-span-2">
+    <p-button label="Cancelar" severity="secondary" [outlined]="true" (onClick)="cancelar.emit()" />
+    <p-button type="submit" label="Guardar" icon="pi pi-check" [loading]="guardando()" />
+  </div>
+</form>

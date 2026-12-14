@@ -8,4 +8,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface CostoDestinoRepository extends JpaRepository<CostoDestino, Long> {
 
     List<CostoDestino> findByUniversidadIdIn(Collection<Long> universidadIds);
+
+    List<CostoDestino> findByUniversidadId(Long universidadId);
 }

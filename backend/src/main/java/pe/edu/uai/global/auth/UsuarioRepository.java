@@ -12,4 +12,6 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     Optional<Usuario> buscarPorEmail(@Param("email") String email);
 
     boolean existsByCarreraId(Long carreraId);
+
+    long countByRolNombreAndActivoTrue(RolNombre nombre);
 }

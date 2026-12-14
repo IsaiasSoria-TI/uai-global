@@ -1,9 +1,21 @@
 package pe.edu.uai.global.convenio;
 
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import pe.edu.uai.global.convenio.dto.ConvenioRequest;
+import pe.edu.uai.global.convenio.dto.ConvenioResponse;
 
 @RestController
 @RequestMapping("/api/admin/convenios")
@@ -12,5 +24,19 @@ public class ConvenioController {
 
     private final ConvenioService service;
 
-    // Pendiente: endpoints del módulo.
+    @GetMapping
+    public List<ConvenioResponse> listar() {
+        return service.listar();
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ConvenioResponse crear(@Valid @RequestBody ConvenioRequest datos) {
+        return service.crear(datos);
+    }
+
+    @PutMapping("/{id}")
+    public ConvenioResponse actualizar(@PathVariable Long id, @Valid @RequestBody ConvenioRequest datos) {
+        return service.actualizar(id, datos);
+    }
 }

@@ -19,4 +19,6 @@ public interface PostulacionRepository extends JpaRepository<Postulacion, Long> 
     List<Postulacion> findByEstadoNotOrderByActualizadoEnDesc(EstadoPostulacion estado);
 
     long countByConvocatoriaIdAndEstado(Long convocatoriaId, EstadoPostulacion estado);
+
+    long countByConvocatoriaId(Long convocatoriaId);
 }

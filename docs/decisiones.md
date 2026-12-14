@@ -30,3 +30,11 @@
 - Archivos: bucket privado de Supabase Storage si hay `SUPABASE_URL` y `SUPABASE_SERVICE_KEY`; si no, carpeta `almacen-local/` (solo desarrollo, fuera de Git). La integración con Supabase Storage aún no se probó contra un proyecto real.
 - Los formatos (PDF o enlace) se administran por ahora en la pantalla de Postulaciones.
 - Los avisos del inicio muestran primero los cambios de la postulación, luego los cierres y al final las novedades.
+
+## Administración (Fase 5)
+- Una convocatoria se crea como borrador. Para publicarla necesita al menos una carrera, un cierre vigente y un convenio activo. Una cerrada se puede volver a publicar.
+- Solo se eliminan borradores sin postulaciones. La copia nace como borrador, sin postulaciones ni formatos.
+- No se pueden bajar las vacantes por debajo de las postulaciones ya aceptadas.
+- El convenio se edita junto con su universidad, su imagen (solo enlace) y los costos del destino. Si la universidad ya existe (mismo nombre y país) se reutiliza y sus datos cambian para todos sus convenios. Los convenios no se eliminan: se marcan como inactivos.
+- Una carrera usada por un estudiante o una convocatoria no se puede eliminar.
+- Reportes: solo cuentan las postulaciones enviadas. La tasa es el porcentaje de estudiantes activos con al menos una.
