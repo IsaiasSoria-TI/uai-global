@@ -17,5 +17,6 @@
 - Las convocatorias COIL son en línea: su presupuesto de viaje es cero.
 - El estado (Abierta, Próxima, Cerrada) se calcula al consultar. Un convenio inactivo se muestra como Cerrada.
 - El listado incluye las cerradas. Los filtros se aplican en el navegador y se reflejan en la URL.
-- Los filtros van en una barra lateral (en celular, en un panel desplegable).
+- El menú va en una barra lateral y los filtros en otra (en celular: menú arriba y filtros en un panel desplegable).
+- No hay campana de notificaciones: las alertas se muestran como avisos en el inicio del estudiante.
 - Alertas: novedades de los últimos 14 días y cierres en 7 días, de la carrera y nivel del estudiante, y cambios de sus postulaciones. Sin correos.

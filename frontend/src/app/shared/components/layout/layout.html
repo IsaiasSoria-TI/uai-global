@@ -4,85 +4,36 @@
   </button>
 
   <header class="bg-linear-135 from-marino to-marino-claro text-white">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+    <div class="flex items-center justify-between gap-3 px-4 py-3">
       <a routerLink="/" class="flex items-center gap-2 text-lg font-bold">
         <app-logo alto="h-12" [claro]="true" />
         <span class="hidden sm:inline">UAI Global</span>
       </a>
 
-      @if (!esAdmin()) {
-        <nav class="hidden gap-1 md:flex" aria-label="Principal">
-          @for (e of enlacesEstudiante; track e.ruta) {
-            <a
-              [routerLink]="e.ruta"
-              routerLinkActive="bg-white/15"
-              class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-white/10"
-            >
-              <i class="pi {{ e.icono }} mr-1" aria-hidden="true"></i>{{ e.texto }}
-            </a>
-          }
-        </nav>
-      }
-
       @if (auth.usuario(); as usuario) {
-        <div class="flex items-center gap-2">
-          @if (!esAdmin()) {
-            <button type="button" class="relative cursor-pointer rounded-lg p-2 hover:bg-white/10"
-              [attr.aria-label]="'Alertas, ' + alertas.sinVer() + ' sin ver'" (click)="panel.toggle($event); alertas.marcarVistas()">
-              <i class="pi pi-bell text-lg" aria-hidden="true"></i>
-              @if (alertas.sinVer()) {
-                <span class="absolute -top-0.5 -right-0.5 min-w-5 rounded-full bg-red-600 px-1 text-xs font-bold">{{ alertas.sinVer() }}</span>
-              }
-            </button>
-            <p-popover #panel>
-              <ul class="flex max-h-96 w-72 flex-col gap-2 overflow-y-auto">
-                @for (a of alertas.alertas(); track a.clave) {
-                  <li>
-                    <a [routerLink]="['/estudiante/convocatorias', a.convocatoriaId]" (click)="panel.hide()" class="flex gap-2 rounded-lg p-2 text-sm hover:bg-slate-100">
-                      <i class="pi {{ iconos[a.tipo] }} mt-0.5 text-primary" aria-hidden="true"></i>
-                      <span>{{ a.mensaje }}</span>
-                    </a>
-                  </li>
-                } @empty {
-                  <li class="p-2 text-sm text-slate-500">No tiene alertas por ahora.</li>
-                }
-              </ul>
-            </p-popover>
-          }
+        <div class="flex items-center gap-3">
           <span class="hidden text-sm sm:inline">{{ usuario.nombres }} {{ usuario.apellidos }}</span>
           <p-button label="Salir" icon="pi pi-sign-out" severity="secondary" size="small" (onClick)="auth.logout()" />
         </div>
       }
     </div>
-
-    @if (!esAdmin()) {
-      <nav class="flex gap-1 overflow-x-auto px-3 pb-2 md:hidden" aria-label="Principal">
-        @for (e of enlacesEstudiante; track e.ruta) {
-          <a [routerLink]="e.ruta" routerLinkActive="bg-white/15" class="shrink-0 rounded-lg px-3 py-2 text-sm">
-            <i class="pi {{ e.icono }} mr-1" aria-hidden="true"></i>{{ e.texto }}
-          </a>
-        }
-      </nav>
-    }
   </header>
 
   <div class="flex flex-1 flex-col lg:flex-row">
-    @if (esAdmin()) {
-      <nav
-        class="flex shrink-0 gap-1 overflow-x-auto bg-linear-to-b from-[#0b192c] to-[#132a4a] p-3 text-slate-300 lg:w-64 lg:flex-col"
-        aria-label="Administración"
-      >
-        @for (e of enlacesAdmin; track e.ruta) {
-          <a
-            [routerLink]="e.ruta"
-            routerLinkActive="bg-sky-400/15 text-white"
-            class="shrink-0 rounded-lg px-3 py-2.5 font-medium hover:bg-sky-400/15 hover:text-white"
-          >
-            <i class="pi {{ e.icono }} mr-2" aria-hidden="true"></i>{{ e.texto }}
-          </a>
-        }
-      </nav>
-    }
+    <nav
+      class="flex shrink-0 gap-1 overflow-x-auto bg-linear-to-b from-[#0b192c] to-[#132a4a] p-3 text-slate-300 lg:w-56 lg:flex-col"
+      [attr.aria-label]="esAdmin() ? 'Administración' : 'Principal'"
+    >
+      @for (e of enlaces(); track e.ruta) {
+        <a
+          [routerLink]="e.ruta"
+          routerLinkActive="bg-sky-400/15 text-white"
+          class="shrink-0 rounded-lg px-3 py-2.5 font-medium hover:bg-sky-400/15 hover:text-white"
+        >
+          <i class="pi {{ e.icono }} mr-2" aria-hidden="true"></i>{{ e.texto }}
+        </a>
+      }
+    </nav>
 
     <main #contenido tabindex="-1" class="mx-auto w-full max-w-7xl min-w-0 flex-1 px-4 py-6">
       <router-outlet />

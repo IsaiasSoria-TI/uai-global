@@ -70,7 +70,7 @@
   <div class="min-w-0 flex-1">
     <app-estado [cargando]="carga.cargando()" [error]="carga.error()" [vacio]="!resultados().length"
       textoVacio="No hay convocatorias con los filtros elegidos." (reintentar)="carga.cargar()">
-      <ul class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3">
         @for (c of pagina(); track c.id) {
           <li>
             <app-tarjeta-convocatoria [convocatoria]="c" [seleccionada]="estaSeleccionada(c.id)" (comparar)="seleccionar(c.id, $event)" [puedeAgregar]="seleccionadas().length < maximo" (limite)="avisarLimite()" />

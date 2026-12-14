@@ -1,9 +1,8 @@
 import { Component, computed, DestroyRef, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
-import { PopoverModule } from 'primeng/popover';
 
-import { AlertasService, ICONOS_ALERTA } from '../../../core/alertas/alertas.service';
+import { AlertasService } from '../../../core/alertas/alertas.service';
 
 import { AuthService } from '../../../core/auth/auth.service';
 import { Logo } from '../logo/logo';
@@ -31,16 +30,14 @@ const ADMIN: Enlace[] = [
 
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonModule, PopoverModule, Logo],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonModule, Logo],
   templateUrl: './layout.html',
 })
 export class Layout {
   protected readonly auth = inject(AuthService);
   protected readonly alertas = inject(AlertasService);
-  protected readonly iconos = ICONOS_ALERTA;
   protected readonly esAdmin = computed(() => this.auth.usuario()?.rol === 'ADMIN');
-  protected readonly enlacesEstudiante = ESTUDIANTE;
-  protected readonly enlacesAdmin = ADMIN;
+  protected readonly enlaces = computed(() => (this.esAdmin() ? ADMIN : ESTUDIANTE));
   protected readonly anio = new Date().getFullYear();
 
   constructor() {
