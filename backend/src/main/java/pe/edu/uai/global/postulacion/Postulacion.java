@@ -17,14 +17,15 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "postulacion")
 @Getter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Setter
+@NoArgsConstructor
 public class Postulacion {
 
     @Id
@@ -49,4 +50,8 @@ public class Postulacion {
     @CreationTimestamp
     @Column(name = "creado_en", nullable = false, updatable = false)
     private Instant creadoEn;
+
+    @org.hibernate.annotations.UpdateTimestamp
+    @Column(name = "actualizado_en", nullable = false)
+    private Instant actualizadoEn;
 }

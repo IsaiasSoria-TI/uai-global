@@ -11,14 +11,15 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "convenio")
 @Getter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Setter
+@NoArgsConstructor
 public class Convenio {
 
     @Id
@@ -40,4 +41,13 @@ public class Convenio {
 
     @Column(nullable = false)
     private boolean activo;
+
+    @Column(name = "categoria_beneficio", nullable = false, length = 60)
+    private String categoriaBeneficio = "Sin beneficio especificado";
+
+    @Column(name = "descripcion_beneficio", length = 500)
+    private String descripcionBeneficio;
+
+    @Column(name = "condiciones_viaje", length = 2000)
+    private String condicionesViaje;
 }
