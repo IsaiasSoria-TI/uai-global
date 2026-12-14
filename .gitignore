@@ -17,3 +17,9 @@ frontend/.angular/
 *.log
 .DS_Store
 Thumbs.db
+
+# Prototipo de referencia y archivos de desarrollo
+referencia/
+portal-convenio.zip
+almacen-local/
+backend/almacen-local/
