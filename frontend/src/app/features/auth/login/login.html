@@ -6,9 +6,6 @@
     @if (expirada()) {
       <p-message severity="warn">Tu sesión expiró. Ingresa de nuevo.</p-message>
     }
-    @if (registrado()) {
-      <p-message severity="success">Cuenta creada. Ya puede ingresar.</p-message>
-    }
 
     <div class="flex flex-col gap-1">
       <label for="email" class="text-sm font-medium">Correo</label>
@@ -39,9 +36,8 @@
     </button>
     @if (ayuda()) {
       <p-message severity="info">
-        Contacte a la oficina de convenios de su sede. Allí le asignarán una contraseña temporal.
+        Su cuenta la administra la universidad. Contacte a la oficina de convenios de su sede.
       </p-message>
     }
-    <p>¿Es estudiante y no tiene cuenta? <a routerLink="/registro" class="font-semibold text-primary underline">Regístrese</a></p>
   </div>
 </app-panel-marca>

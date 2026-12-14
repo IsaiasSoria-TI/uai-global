@@ -21,7 +21,6 @@ const ADMIN: Enlace[] = [
   { ruta: '/admin/convocatorias', texto: 'Convocatorias', icono: 'pi-megaphone' },
   { ruta: '/admin/convenios', texto: 'Convenios', icono: 'pi-building-columns' },
   { ruta: '/admin/postulaciones', texto: 'Postulaciones', icono: 'pi-inbox' },
-  { ruta: '/admin/estudiantes', texto: 'Estudiantes', icono: 'pi-users' },
   { ruta: '/admin/carreras', texto: 'Carreras', icono: 'pi-graduation-cap' },
   { ruta: '/admin/reportes', texto: 'Reportes', icono: 'pi-chart-pie' },
 ];

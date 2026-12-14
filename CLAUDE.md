@@ -22,6 +22,7 @@ cd frontend; pnpm start                # http://localhost:4200
 - Cada pantalla tiene carga, error con «Reintentar» y vacío; en celular, tarjetas en vez de tablas.
 - Los permisos se validan en el backend; cada estudiante solo ve y modifica lo suyo.
 - No leer ni mostrar `.env`.
+- El portal solo inicia sesión: no crear registro, perfil ni gestión de contraseñas. Las cuentas son de la universidad.
 
 ## Identidad visual
 - Primario `#1d4ed8` (paleta `blue` con `definePreset`), azul oscuro `#0f294a`, acento `#0d9488`.

@@ -25,7 +25,7 @@ public class AuthService {
         String email = request.email().toLowerCase(Locale.ROOT);
         intentos.comprobar(email);
         try {
-            if (PoliticaClave.excede(request.password())) {
+            if (request.password().getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
                 throw new org.springframework.security.authentication.BadCredentialsException("Clave demasiado larga");
             }
             authenticationManager.authenticate(
@@ -41,6 +41,6 @@ public class AuthService {
         JwtService.Token token = jwtService.emitir(usuario.getEmail(), rol);
 
         return new LoginResponse(token.valor(), token.expiraEn(),
-                new UsuarioResponse(usuario.getNombres(), usuario.getApellidos(), usuario.getEmail(), rol, usuario.isClaveTemporal()));
+                new UsuarioResponse(usuario.getNombres(), usuario.getApellidos(), usuario.getEmail(), rol));
     }
 }

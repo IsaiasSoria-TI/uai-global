@@ -16,16 +16,9 @@ import pe.edu.uai.global.auth.dto.LoginResponse;
 public class AuthController {
 
     private final AuthService authService;
-    private final RegistroService registroService;
 
     @PostMapping("/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
         return authService.login(request);
-    }
-
-    @PostMapping("/registro")
-    @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.CREATED)
-    public void registro(@Valid @RequestBody pe.edu.uai.global.auth.dto.RegistroRequest request) {
-        registroService.registrar(request);
     }
 }

@@ -26,14 +26,7 @@
 
       @if (auth.usuario(); as usuario) {
         <div class="flex items-center gap-2">
-          <a
-            routerLink="/perfil"
-            class="rounded-lg px-2 py-1 text-sm hover:bg-white/10"
-            aria-label="Mi perfil"
-          >
-            <i class="pi pi-user sm:mr-1" aria-hidden="true"></i>
-            <span class="hidden sm:inline">{{ usuario.nombres }} {{ usuario.apellidos }}</span>
-          </a>
+          <span class="hidden text-sm sm:inline">{{ usuario.nombres }} {{ usuario.apellidos }}</span>
           <p-button label="Salir" icon="pi pi-sign-out" severity="secondary" size="small" (onClick)="auth.logout()" />
         </div>
       }

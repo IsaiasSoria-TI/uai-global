@@ -1,15 +1,13 @@
 # Decisiones
 
 ## Datos
-- Por ahora los datos son locales. Los cambios de esquema quedan en `database/` para aplicarlos después en Supabase.
+- Por ahora los datos son locales. Los cambios de esquema quedan en `database/` para aplicarlos después.
 
-## Cuentas (Fase 1B)
-- Registro solo con correos `@autonomadeica.edu.pe`; se cambia con la variable `REGISTRO_DOMINIO`.
-- No hay verificación por correo (no se envían correos): queda pendiente para producción.
-- Si el correo ya existe, el registro responde con un mensaje genérico. Sin verificación por correo no se puede ocultar del todo que la cuenta existe.
+## Cuentas
+- El portal solo inicia sesión: no hay registro, perfil ni cambio o recuperación de contraseñas. Las cuentas y los datos del estudiante (sede, carrera, nivel, ciclo) vendrán de la base de datos de la universidad.
+- Mientras no exista esa conexión, el login valida contra la tabla `usuario` local.
 - Bloqueo de 15 minutos tras 5 intentos fallidos, por correo y en memoria. Se cuenta igual si la cuenta no existe. Con varias instancias habría que guardarlo en la base de datos.
 - Una cuenta desactivada no puede iniciar sesión ni seguir usando un token ya emitido.
-- El estudiante puede actualizar su nivel y ciclo en «Mi perfil», porque cambian cada semestre.
-- La contraseña temporal la asigna un ADMIN, se muestra una sola vez y la aplicación pide cambiarla.
-- Asignar una clave temporal no cierra las sesiones ya abiertas; caducan solas (2 horas).
-- Las listas se paginan en el navegador: los volúmenes esperados son pequeños.
+
+## Pendiente de definir
+- Cómo se conectará el portal con la universidad (base de datos directa, API o inicio de sesión único).

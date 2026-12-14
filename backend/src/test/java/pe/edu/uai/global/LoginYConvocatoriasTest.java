@@ -52,8 +52,7 @@ import pe.edu.uai.global.security.UsuarioDetailsService;
 @WebMvcTest(controllers = { AuthController.class, ConvocatoriaController.class },
         properties = "app.jwt.secret=clave-solo-para-pruebas-automaticas-0123456789")
 @Import({ SecurityConfig.class, AppConfig.class, JwtService.class, UsuarioDetailsService.class,
-        AuthService.class, ConvocatoriaService.class, pe.edu.uai.global.auth.RegistroService.class,
-        pe.edu.uai.global.auth.LoginIntentos.class })
+        AuthService.class, ConvocatoriaService.class, pe.edu.uai.global.auth.LoginIntentos.class })
 @EnableConfigurationProperties(JwtProperties.class)
 class LoginYConvocatoriasTest {
 
@@ -71,15 +70,6 @@ class LoginYConvocatoriasTest {
 
     @MockitoBean
     private ConvocatoriaRepository convocatorias;
-
-    @MockitoBean
-    private pe.edu.uai.global.auth.RolRepository roles;
-
-    @MockitoBean
-    private pe.edu.uai.global.common.catalogo.SedeRepository sedes;
-
-    @MockitoBean
-    private pe.edu.uai.global.common.catalogo.CarreraRepository carreras;
 
     @BeforeEach
     void usuarioDePrueba() {
@@ -146,6 +136,25 @@ class LoginYConvocatoriasTest {
     void estudianteNoAccedeARutasDeAdministracion() throws Exception {
         mvc.perform(get("/api/admin/reportes").header(HttpHeaders.AUTHORIZATION, "Bearer " + token()))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void trasCincoFallosSeBloqueaAunqueLaCuentaNoExista() throws Exception {
+        String cuerpo = credenciales("nadie@uai.test", "mala");
+        for (int i = 0; i < 5; i++) {
+            mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content(cuerpo))
+                    .andExpect(status().isUnauthorized());
+        }
+        mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content(cuerpo))
+                .andExpect(status().isTooManyRequests());
+    }
+
+    @Test
+    void desactivarLaCuentaInvalidaElTokenEmitido() throws Exception {
+        String token = token();
+        when(usuarios.buscarPorEmail(EMAIL)).thenReturn(Optional.empty());
+        mvc.perform(get("/api/convocatorias").header(HttpHeaders.AUTHORIZATION, "Bearer " + token))
+                .andExpect(status().isUnauthorized());
     }
 
     private String token() throws Exception {

@@ -63,9 +63,6 @@ public class Usuario {
 
     private Integer ciclo;
 
-    @Column(name = "clave_temporal", nullable = false)
-    private boolean claveTemporal;
-
     @Column(nullable = false)
     private boolean activo;
 

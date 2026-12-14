@@ -6,7 +6,7 @@ Requisitos del reto: (1) convocatorias y cronogramas con alertas de fechas, vaca
 
 - [x] Preparación: referencia, `CLAUDE.md`, plan
 - [x] Fase 1: tema y layout
-- [x] Fase 1B: login, registro, perfil, bloqueo, sesión expirada
+- [x] Fase 1B: solo login (sin registro ni perfil), bloqueo y sesión expirada
 - [ ] Fase 2: datos y API
 - [ ] Fase 3: catálogo, alertas y comparador
 - [ ] Fase 4: detalle y calculadora

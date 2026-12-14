@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, input, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { MessageModule } from 'primeng/message';
@@ -14,7 +14,7 @@ import { PanelMarca } from '../../../shared/components/panel-marca/panel-marca';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, ButtonModule, InputTextModule, MessageModule, PasswordModule, PanelMarca],
+  imports: [ReactiveFormsModule, ButtonModule, InputTextModule, MessageModule, PasswordModule, PanelMarca],
   templateUrl: './login.html',
 })
 export class Login {
@@ -25,7 +25,6 @@ export class Login {
   // Parámetros de la URL
   readonly expirada = input<string>();
   readonly returnUrl = input<string>();
-  readonly registrado = input<string>();
 
   protected readonly form = this.fb.group({
     email: ['', [Validators.required, Validators.email, Validators.maxLength(150)]],
@@ -62,12 +61,9 @@ export class Login {
   }
 
   private destino(usuario: Usuario): string {
-    if (usuario.claveTemporal) {
-      return '/perfil';
-    }
     // Solo rutas internas del área del propio rol.
     const area = usuario.rol === 'ADMIN' ? '/admin/' : '/estudiante/';
     const url = this.returnUrl();
-    return url && (url.startsWith(area) || url === '/perfil') ? url : this.auth.rutaInicial(usuario.rol);
+    return url?.startsWith(area) ? url : this.auth.rutaInicial(usuario.rol);
   }
 }

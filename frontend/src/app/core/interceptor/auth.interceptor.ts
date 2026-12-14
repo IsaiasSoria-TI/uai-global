@@ -5,7 +5,7 @@ import { catchError, throwError } from 'rxjs';
 
 import { AuthService } from '../auth/auth.service';
 
-const PUBLICAS = ['/api/auth/', '/api/publico/'];
+const PUBLICAS = ['/api/auth/'];
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   if (!req.url.startsWith('/api/') || PUBLICAS.some((ruta) => req.url.startsWith(ruta))) {

@@ -35,13 +35,6 @@ export class AuthService {
     });
   }
 
-  claveCambiada(): void {
-    const sesion = this.sesion();
-    if (sesion) {
-      this.guardar({ ...sesion, usuario: { ...sesion.usuario, claveTemporal: false } });
-    }
-  }
-
   private guardar(sesion: Sesion): void {
     sessionStorage.setItem(CLAVE, JSON.stringify(sesion));
     this.sesion.set(sesion);
