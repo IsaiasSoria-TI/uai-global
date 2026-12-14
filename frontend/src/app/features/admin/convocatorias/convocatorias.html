@@ -201,6 +201,7 @@
 </ng-template>
 
 <p-dialog
+  closeAriaLabel="Cerrar"
   [header]="formulario()?.convocatoria ? 'Editar convocatoria' : 'Nueva convocatoria'"
   [visible]="!!formulario()"
   (visibleChange)="formulario.set(null)"

@@ -1,6 +1,18 @@
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 
+/** El texto de avisos de Aura no llega al contraste mínimo (4.5:1) sobre su fondo claro. */
+const AVISOS = {
+  colorScheme: {
+    light: {
+      info: { color: '{blue.700}' },
+      success: { color: '{green.700}' },
+      warn: { color: '{yellow.800}' },
+      error: { color: '{red.700}' },
+    },
+  },
+};
+
 /** Aura con la paleta `blue` como color primario (#1d4ed8 es blue.700). */
 export const UaiPreset = definePreset(Aura, {
   semantic: {
@@ -28,4 +40,5 @@ export const UaiPreset = definePreset(Aura, {
       },
     },
   },
+  components: { message: AVISOS, toast: AVISOS },
 });

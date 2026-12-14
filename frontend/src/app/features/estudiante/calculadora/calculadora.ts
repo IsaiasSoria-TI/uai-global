@@ -21,7 +21,7 @@ interface Destino {
   imports: [FormsModule, SelectModule, CalculadoraPresupuesto, Estado],
   template: `
     <h1 class="mb-1 text-2xl font-bold">Calculadora de presupuesto</h1>
-    <p class="mb-5 text-slate-500">Elija un país y un destino, y ajuste los montos a su caso.</p>
+    <p class="mb-5 text-slate-600">Elija un país y un destino, y ajuste los montos a su caso.</p>
 
     <app-estado [cargando]="destinos.cargando()" [error]="destinos.error()" [vacio]="!destinos.datos().length"
       textoVacio="Todavía no hay destinos registrados." (reintentar)="destinos.cargar()">

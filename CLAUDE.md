@@ -55,7 +55,7 @@ No hay linter ni pruebas de frontend configurados.
 ## Estado del trabajo
 `docs/plan.md` tiene las fases y `docs/decisiones.md` las decisiones tomadas: leerlos antes de continuar y actualizarlos. Se trabaja en `feature/diseno-portal-convenio`, un commit por fase, sin push. `referencia/` (fuera de Git) es el prototipo PHP: solo referencia de diseño y funciones.
 
-Falta el acabado (Fase 7). `README.md` todavía describe el estado inicial.
+Las fases del plan están completas. Lo pendiente para producción está en `README.md`.
 
 ## Reglas
 - El frontend solo consume `/api/...`; nunca Supabase directamente.

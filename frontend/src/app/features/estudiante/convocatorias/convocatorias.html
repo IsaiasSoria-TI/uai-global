@@ -46,7 +46,7 @@
 
 <p-button label="Filtros" icon="pi pi-filter" severity="secondary" class="mb-4 block lg:hidden" (onClick)="panelFiltros.set(true)" />
 
-<p-drawer header="Filtros" [visible]="panelFiltros()" (visibleChange)="panelFiltros.set($event)">
+<p-drawer ariaCloseLabel="Cerrar" header="Filtros" [visible]="panelFiltros()" (visibleChange)="panelFiltros.set($event)">
   <ng-container [ngTemplateOutlet]="panel" [ngTemplateOutletContext]="{ $implicit: 'flex flex-col gap-3' }" />
 </p-drawer>
 
@@ -95,7 +95,7 @@
   </div>
 }
 
-<p-dialog header="Comparación" [modal]="true" [visible]="comparando()" (visibleChange)="comparando.set($event)"
+<p-dialog closeAriaLabel="Cerrar" header="Comparación" [modal]="true" [visible]="comparando()" (visibleChange)="comparando.set($event)"
   [style]="{ width: '64rem' }" [breakpoints]="{ '1100px': '95vw' }" [dismissableMask]="true">
   <div class="grid gap-4 md:grid-flow-col md:auto-cols-fr">
     @for (c of seleccionadas(); track c.id) {

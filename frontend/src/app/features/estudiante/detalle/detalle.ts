@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
@@ -37,6 +38,7 @@ export class Detalle {
   private readonly postulaciones = inject(PostulacionService);
   private readonly router = inject(Router);
   private readonly toast = inject(MessageService);
+  private readonly title = inject(Title);
 
   readonly id = input.required<string>();
   protected readonly modalidades = MODALIDADES;
@@ -66,6 +68,12 @@ export class Detalle {
   protected readonly postulando = signal(false);
 
   constructor() {
+    effect(() => {
+      const convocatoria = this.carga.datos();
+      if (convocatoria) {
+        this.title.setTitle(`${convocatoria.titulo} · UAI Global`);
+      }
+    });
     // La misma pantalla se reutiliza al pasar de una convocatoria a otra (por ejemplo, desde un aviso).
     effect(() => {
       this.id();

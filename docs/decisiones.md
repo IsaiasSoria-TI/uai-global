@@ -38,3 +38,11 @@
 - El convenio se edita junto con su universidad, su imagen (solo enlace) y los costos del destino. Si la universidad ya existe (mismo nombre y país) se reutiliza y sus datos cambian para todos sus convenios. Los convenios no se eliminan: se marcan como inactivos.
 - Una carrera usada por un estudiante o una convocatoria no se puede eliminar.
 - Reportes: solo cuentan las postulaciones enviadas. La tasa es el porcentaje de estudiantes activos con al menos una.
+
+## Acabado (Fase 7)
+- Los textos de PrimeNG que leen los lectores de pantalla están en español (`app.config.ts`). Los diálogos necesitan `closeAriaLabel`.
+- Al enviar un formulario con errores, el foco va al primer campo inválido y cada mensaje queda asociado a su campo.
+- El color del texto de los avisos se oscureció para cumplir el contraste mínimo.
+- La «X» de las confirmaciones se nombra desde `app.ts`, porque PrimeNG no ofrece otra opción.
+- Toda validación del backend lleva su propio mensaje en español (hay una prueba que lo exige).
+- Los requisitos del reto y lo pendiente para producción están en `README.md`.

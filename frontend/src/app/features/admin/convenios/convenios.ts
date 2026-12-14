@@ -16,6 +16,7 @@ import { mensajeError } from '../../../core/api/errores';
 import { Estado } from '../../../shared/components/estado/estado';
 import { ConvenioAdmin, DatosConvenio } from '../../../shared/models/admin.model';
 import { IMAGEN_POR_DEFECTO } from '../../../shared/models/convocatoria.model';
+import { enfocarPrimerError } from '../../../shared/utils/formulario';
 import { sinAcentos } from '../../../shared/utils/texto';
 import { AdminService } from '../admin.service';
 
@@ -132,8 +133,8 @@ export class Convenios implements OnInit {
     this.editando.set({ id: convenio?.id ?? null });
   }
 
-  protected invalido(campo: keyof typeof this.formulario.controls): boolean {
-    const control = this.formulario.controls[campo];
+  protected invalido(campo: string): boolean {
+    const control = this.formulario.get(campo)!;
     return control.touched && control.invalid;
   }
 
@@ -147,6 +148,7 @@ export class Convenios implements OnInit {
   protected guardar(): void {
     if (this.formulario.invalid) {
       this.formulario.markAllAsTouched();
+      enfocarPrimerError();
       this.toast.add({ severity: 'warn', summary: 'Revise los campos marcados.' });
       return;
     }

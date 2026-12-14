@@ -64,7 +64,7 @@ function leerSesion(): Sesion | null {
   try {
     const guardada = sessionStorage.getItem(CLAVE);
     const sesion = guardada ? (JSON.parse(guardada) as Sesion) : null;
-    // Se conserva aunque haya vencido, para avisar "Tu sesión expiró".
+    // Se conserva aunque haya vencido, para avisar "Su sesión expiró".
     return sesion;
   } catch {
     return null;

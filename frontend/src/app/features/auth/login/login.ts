@@ -10,6 +10,7 @@ import { PasswordModule } from 'primeng/password';
 import { Usuario } from '../../../core/auth/auth.models';
 import { AuthService } from '../../../core/auth/auth.service';
 import { mensajeError } from '../../../core/api/errores';
+import { enfocarPrimerError } from '../../../shared/utils/formulario';
 import { PanelMarca } from '../../../shared/components/panel-marca/panel-marca';
 
 @Component({
@@ -42,6 +43,7 @@ export class Login {
   protected ingresar(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      enfocarPrimerError();
       return;
     }
     this.cargando.set(true);

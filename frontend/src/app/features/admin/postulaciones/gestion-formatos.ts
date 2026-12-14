@@ -94,15 +94,20 @@ export class GestionFormatos implements OnInit {
       message: `Los estudiantes ya no podrán descargar «${f.nombre}».`,
       acceptButtonProps: { label: 'Eliminar', severity: 'danger' },
       rejectButtonProps: { label: 'Cancelar', severity: 'secondary', outlined: true },
-      accept: () =>
+      accept: () => {
+        this.guardando.set(true);
         this.service.eliminarFormato(f.id).subscribe({
           next: () => {
+            this.guardando.set(false);
             this.toast.add({ severity: 'success', summary: 'Formato eliminado.' });
             this.formatos.cargar();
           },
-          error: (e: HttpErrorResponse) =>
-            this.toast.add({ severity: 'error', summary: mensajeError(e) }),
-        }),
+          error: (e: HttpErrorResponse) => {
+            this.guardando.set(false);
+            this.toast.add({ severity: 'error', summary: mensajeError(e) });
+          },
+        });
+      },
     });
   }
 }

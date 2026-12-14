@@ -15,8 +15,8 @@ import { SkeletonModule } from 'primeng/skeleton';
         <p-skeleton height="8rem" />
       </div>
     } @else if (error()) {
-      <div class="flex flex-col items-start gap-3">
-        <p-message severity="error">No se pudo cargar la información.</p-message>
+      <div class="flex flex-col items-start gap-3" role="alert">
+        <p-message severity="error">{{ textoError() }}</p-message>
         <p-button label="Reintentar" icon="pi pi-refresh" (onClick)="reintentar.emit()" />
       </div>
     } @else if (vacio()) {
@@ -34,5 +34,6 @@ export class Estado {
   readonly error = input(false);
   readonly vacio = input(false);
   readonly textoVacio = input('No hay información para mostrar.');
+  readonly textoError = input('No se pudo cargar la información.');
   readonly reintentar = output<void>();
 }

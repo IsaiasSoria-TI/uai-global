@@ -12,7 +12,7 @@
       [fluid]="true"
     />
     @if (invalido('convenioId')) {
-      <small class="text-red-700">Seleccione el convenio.</small>
+      <small id="error-convenioId" class="text-red-700">Seleccione el convenio.</small>
     }
     @if (vistaPrevia(); as v) {
       <figure class="mt-1 flex items-center gap-3">
@@ -36,11 +36,12 @@
       pInputText
       id="titulo"
       formControlName="titulo"
-      maxlength="150"
       [attr.aria-invalid]="invalido('titulo')"
+      [attr.aria-describedby]="invalido('titulo') ? 'error-titulo' : null"
+      maxlength="150"
     />
     @if (invalido('titulo')) {
-      <small class="text-red-700">Escriba el título.</small>
+      <small id="error-titulo" class="text-red-700">Escriba el título.</small>
     }
   </div>
   <div class="flex flex-col gap-1 sm:col-span-2">
@@ -50,19 +51,28 @@
       id="descripcion"
       rows="3"
       formControlName="descripcion"
-      maxlength="1000"
       [attr.aria-invalid]="invalido('descripcion')"
+      [attr.aria-describedby]="invalido('descripcion') ? 'error-descripcion' : null"
+      maxlength="1000"
     ></textarea>
     @if (invalido('descripcion')) {
-      <small class="text-red-700">Escriba la descripción.</small>
+      <small id="error-descripcion" class="text-red-700">Escriba la descripción.</small>
     }
   </div>
 
   <div class="flex flex-col gap-1">
     <label for="periodo" class="text-sm font-semibold">Periodo *</label>
-    <input pInputText id="periodo" formControlName="periodo" maxlength="20" placeholder="2027-I" />
+    <input
+      pInputText
+      id="periodo"
+      formControlName="periodo"
+      [attr.aria-invalid]="invalido('periodo')"
+      [attr.aria-describedby]="invalido('periodo') ? 'error-periodo' : null"
+      maxlength="20"
+      placeholder="2027-I"
+    />
     @if (invalido('periodo')) {
-      <small class="text-red-700">Indique el periodo.</small>
+      <small id="error-periodo" class="text-red-700">Indique el periodo.</small>
     }
   </div>
   <div class="flex flex-col gap-1">
@@ -70,26 +80,49 @@
     <p-inputnumber
       inputId="vacantes"
       formControlName="vacantes"
+      ariaDescribedBy="error-vacantes"
       [min]="1"
       [max]="1000"
       [fluid]="true"
     />
     @if (invalido('vacantes')) {
-      <small class="text-red-700">Debe haber al menos 1 vacante.</small>
+      <small id="error-vacantes" class="text-red-700">Debe haber al menos 1 vacante.</small>
     }
   </div>
   <div class="flex flex-col gap-1">
     <label for="apertura" class="text-sm font-semibold">Apertura *</label>
-    <input pInputText id="apertura" type="date" formControlName="fechaInicioPostulacion" />
+    <input
+      pInputText
+      id="apertura"
+      type="date"
+      formControlName="fechaInicioPostulacion"
+      [attr.aria-invalid]="invalido('fechaInicioPostulacion')"
+      [attr.aria-describedby]="
+        invalido('fechaInicioPostulacion') ? 'error-fechaInicioPostulacion' : null
+      "
+    />
     @if (invalido('fechaInicioPostulacion')) {
-      <small class="text-red-700">Indique la fecha de apertura.</small>
+      <small id="error-fechaInicioPostulacion" class="text-red-700"
+        >Indique la fecha de apertura.</small
+      >
     }
   </div>
   <div class="flex flex-col gap-1">
     <label for="cierre" class="text-sm font-semibold">Cierre *</label>
-    <input pInputText id="cierre" type="date" formControlName="fechaCierrePostulacion" />
+    <input
+      pInputText
+      id="cierre"
+      type="date"
+      formControlName="fechaCierrePostulacion"
+      [attr.aria-invalid]="invalido('fechaCierrePostulacion')"
+      [attr.aria-describedby]="
+        invalido('fechaCierrePostulacion') ? 'error-fechaCierrePostulacion' : null
+      "
+    />
     @if (invalido('fechaCierrePostulacion')) {
-      <small class="text-red-700">Indique la fecha de cierre.</small>
+      <small id="error-fechaCierrePostulacion" class="text-red-700"
+        >Indique la fecha de cierre.</small
+      >
     }
   </div>
 
@@ -133,12 +166,13 @@
     <p-inputnumber
       inputId="meses"
       formControlName="duracionMeses"
+      ariaDescribedBy="error-duracionMeses"
       [min]="1"
       [max]="24"
       [fluid]="true"
     />
     @if (invalido('duracionMeses')) {
-      <small class="text-red-700">Entre 1 y 24 meses.</small>
+      <small id="error-duracionMeses" class="text-red-700">Entre 1 y 24 meses.</small>
     }
   </div>
   <div class="flex flex-col gap-1">

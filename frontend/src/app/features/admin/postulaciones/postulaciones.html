@@ -47,7 +47,8 @@
             </div>
             <p class="text-sm text-slate-600">{{ p.convocatoria }} · {{ p.universidad }}</p>
             <p class="text-sm text-slate-500">
-              {{ p.carrera }} · {{ p.sede }} · {{ p.documentos.length }} documento(s) ·
+              {{ p.carrera ?? 'Sin carrera' }} · {{ p.sede ?? 'Sin sede' }} ·
+              {{ p.documentos.length }} documento(s) ·
               {{ p.actualizadoEn | date: 'dd/MM/yyyy' }}
             </p>
             <div class="mt-auto flex items-center justify-between gap-2">
@@ -78,6 +79,7 @@
 <app-gestion-formatos />
 
 <p-dialog
+  closeAriaLabel="Cerrar"
   header="Revisar postulación"
   [visible]="!!abierta()"
   (visibleChange)="abierta.set(null)"
@@ -87,7 +89,9 @@
 >
   @if (abierta(); as p) {
     <p class="font-semibold">{{ p.estudiante }}</p>
-    <p class="text-sm text-slate-600">{{ p.email }} · {{ p.carrera }} · {{ p.sede }}</p>
+    <p class="text-sm text-slate-600">
+      {{ p.email }} · {{ p.carrera ?? 'Sin carrera' }} · {{ p.sede ?? 'Sin sede' }}
+    </p>
     <p class="mb-3 text-sm text-slate-600">{{ p.convocatoria }} · {{ p.universidad }}</p>
 
     <h3 class="mb-1 text-sm font-semibold text-slate-500">Documentos</h3>

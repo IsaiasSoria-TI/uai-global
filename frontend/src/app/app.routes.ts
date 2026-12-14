@@ -108,6 +108,7 @@ export const routes: Routes = [
   {
     path: '**',
     title: 'Página no encontrada',
+    data: { codigo: '404' },
     loadComponent: () => import('./features/errores/errores').then((m) => m.PaginaError),
   },
 ];

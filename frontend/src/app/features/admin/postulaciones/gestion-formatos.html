@@ -60,6 +60,7 @@
                     severity="danger"
                     [text]="true"
                     [ariaLabel]="'Eliminar ' + f.nombre"
+                    [disabled]="guardando()"
                     (onClick)="eliminar(f)"
                   />
                 </span>

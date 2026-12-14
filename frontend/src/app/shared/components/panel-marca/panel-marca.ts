@@ -15,11 +15,11 @@ import { Logo } from '../logo/logo';
         </div>
         <p class="max-w-md text-lg">Movilidad académica nacional e internacional para pregrado y posgrado.</p>
         <ul class="flex flex-col gap-3 text-slate-200">
-          <li><i class="pi pi-bell mr-2 text-teal-300" aria-hidden="true"></i>Convocatorias y alertas de cierre</li>
+          <li><i class="pi pi-megaphone mr-2 text-teal-300" aria-hidden="true"></i>Convocatorias y alertas de cierre</li>
           <li><i class="pi pi-calculator mr-2 text-teal-300" aria-hidden="true"></i>Calculadora de presupuesto</li>
           <li><i class="pi pi-folder-open mr-2 text-teal-300" aria-hidden="true"></i>Expediente digital</li>
         </ul>
-        <p class="text-sm text-slate-400">Sedes Chincha, Ica y Huacho</p>
+        <p class="text-sm text-slate-200">Sedes Chincha, Ica y Huacho</p>
       </section>
 
       <main class="flex items-center justify-center p-4">

@@ -57,6 +57,7 @@ import { AdminService } from '../admin.service';
                 severity="danger"
                 [text]="true"
                 [ariaLabel]="'Eliminar ' + c.nombre"
+                [disabled]="guardando()"
                 (onClick)="eliminar(c)"
               />
             }
@@ -101,15 +102,20 @@ export class Carreras implements OnInit {
       message: `Se eliminará «${c.nombre}».`,
       acceptButtonProps: { label: 'Eliminar', severity: 'danger' },
       rejectButtonProps: { label: 'Cancelar', severity: 'secondary', outlined: true },
-      accept: () =>
+      accept: () => {
+        this.guardando.set(true);
         this.service.eliminarCarrera(c.id).subscribe({
           next: () => {
+            this.guardando.set(false);
             this.toast.add({ severity: 'success', summary: 'Carrera eliminada.' });
             this.carga.cargar();
           },
-          error: (e: HttpErrorResponse) =>
-            this.toast.add({ severity: 'error', summary: mensajeError(e) }),
-        }),
+          error: (e: HttpErrorResponse) => {
+            this.guardando.set(false);
+            this.toast.add({ severity: 'error', summary: mensajeError(e) });
+          },
+        });
+      },
     });
   }
 }

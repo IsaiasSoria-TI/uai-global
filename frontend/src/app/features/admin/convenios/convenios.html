@@ -74,6 +74,7 @@
 </app-estado>
 
 <p-dialog
+  closeAriaLabel="Cerrar"
   [header]="editando()?.id ? 'Editar convenio' : 'Nuevo convenio'"
   [visible]="!!editando()"
   (visibleChange)="editando.set(null)"
@@ -89,9 +90,16 @@
   >
     <div class="flex flex-col gap-1">
       <label for="codigo" class="text-sm font-semibold">Código *</label>
-      <input pInputText id="codigo" formControlName="codigo" maxlength="30" />
+      <input
+        pInputText
+        id="codigo"
+        formControlName="codigo"
+        [attr.aria-invalid]="invalido('codigo')"
+        [attr.aria-describedby]="invalido('codigo') ? 'error-codigo' : null"
+        maxlength="30"
+      />
       @if (invalido('codigo')) {
-        <small class="text-red-700">Escriba el código.</small>
+        <small id="error-codigo" class="text-red-700">Escriba el código.</small>
       }
     </div>
     <div class="flex items-center gap-2 sm:pt-6">
@@ -100,16 +108,30 @@
     </div>
     <div class="flex flex-col gap-1">
       <label for="inicio" class="text-sm font-semibold">Inicio *</label>
-      <input pInputText id="inicio" type="date" formControlName="fechaInicio" />
+      <input
+        pInputText
+        id="inicio"
+        type="date"
+        formControlName="fechaInicio"
+        [attr.aria-invalid]="invalido('fechaInicio')"
+        [attr.aria-describedby]="invalido('fechaInicio') ? 'error-fechaInicio' : null"
+      />
       @if (invalido('fechaInicio')) {
-        <small class="text-red-700">Indique la fecha de inicio.</small>
+        <small id="error-fechaInicio" class="text-red-700">Indique la fecha de inicio.</small>
       }
     </div>
     <div class="flex flex-col gap-1">
       <label for="fin" class="text-sm font-semibold">Fin *</label>
-      <input pInputText id="fin" type="date" formControlName="fechaFin" />
+      <input
+        pInputText
+        id="fin"
+        type="date"
+        formControlName="fechaFin"
+        [attr.aria-invalid]="invalido('fechaFin')"
+        [attr.aria-describedby]="invalido('fechaFin') ? 'error-fechaFin' : null"
+      />
       @if (invalido('fechaFin')) {
-        <small class="text-red-700">Indique la fecha de fin.</small>
+        <small id="error-fechaFin" class="text-red-700">Indique la fecha de fin.</small>
       }
     </div>
 
@@ -119,23 +141,44 @@
     </p>
     <div class="flex flex-col gap-1 sm:col-span-2">
       <label for="universidad" class="text-sm font-semibold">Universidad *</label>
-      <input pInputText id="universidad" formControlName="universidad" maxlength="150" />
+      <input
+        pInputText
+        id="universidad"
+        formControlName="universidad"
+        [attr.aria-invalid]="invalido('universidad')"
+        [attr.aria-describedby]="invalido('universidad') ? 'error-universidad' : null"
+        maxlength="150"
+      />
       @if (invalido('universidad')) {
-        <small class="text-red-700">Escriba la universidad.</small>
+        <small id="error-universidad" class="text-red-700">Escriba la universidad.</small>
       }
     </div>
     <div class="flex flex-col gap-1">
       <label for="pais" class="text-sm font-semibold">País *</label>
-      <input pInputText id="pais" formControlName="pais" maxlength="80" />
+      <input
+        pInputText
+        id="pais"
+        formControlName="pais"
+        [attr.aria-invalid]="invalido('pais')"
+        [attr.aria-describedby]="invalido('pais') ? 'error-pais' : null"
+        maxlength="80"
+      />
       @if (invalido('pais')) {
-        <small class="text-red-700">Escriba el país.</small>
+        <small id="error-pais" class="text-red-700">Escriba el país.</small>
       }
     </div>
     <div class="flex flex-col gap-1">
       <label for="ciudad" class="text-sm font-semibold">Ciudad *</label>
-      <input pInputText id="ciudad" formControlName="ciudad" maxlength="80" />
+      <input
+        pInputText
+        id="ciudad"
+        formControlName="ciudad"
+        [attr.aria-invalid]="invalido('ciudad')"
+        [attr.aria-describedby]="invalido('ciudad') ? 'error-ciudad' : null"
+        maxlength="80"
+      />
       @if (invalido('ciudad')) {
-        <small class="text-red-700">Escriba la ciudad.</small>
+        <small id="error-ciudad" class="text-red-700">Escriba la ciudad.</small>
       }
     </div>
     <div class="flex flex-col gap-1">
@@ -145,11 +188,13 @@
         id="sitio"
         type="url"
         formControlName="sitioWeb"
+        [attr.aria-invalid]="invalido('sitioWeb')"
+        [attr.aria-describedby]="invalido('sitioWeb') ? 'error-sitioWeb' : null"
         maxlength="200"
         placeholder="https://…"
       />
       @if (invalido('sitioWeb')) {
-        <small class="text-red-700">Debe empezar con http:// o https://</small>
+        <small id="error-sitioWeb" class="text-red-700">Debe empezar con http:// o https://</small>
       }
     </div>
     <div class="flex flex-col gap-1">
@@ -163,11 +208,15 @@
         id="imagen"
         type="url"
         formControlName="imagenUrl"
+        [attr.aria-invalid]="invalido('imagenUrl')"
+        [attr.aria-describedby]="invalido('imagenUrl') ? 'error-imagenUrl' : null"
         maxlength="500"
         placeholder="https://…"
       />
       @if (invalido('imagenUrl')) {
-        <small class="text-red-700">Debe ser un enlace http:// o https://</small>
+        <small id="error-imagenUrl" class="text-red-700"
+          >Debe ser un enlace http:// o https://</small
+        >
       }
       <img
         [src]="vistaPrevia() || 'img/campus.svg'"
@@ -188,15 +237,30 @@
           [maxFractionDigits]="2"
           prefix="S/ "
           [fluid]="true"
+          [ariaDescribedBy]="'error-' + costo.campo"
         />
+        @if (invalido(costo.campo)) {
+          <small [id]="'error-' + costo.campo" class="text-red-700"
+            >Indique el monto (0 si no aplica).</small
+          >
+        }
       </div>
     }
 
     <div class="flex flex-col gap-1 sm:col-span-2">
       <label for="beneficio" class="text-sm font-semibold">Tipo de beneficio *</label>
-      <input pInputText id="beneficio" formControlName="categoriaBeneficio" maxlength="60" />
+      <input
+        pInputText
+        id="beneficio"
+        formControlName="categoriaBeneficio"
+        [attr.aria-invalid]="invalido('categoriaBeneficio')"
+        [attr.aria-describedby]="invalido('categoriaBeneficio') ? 'error-categoriaBeneficio' : null"
+        maxlength="60"
+      />
       @if (invalido('categoriaBeneficio')) {
-        <small class="text-red-700">Indique el tipo de beneficio.</small>
+        <small id="error-categoriaBeneficio" class="text-red-700"
+          >Indique el tipo de beneficio.</small
+        >
       }
     </div>
     <div class="flex flex-col gap-1 sm:col-span-2">

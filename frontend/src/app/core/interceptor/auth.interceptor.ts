@@ -19,8 +19,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(peticion).pipe(
     catchError((error: HttpErrorResponse) => {
-      // Varias peticiones pueden fallar a la vez: solo la primera redirige.
-      if (error.status === 401 && !router.url.startsWith('/login')) {
+      // Varias peticiones pueden fallar a la vez: solo la primera encuentra la sesión y redirige.
+      if (error.status === 401 && auth.usuario() && auth.token() === token) {
         void router.navigateByUrl(auth.expirar(router.url));
       }
       return throwError(() => error);

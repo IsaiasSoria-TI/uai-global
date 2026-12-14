@@ -11,7 +11,7 @@ import { AdminService } from '../admin.service';
   imports: [Estado],
   template: `
     <h1 class="mb-1 text-2xl font-bold">Reportes</h1>
-    <p class="mb-4 text-sm text-slate-500">
+    <p class="mb-4 text-sm text-slate-600">
       Postulaciones enviadas (los borradores de los estudiantes no cuentan).
     </p>
 

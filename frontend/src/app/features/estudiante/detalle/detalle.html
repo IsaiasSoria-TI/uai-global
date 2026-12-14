@@ -5,7 +5,16 @@
   <i class="pi pi-arrow-left mr-1" aria-hidden="true"></i>Volver a convocatorias
 </a>
 
-<app-estado [cargando]="carga.cargando()" [error]="carga.error()" (reintentar)="carga.cargar()">
+<app-estado
+  [cargando]="carga.cargando()"
+  [error]="carga.error()"
+  [textoError]="
+    carga.noEncontrado()
+      ? 'Esta convocatoria no existe o ya no está disponible.'
+      : 'No se pudo cargar la información.'
+  "
+  (reintentar)="carga.cargar()"
+>
   @if (carga.datos(); as c) {
     <header class="relative mb-5 h-56 overflow-hidden rounded-2xl bg-marino">
       <img

@@ -24,6 +24,7 @@ import {
   Nivel,
   NIVELES,
 } from '../../../shared/models/convocatoria.model';
+import { enfocarPrimerError } from '../../../shared/utils/formulario';
 import { AdminService } from '../admin.service';
 
 @Component({
@@ -117,6 +118,7 @@ export class FormularioConvocatoria implements OnInit {
   protected guardar(): void {
     if (this.formulario.invalid) {
       this.formulario.markAllAsTouched();
+      enfocarPrimerError();
       this.toast.add({ severity: 'warn', summary: 'Revise los campos marcados.' });
       return;
     }
