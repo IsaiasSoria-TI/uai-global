@@ -9,6 +9,7 @@ import { PasswordModule } from 'primeng/password';
 
 import { Usuario } from '../../../core/auth/auth.models';
 import { AuthService } from '../../../core/auth/auth.service';
+import '../../../core/theme/autofocus';
 import { mensajeError } from '../../../core/api/errores';
 import { enfocarPrimerError } from '../../../shared/utils/formulario';
 import { Logo } from '../../../shared/components/logo/logo';

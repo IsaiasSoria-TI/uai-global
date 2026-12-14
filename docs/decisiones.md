@@ -27,7 +27,7 @@
 - Se postula solo a una convocatoria abierta, de su carrera y nivel, con el ciclo mínimo, y una vez.
 - Los documentos se agregan o quitan en Borrador o Enviada; hasta 10 por postulación, PDF de 4 MB (límite de Vercel) como máximo (se valida el contenido).
 - Rechazar exige observación. No se aceptan más postulantes que vacantes.
-- Archivos: bucket privado de Supabase Storage si hay `SUPABASE_URL` y `SUPABASE_SERVICE_KEY`; si no, carpeta `almacen-local/` (solo desarrollo, fuera de Git). La integración con Supabase Storage aún no se probó contra un proyecto real.
+- Archivos: bucket privado de Supabase Storage si hay `SUPABASE_URL` y `SUPABASE_SERVICE_KEY`; si no, carpeta `almacen-local/` (solo desarrollo, fuera de Git). La subida y la descarga ya se probaron con el proyecto de Supabase.
 - Los formatos (PDF o enlace) se administran por ahora en la pantalla de Postulaciones.
 - Los avisos del inicio muestran primero los cambios de la postulación, luego los cierres y al final las novedades.
 
@@ -50,6 +50,7 @@
 - «Olvidé mi contraseña» se ve junto a la etiqueta, pero con el teclado se llega después del campo.
 
 ## Acabado (Fase 7)
+- PrimeNG 21 pone `autofocus` a los campos que no lo piden y la página se abría desplazada. Se corrige en `core/theme/autofocus.ts`, que importan el login y el menú.
 - Los textos de PrimeNG que leen los lectores de pantalla están en español (`app.config.ts`). Los diálogos necesitan `closeAriaLabel`.
 - Al enviar un formulario con errores, el foco va al primer campo inválido y cada mensaje queda asociado a su campo.
 - El color del texto de los avisos se oscureció para cumplir el contraste mínimo.

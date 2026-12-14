@@ -169,7 +169,7 @@ Para probar, use los usuarios de prueba.
 
 **Configuración**
 - Base de datos con los scripts de producción. No ejecutar `02_datos_prueba.sql` ni `04_datos_prueba_diseno.sql`.
-- Supabase Storage con un bucket privado. Esta integración todavía no se probó contra un proyecto real.
+- Supabase Storage con un bucket privado. Ya se probó subir y descargar un PDF con el proyecto de prueba.
 - Publicación en Vercel: complete las comprobaciones de `docs/despliegue.md`.
 - Copias de seguridad de la base y del bucket, y un plazo de conservación de los documentos personales.
 

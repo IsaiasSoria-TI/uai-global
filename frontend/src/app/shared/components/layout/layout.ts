@@ -11,6 +11,7 @@ import { DrawerPassThrough } from 'primeng/types/drawer';
 import { AlertasService } from '../../../core/alertas/alertas.service';
 
 import { AuthService } from '../../../core/auth/auth.service';
+import '../../../core/theme/autofocus';
 import { Logo } from '../logo/logo';
 
 interface Enlace {

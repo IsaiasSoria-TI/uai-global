@@ -130,9 +130,12 @@ export class Postulaciones implements OnInit {
   private aplicar(p: PostulacionAdmin, nuevo: EstadoPostulacion): void {
     this.guardando.set(true);
     this.service.cambiarEstado(p.id, nuevo, this.observacion().trim()).subscribe({
-      next: () => {
+      next: (actualizada) => {
         this.guardando.set(false);
         this.abierta.set(null);
+        this.carga.datos.update((lista) =>
+          lista.map((x) => (x.id === actualizada.id ? actualizada : x)),
+        );
         this.toast.add({ severity: 'success', summary: 'Estado actualizado.' });
         // Se vuelve a consultar: el total de aceptadas cambia en todas las tarjetas de la convocatoria.
         this.service.listar().subscribe({
