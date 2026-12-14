@@ -1,22 +1,79 @@
-<header class="border-b border-surface-200 bg-white">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-    <a routerLink="/" class="text-lg font-bold text-primary">UAI Global</a>
+<div class="flex min-h-screen flex-col">
+  <button type="button" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-2" (click)="saltarAlContenido(contenido)">
+    Saltar al contenido
+  </button>
 
-    @if (auth.usuario(); as usuario) {
-      <div class="flex items-center gap-3">
-        <span class="hidden text-sm sm:inline">{{ usuario.nombres }} {{ usuario.apellidos }}</span>
-        <p-button
-          label="Salir"
-          icon="pi pi-sign-out"
-          severity="secondary"
-          size="small"
-          (onClick)="auth.logout()"
-        />
-      </div>
+  <header class="bg-linear-135 from-marino to-marino-claro text-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+      <a routerLink="/" class="flex items-center gap-2 text-lg font-bold">
+        <i class="pi pi-globe text-xl text-teal-300" aria-hidden="true"></i>
+        UAI Global
+      </a>
+
+      @if (!esAdmin()) {
+        <nav class="hidden gap-1 md:flex" aria-label="Principal">
+          @for (e of enlacesEstudiante; track e.ruta) {
+            <a
+              [routerLink]="e.ruta"
+              routerLinkActive="bg-white/15"
+              class="rounded-lg px-3 py-2 text-sm font-medium hover:bg-white/10"
+            >
+              <i class="pi {{ e.icono }} mr-1" aria-hidden="true"></i>{{ e.texto }}
+            </a>
+          }
+        </nav>
+      }
+
+      @if (auth.usuario(); as usuario) {
+        <div class="flex items-center gap-2">
+          <a
+            routerLink="/perfil"
+            class="rounded-lg px-2 py-1 text-sm hover:bg-white/10"
+            aria-label="Mi perfil"
+          >
+            <i class="pi pi-user sm:mr-1" aria-hidden="true"></i>
+            <span class="hidden sm:inline">{{ usuario.nombres }} {{ usuario.apellidos }}</span>
+          </a>
+          <p-button label="Salir" icon="pi pi-sign-out" severity="secondary" size="small" (onClick)="auth.logout()" />
+        </div>
+      }
+    </div>
+
+    @if (!esAdmin()) {
+      <nav class="flex gap-1 overflow-x-auto px-3 pb-2 md:hidden" aria-label="Principal">
+        @for (e of enlacesEstudiante; track e.ruta) {
+          <a [routerLink]="e.ruta" routerLinkActive="bg-white/15" class="shrink-0 rounded-lg px-3 py-2 text-sm">
+            <i class="pi {{ e.icono }} mr-1" aria-hidden="true"></i>{{ e.texto }}
+          </a>
+        }
+      </nav>
     }
-  </div>
-</header>
+  </header>
 
-<main class="mx-auto max-w-6xl px-4 py-6">
-  <router-outlet />
-</main>
+  <div class="flex flex-1 flex-col lg:flex-row">
+    @if (esAdmin()) {
+      <nav
+        class="flex shrink-0 gap-1 overflow-x-auto bg-linear-to-b from-[#0b192c] to-[#132a4a] p-3 text-slate-300 lg:w-64 lg:flex-col"
+        aria-label="Administración"
+      >
+        @for (e of enlacesAdmin; track e.ruta) {
+          <a
+            [routerLink]="e.ruta"
+            routerLinkActive="bg-sky-400/15 text-white"
+            class="shrink-0 rounded-lg px-3 py-2.5 font-medium hover:bg-sky-400/15 hover:text-white"
+          >
+            <i class="pi {{ e.icono }} mr-2" aria-hidden="true"></i>{{ e.texto }}
+          </a>
+        }
+      </nav>
+    }
+
+    <main #contenido tabindex="-1" class="mx-auto w-full max-w-7xl min-w-0 flex-1 px-4 py-6">
+      <router-outlet />
+    </main>
+  </div>
+
+  <footer class="bg-marino px-4 py-4 text-center text-sm text-slate-300">
+    © {{ anio }} UAI Global · Movilidad académica · Universidad Autónoma de Ica (Chincha, Ica y Huacho)
+  </footer>
+</div>
