@@ -1,0 +1,59 @@
+<h1 class="mb-5 text-2xl font-bold">Mi perfil</h1>
+
+<app-estado [cargando]="perfil.cargando()" [error]="perfil.error()" (reintentar)="perfil.cargar()">
+  @if (perfil.datos(); as p) {
+    @if (auth.usuario()?.claveTemporal) {
+      <p-message severity="warn" class="mb-4 block">Está usando una contraseña temporal. Cámbiela ahora.</p-message>
+    }
+    <div class="grid gap-4 lg:grid-cols-2">
+      <section class="tarjeta p-5">
+        <h2 class="mb-3 text-lg font-semibold">Mis datos</h2>
+        <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+          <dt class="text-slate-500">Nombre</dt><dd>{{ p.nombres }} {{ p.apellidos }}</dd>
+          <dt class="text-slate-500">Correo</dt><dd class="break-all">{{ p.email }}</dd>
+          @if (p.rol === 'ESTUDIANTE') {
+            <dt class="text-slate-500">Sede</dt><dd>{{ p.sede ?? 'Sin registrar' }}</dd>
+            <dt class="text-slate-500">Carrera</dt><dd>{{ p.carrera ?? 'Sin registrar' }}</dd>
+          } @else {
+            <dt class="text-slate-500">Rol</dt><dd>Administrador</dd>
+          }
+        </dl>
+
+        @if (p.rol === 'ESTUDIANTE') {
+          <form [formGroup]="academico" (ngSubmit)="guardarDatos()" class="mt-4 grid gap-3 border-t border-slate-200 pt-4 sm:grid-cols-2">
+            <div class="flex flex-col gap-1">
+              <label for="nivel" class="text-sm font-medium">Nivel</label>
+              <p-select inputId="nivel" formControlName="nivel" [options]="niveles" placeholder="Seleccione" [fluid]="true" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="ciclo" class="text-sm font-medium">Ciclo actual</label>
+              <p-inputnumber inputId="ciclo" formControlName="ciclo" [min]="1" [max]="14" [fluid]="true" />
+            </div>
+            <p-button type="submit" label="Guardar" [loading]="guardandoDatos()" />
+          </form>
+        }
+      </section>
+
+      <section class="tarjeta p-5">
+        <h2 class="mb-3 text-lg font-semibold">Cambiar contraseña</h2>
+        <form [formGroup]="clave" (ngSubmit)="cambiarClave()" class="flex flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <label for="actual" class="text-sm font-medium">Contraseña actual</label>
+            <p-password inputId="actual" formControlName="actual" autocomplete="current-password" [feedback]="false" [toggleMask]="true" [fluid]="true" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="nueva" class="text-sm font-medium">Nueva contraseña</label>
+            <p-password inputId="nueva" formControlName="nueva" autocomplete="new-password" [feedback]="false" [toggleMask]="true" [fluid]="true" />
+            <small [class]="clave.controls.nueva.touched && clave.controls.nueva.invalid ? 'text-red-700' : 'text-slate-500'">Mínimo 8 caracteres, con letras y números.</small>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="confirmacion" class="text-sm font-medium">Confirmar nueva contraseña</label>
+            <p-password inputId="confirmacion" formControlName="confirmacion" autocomplete="new-password" [feedback]="false" [toggleMask]="true" [fluid]="true" />
+            @if (noCoincide()) { <small class="text-red-700">Las contraseñas no coinciden.</small> }
+          </div>
+          <p-button type="submit" label="Cambiar contraseña" [loading]="guardandoClave()" />
+        </form>
+      </section>
+    </div>
+  }
+</app-estado>

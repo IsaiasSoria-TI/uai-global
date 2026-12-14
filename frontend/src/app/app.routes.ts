@@ -7,13 +7,36 @@ export const routes: Routes = [
   {
     path: 'login',
     canActivate: [guestGuard],
+    title: 'Iniciar sesión',
     loadComponent: () => import('./features/auth/login/login').then((m) => m.Login),
+  },
+  {
+    path: 'registro',
+    title: 'Crear cuenta',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./features/auth/registro/registro').then((m) => m.Registro),
+  },
+  {
+    path: '',
+    pathMatch: 'full',
+    redirectTo: 'login',
   },
   {
     path: '',
     canActivate: [authGuard],
     loadComponent: () => import('./shared/components/layout/layout').then((m) => m.Layout),
     children: [
+      {
+        path: 'perfil',
+        title: 'Mi perfil',
+        loadComponent: () => import('./features/perfil/perfil').then((m) => m.Perfil),
+      },
+      {
+        path: 'acceso-denegado',
+        title: 'Acceso denegado',
+        data: { codigo: '403' },
+        loadComponent: () => import('./features/errores/errores').then((m) => m.PaginaError),
+      },
       {
         path: 'estudiante',
         canActivate: [roleGuard('ESTUDIANTE')],
@@ -55,6 +78,12 @@ export const routes: Routes = [
               import('./features/admin/convocatorias/convocatorias').then((m) => m.AdminConvocatorias),
           },
           {
+            path: 'estudiantes',
+            title: 'Estudiantes',
+            loadComponent: () =>
+              import('./features/admin/estudiantes/estudiantes').then((m) => m.Estudiantes),
+          },
+          {
             path: 'postulaciones',
             loadComponent: () =>
               import('./features/admin/postulaciones/postulaciones').then((m) => m.Postulaciones),
@@ -63,5 +92,9 @@ export const routes: Routes = [
       },
     ],
   },
-  { path: '**', redirectTo: 'login' },
+  {
+    path: '**',
+    title: 'Página no encontrada',
+    loadComponent: () => import('./features/errores/errores').then((m) => m.PaginaError),
+  },
 ];

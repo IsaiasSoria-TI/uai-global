@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, UrlTree } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 
 import { LoginRequest, Rol, Sesion } from './auth.models';
@@ -17,17 +17,39 @@ export class AuthService {
 
   login(datos: LoginRequest): Observable<Sesion> {
     return this.http.post<Sesion>('/api/auth/login', datos).pipe(
-      tap((sesion) => {
-        sessionStorage.setItem(CLAVE, JSON.stringify(sesion));
-        this.sesion.set(sesion);
-      }),
+      tap((sesion) => this.guardar(sesion)),
     );
   }
 
   logout(): void {
+    this.olvidar();
+    void this.router.navigate(['/login']);
+  }
+
+  /** Cierra una sesión vencida y recuerda a dónde volver. Devuelve la ruta del login. */
+  expirar(returnUrl: string): UrlTree {
+    const habiaSesion = this.sesion() !== null;
+    this.olvidar();
+    return this.router.createUrlTree(['/login'], {
+      queryParams: habiaSesion ? { expirada: 1, returnUrl } : { returnUrl },
+    });
+  }
+
+  claveCambiada(): void {
+    const sesion = this.sesion();
+    if (sesion) {
+      this.guardar({ ...sesion, usuario: { ...sesion.usuario, claveTemporal: false } });
+    }
+  }
+
+  private guardar(sesion: Sesion): void {
+    sessionStorage.setItem(CLAVE, JSON.stringify(sesion));
+    this.sesion.set(sesion);
+  }
+
+  private olvidar(): void {
     sessionStorage.removeItem(CLAVE);
     this.sesion.set(null);
-    void this.router.navigate(['/login']);
   }
 
   /** Token vigente, o null si no hay sesión o ya expiró. */
@@ -49,7 +71,8 @@ function leerSesion(): Sesion | null {
   try {
     const guardada = sessionStorage.getItem(CLAVE);
     const sesion = guardada ? (JSON.parse(guardada) as Sesion) : null;
-    return sesion && vigente(sesion) ? sesion : null;
+    // Se conserva aunque haya vencido, para avisar "Tu sesión expiró".
+    return sesion;
   } catch {
     return null;
   }

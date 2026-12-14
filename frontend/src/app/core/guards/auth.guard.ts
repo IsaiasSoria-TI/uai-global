@@ -4,9 +4,9 @@ import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../auth/auth.service';
 
 // Los guards solo ordenan la navegación; los permisos reales los valida el backend.
-export const authGuard: CanActivateFn = () => {
+export const authGuard: CanActivateFn = (_ruta, estado) => {
   const auth = inject(AuthService);
-  return auth.token() ? true : inject(Router).createUrlTree(['/login']);
+  return auth.token() ? true : auth.expirar(estado.url);
 };
 
 export const guestGuard: CanActivateFn = () => {

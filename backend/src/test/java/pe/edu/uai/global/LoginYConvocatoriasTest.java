@@ -52,7 +52,8 @@ import pe.edu.uai.global.security.UsuarioDetailsService;
 @WebMvcTest(controllers = { AuthController.class, ConvocatoriaController.class },
         properties = "app.jwt.secret=clave-solo-para-pruebas-automaticas-0123456789")
 @Import({ SecurityConfig.class, AppConfig.class, JwtService.class, UsuarioDetailsService.class,
-        AuthService.class, ConvocatoriaService.class })
+        AuthService.class, ConvocatoriaService.class, pe.edu.uai.global.auth.RegistroService.class,
+        pe.edu.uai.global.auth.LoginIntentos.class })
 @EnableConfigurationProperties(JwtProperties.class)
 class LoginYConvocatoriasTest {
 
@@ -70,6 +71,15 @@ class LoginYConvocatoriasTest {
 
     @MockitoBean
     private ConvocatoriaRepository convocatorias;
+
+    @MockitoBean
+    private pe.edu.uai.global.auth.RolRepository roles;
+
+    @MockitoBean
+    private pe.edu.uai.global.common.catalogo.SedeRepository sedes;
+
+    @MockitoBean
+    private pe.edu.uai.global.common.catalogo.CarreraRepository carreras;
 
     @BeforeEach
     void usuarioDePrueba() {

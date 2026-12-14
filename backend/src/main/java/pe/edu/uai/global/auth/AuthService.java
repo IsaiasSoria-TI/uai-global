@@ -19,17 +19,28 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final UsuarioRepository usuarios;
     private final JwtService jwtService;
+    private final LoginIntentos intentos;
 
     public LoginResponse login(LoginRequest request) {
         String email = request.email().toLowerCase(Locale.ROOT);
-        authenticationManager.authenticate(
-                UsernamePasswordAuthenticationToken.unauthenticated(email, request.password()));
+        intentos.comprobar(email);
+        try {
+            if (PoliticaClave.excede(request.password())) {
+                throw new org.springframework.security.authentication.BadCredentialsException("Clave demasiado larga");
+            }
+            authenticationManager.authenticate(
+                    UsernamePasswordAuthenticationToken.unauthenticated(email, request.password()));
+        } catch (org.springframework.security.core.AuthenticationException e) {
+            intentos.registrarFallo(email);
+            throw e;
+        }
+        intentos.limpiar(email);
 
         Usuario usuario = usuarios.buscarPorEmail(email).orElseThrow();
         String rol = usuario.getRol().getNombre().name();
         JwtService.Token token = jwtService.emitir(usuario.getEmail(), rol);
 
         return new LoginResponse(token.valor(), token.expiraEn(),
-                new UsuarioResponse(usuario.getNombres(), usuario.getApellidos(), usuario.getEmail(), rol));
+                new UsuarioResponse(usuario.getNombres(), usuario.getApellidos(), usuario.getEmail(), rol, usuario.isClaveTemporal()));
     }
 }

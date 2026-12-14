@@ -44,7 +44,8 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http,
-            @Qualifier("handlerExceptionResolver") HandlerExceptionResolver resolver) throws Exception {
+            @Qualifier("handlerExceptionResolver") HandlerExceptionResolver resolver,
+            pe.edu.uai.global.auth.UsuarioRepository usuarios) throws Exception {
         // Delega en GlobalExceptionHandler para que 401 y 403 tengan el mismo formato que el resto.
         AuthenticationEntryPoint entryPoint = (request, response, ex) -> {
             response.setHeader(HttpHeaders.WWW_AUTHENTICATE, "Bearer");
@@ -58,19 +59,34 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/registro").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/publico/**").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/estudiante/**").hasRole("ESTUDIANTE")
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth -> oauth
-                        .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter()))
+                        .jwt(jwt -> jwt.jwtAuthenticationConverter(soloCuentasActivas(usuarios)))
                         .authenticationEntryPoint(entryPoint)
                         .accessDeniedHandler(deniedHandler))
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint(entryPoint)
                         .accessDeniedHandler(deniedHandler))
                 .build();
+    }
+
+    /** Un token deja de servir en cuanto la cuenta se desactiva. */
+    private org.springframework.core.convert.converter.Converter<org.springframework.security.oauth2.jwt.Jwt,
+            org.springframework.security.authentication.AbstractAuthenticationToken> soloCuentasActivas(
+                    pe.edu.uai.global.auth.UsuarioRepository usuarios) {
+        JwtAuthenticationConverter converter = jwtAuthenticationConverter();
+        return jwt -> {
+            usuarios.buscarPorEmail(jwt.getSubject())
+                    .filter(pe.edu.uai.global.auth.Usuario::isActivo)
+                    .orElseThrow(() -> new org.springframework.security.oauth2.server.resource.InvalidBearerTokenException(
+                            "Cuenta no disponible"));
+            return converter.convert(jwt);
+        };
     }
 
     private JwtAuthenticationConverter jwtAuthenticationConverter() {

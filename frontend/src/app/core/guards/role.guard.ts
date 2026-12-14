@@ -6,12 +6,11 @@ import { AuthService } from '../auth/auth.service';
 
 export function roleGuard(rol: Rol): CanActivateFn {
   return () => {
-    const auth = inject(AuthService);
     const router = inject(Router);
-    const usuario = auth.usuario();
+    const usuario = inject(AuthService).usuario();
     if (!usuario) {
       return router.createUrlTree(['/login']);
     }
-    return usuario.rol === rol ? true : router.createUrlTree([auth.rutaInicial(usuario.rol)]);
+    return usuario.rol === rol ? true : router.createUrlTree(['/acceso-denegado']);
   };
 }

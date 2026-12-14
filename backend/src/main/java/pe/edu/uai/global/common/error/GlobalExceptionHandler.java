@@ -62,6 +62,16 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return responder(HttpStatus.CONFLICT, ex.getMessage());
     }
 
+    @ExceptionHandler(DatoInvalidoException.class)
+    ResponseEntity<ApiError> datoInvalido(DatoInvalidoException ex) {
+        return responder(HttpStatus.BAD_REQUEST, ex.getMessage());
+    }
+
+    @ExceptionHandler(DemasiadosIntentosException.class)
+    ResponseEntity<ApiError> demasiadosIntentos(DemasiadosIntentosException ex) {
+        return responder(HttpStatus.TOO_MANY_REQUESTS, ex.getMessage());
+    }
+
     @ExceptionHandler(DataIntegrityViolationException.class)
     ResponseEntity<ApiError> integridad(DataIntegrityViolationException ex) {
         return responder(HttpStatus.CONFLICT, "La operación entra en conflicto con datos existentes");
