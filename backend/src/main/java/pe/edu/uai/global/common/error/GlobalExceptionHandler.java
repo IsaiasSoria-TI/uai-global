@@ -37,7 +37,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @Override
     protected ResponseEntity<Object> handleMaxUploadSizeExceededException(MaxUploadSizeExceededException ex,
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        return ResponseEntity.status(status).body(ApiError.de(status.value(), "El archivo supera los 5 MB"));
+        return ResponseEntity.status(status).body(ApiError.de(status.value(), "El archivo supera los 4 MB"));
     }
 
     /** Errores propios de Spring MVC (JSON mal formado, método no permitido, ruta inexistente...). */

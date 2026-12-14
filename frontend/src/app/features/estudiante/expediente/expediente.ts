@@ -64,7 +64,7 @@ export class Expediente implements OnInit {
       return;
     }
     if (!archivo.name.toLowerCase().endsWith('.pdf') || archivo.size > MAXIMO_PDF) {
-      this.toast.add({ severity: 'warn', summary: 'Solo se admiten archivos PDF de hasta 5 MB.' });
+      this.toast.add({ severity: 'warn', summary: 'Solo se admiten archivos PDF de hasta 4 MB.' });
       return;
     }
     this.ejecutar(this.service.subir(p.id, this.elegidos()[p.id]!, archivo), 'Documento adjuntado.');

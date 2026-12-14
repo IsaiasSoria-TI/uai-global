@@ -25,7 +25,7 @@
 ## Postulación y expediente (Fase 6)
 - Estados: Borrador → Enviada → En revisión → Aceptada o Rechazada. El borrador solo lo ve el estudiante.
 - Se postula solo a una convocatoria abierta, de su carrera y nivel, con el ciclo mínimo, y una vez.
-- Los documentos se agregan o quitan en Borrador o Enviada; hasta 10 por postulación, PDF de 5 MB como máximo (se valida el contenido).
+- Los documentos se agregan o quitan en Borrador o Enviada; hasta 10 por postulación, PDF de 4 MB (límite de Vercel) como máximo (se valida el contenido).
 - Rechazar exige observación. No se aceptan más postulantes que vacantes.
 - Archivos: bucket privado de Supabase Storage si hay `SUPABASE_URL` y `SUPABASE_SERVICE_KEY`; si no, carpeta `almacen-local/` (solo desarrollo, fuera de Git). La integración con Supabase Storage aún no se probó contra un proyecto real.
 - Los formatos (PDF o enlace) se administran por ahora en la pantalla de Postulaciones.
@@ -43,6 +43,15 @@
 - Los textos de PrimeNG que leen los lectores de pantalla están en español (`app.config.ts`). Los diálogos necesitan `closeAriaLabel`.
 - Al enviar un formulario con errores, el foco va al primer campo inválido y cada mensaje queda asociado a su campo.
 - El color del texto de los avisos se oscureció para cumplir el contraste mínimo.
-- La «X» de las confirmaciones se nombra desde `app.ts`, porque PrimeNG no ofrece otra opción.
+- La «X» de las confirmaciones se nombra desde `layout.ts`, porque PrimeNG no ofrece otra opción.
 - Toda validación del backend lleva su propio mensaje en español (hay una prueba que lo exige).
 - Los requisitos del reto y lo pendiente para producción están en `README.md`.
+
+## Rendimiento y despliegue
+- Un solo proyecto de Vercel con dos servicios (Angular estático y API en contenedor), para tener el mismo origen y no abrir CORS. La guía está en `despliegue.md`.
+- El tema importa solo los componentes de PrimeNG en uso (`uai-preset.ts`); los avisos y la confirmación viven en `layout.ts`, no en `app.ts`. La carga inicial bajó de 162 kB a 118 kB comprimidos; el presupuesto de `angular.json` avisa si vuelve a crecer.
+- Tras iniciar sesión se precargan solo las pantallas del rol.
+- Sin renderizado en servidor: todo exige sesión y pediría otra dependencia (`@angular/ssr`).
+- Los listados del administrador cuentan las postulaciones en una sola consulta.
+- El contenedor no arranca sin Supabase Storage, para no guardar documentos en un disco que se borra.
+- Las claves `sb_secret_…` de Supabase van solo en `apikey`; la `service_role`, también en `Authorization`.

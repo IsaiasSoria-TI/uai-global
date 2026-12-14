@@ -17,7 +17,7 @@ export const TIPOS_DOCUMENTO = [
   'Otro',
 ];
 
-export const MAXIMO_PDF = 5 * 1024 * 1024;
+export const MAXIMO_PDF = 4 * 1024 * 1024;
 
 /** Con «url» es un enlace externo; sin ella, un PDF que se descarga desde la API. */
 export interface Formato {

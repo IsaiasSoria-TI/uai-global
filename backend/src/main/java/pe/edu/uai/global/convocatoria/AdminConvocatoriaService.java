@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import org.springframework.stereotype.Service;
@@ -40,9 +41,12 @@ public class AdminConvocatoriaService {
 
     @Transactional(readOnly = true)
     public List<ConvocatoriaAdminResponse> listar() {
-        return repository.findByEstadoIn(List.of(EstadoConvocatoria.values())).stream()
+        List<Convocatoria> todas = repository.findByEstadoIn(List.of(EstadoConvocatoria.values()));
+        Map<Long, Long> totales = PostulacionRepository.porConvocatoria(postulaciones.contar(
+                todas.stream().map(Convocatoria::getId).toList(), List.of(EstadoPostulacion.values())));
+        return todas.stream()
                 .sorted(Comparator.comparing(Convocatoria::getId).reversed())
-                .map(this::aRespuesta)
+                .map(c -> aRespuesta(c, totales.getOrDefault(c.getId(), 0L)))
                 .toList();
     }
 
@@ -179,6 +183,10 @@ public class AdminConvocatoriaService {
     }
 
     private ConvocatoriaAdminResponse aRespuesta(Convocatoria c) {
+        return aRespuesta(c, c.getId() == null ? 0 : postulaciones.countByConvocatoriaId(c.getId()));
+    }
+
+    private ConvocatoriaAdminResponse aRespuesta(Convocatoria c, long totalPostulaciones) {
         var universidad = c.getConvenio().getUniversidad();
         Set<Carrera> suyas = c.getCarreras();
         return new ConvocatoriaAdminResponse(c.getId(), c.getConvenio().getId(), c.getTitulo(), c.getDescripcion(),
@@ -188,6 +196,6 @@ public class AdminConvocatoriaService {
                 suyas.stream().map(Carrera::getId).sorted().toList(), c.getDuracionMeses(), c.getNivel(),
                 c.getModalidad(), c.isDobleTitulacion(), c.getCicloMinimo(), c.getIdiomaRequerido(),
                 c.getRequisitosAcademicos(), c.getRutaConvalidacion(),
-                c.getId() == null ? 0 : postulaciones.countByConvocatoriaId(c.getId()));
+                totalPostulaciones);
     }
 }

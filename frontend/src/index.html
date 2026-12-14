@@ -7,8 +7,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <meta name="theme-color" content="#0f294a" />
+    <meta
+      name="description"
+      content="Convocatorias de movilidad académica de la Universidad Autónoma de Ica."
+    />
+    <style>
+      /* Se ve mientras descarga la aplicación; Angular lo reemplaza al iniciar. */
+      .arranque {
+        display: grid;
+        min-height: 100vh;
+        place-content: center;
+        justify-items: center;
+        gap: 1rem;
+        background: #f1f5f9;
+        color: #475569;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+      }
+    </style>
   </head>
   <body>
-    <app-root></app-root>
+    <app-root>
+      <div class="arranque" role="status">
+        <img src="img/marca/logo.png" alt="Universidad Autónoma de Ica" width="196" height="60" />
+        Cargando…
+      </div>
+    </app-root>
+    <noscript>Para usar el portal, active JavaScript en su navegador.</noscript>
   </body>
 </html>

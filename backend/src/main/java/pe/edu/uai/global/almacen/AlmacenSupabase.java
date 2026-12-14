@@ -4,17 +4,22 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
 
-/** Bucket privado de Supabase Storage. La clave de servicio nunca sale del backend. */
+/**
+ * Bucket privado de Supabase Storage. La clave de servicio nunca sale del backend.
+ * Las claves nuevas (sb_secret_…) van solo en `apikey`; la antigua `service_role` es un JWT y va también en
+ * `Authorization`.
+ */
 public class AlmacenSupabase implements AlmacenArchivos {
 
     private final RestClient cliente;
     private final String bucket;
 
     public AlmacenSupabase(RestClient.Builder constructor, String url, String clave, String bucket) {
-        this.cliente = constructor.baseUrl(url + "/storage/v1/object")
-                .defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + clave)
-                .defaultHeader("apikey", clave)
-                .build();
+        constructor.baseUrl(url.replaceAll("/+$", "") + "/storage/v1/object").defaultHeader("apikey", clave);
+        if (clave.startsWith("eyJ")) {
+            constructor.defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + clave);
+        }
+        this.cliente = constructor.build();
         this.bucket = bucket;
     }
 

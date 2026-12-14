@@ -18,6 +18,7 @@
   @if (carga.datos(); as c) {
     <header class="relative mb-5 h-56 overflow-hidden rounded-2xl bg-marino">
       <img
+        fetchpriority="high"
         [src]="c.imagenUrl || 'img/campus.svg'"
         [alt]="'Campus de ' + c.universidad"
         (error)="imagenFallida($event)"

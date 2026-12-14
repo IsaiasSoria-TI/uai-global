@@ -1,10 +1,18 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, TitleStrategy, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
+import {
+  provideRouter,
+  TitleStrategy,
+  withComponentInputBinding,
+  withInMemoryScrolling,
+  withNavigationErrorHandler,
+  withPreloading,
+} from '@angular/router';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
 
 import { routes } from './app.routes';
+import { PrecargaPorRol, recargarSiCambioLaVersion } from './core/guards/precarga';
 import { authInterceptor } from './core/interceptor/auth.interceptor';
 import { TituloStrategy } from './core/theme/titulo.strategy';
 import { UaiPreset } from './core/theme/uai-preset';
@@ -12,7 +20,13 @@ import { UaiPreset } from './core/theme/uai-preset';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
+    provideRouter(
+      routes,
+      withComponentInputBinding(),
+      withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
+      withPreloading(PrecargaPorRol),
+      withNavigationErrorHandler(recargarSiCambioLaVersion),
+    ),
     provideHttpClient(withInterceptors([authInterceptor])),
     providePrimeNG({
       theme: {

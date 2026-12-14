@@ -1,6 +1,9 @@
 import { Component, computed, DestroyRef, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { ToastModule } from 'primeng/toast';
+import { ConfirmDialogPassThrough } from 'primeng/types/confirmdialog';
 
 import { AlertasService } from '../../../core/alertas/alertas.service';
 
@@ -30,7 +33,7 @@ const ADMIN: Enlace[] = [
 
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonModule, Logo],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonModule, ConfirmDialogModule, ToastModule, Logo],
   templateUrl: './layout.html',
 })
 export class Layout {
@@ -39,6 +42,10 @@ export class Layout {
   protected readonly esAdmin = computed(() => this.auth.usuario()?.rol === 'ADMIN');
   protected readonly enlaces = computed(() => (this.esAdmin() ? ADMIN : ESTUDIANTE));
   protected readonly anio = new Date().getFullYear();
+  /** PrimeNG no da nombre accesible a la «X» de la confirmación. */
+  protected readonly textoCerrar = {
+    pcCloseButton: { root: { 'aria-label': 'Cerrar' } },
+  } as ConfirmDialogPassThrough;
 
   constructor() {
     if (this.auth.usuario()?.rol === 'ESTUDIANTE') {

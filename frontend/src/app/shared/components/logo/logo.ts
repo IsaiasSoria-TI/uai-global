@@ -8,7 +8,7 @@ import { Component, input, signal } from '@angular/core';
     @if (falta()) {
       <span class="flex items-center justify-center rounded border border-dashed border-current px-2 text-xs opacity-70" [class]="alto()">Logo</span>
     } @else {
-      <img [src]="claro() ? 'img/marca/logo-claro.png' : 'img/marca/logo.png'" alt="Universidad Autónoma de Ica" class="w-auto object-contain" [class]="alto()" (error)="falta.set(true)" />
+      <img [src]="claro() ? 'img/marca/logo-claro.png' : 'img/marca/logo.png'" alt="Universidad Autónoma de Ica" width="362" height="111" class="w-auto object-contain" [class]="alto()" (error)="falta.set(true)" />
     }
   `,
 })

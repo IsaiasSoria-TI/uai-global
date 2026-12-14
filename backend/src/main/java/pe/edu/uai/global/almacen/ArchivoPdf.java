@@ -11,14 +11,15 @@ import pe.edu.uai.global.common.error.DatoInvalidoException;
 /** PDF validado por su contenido, no por la extensión ni por el tipo que declare el navegador. */
 public record ArchivoPdf(String nombre, byte[] contenido) {
 
-    public static final int MAXIMO_BYTES = 5 * 1024 * 1024;
+    /** Vercel no admite peticiones ni respuestas de más de 4,5 MB. */
+    public static final int MAXIMO_BYTES = 4 * 1024 * 1024;
 
     public static ArchivoPdf de(MultipartFile archivo) {
         if (archivo == null || archivo.isEmpty()) {
             throw new DatoInvalidoException("Adjunte un archivo PDF");
         }
         if (archivo.getSize() > MAXIMO_BYTES) {
-            throw new DatoInvalidoException("El archivo supera los 5 MB");
+            throw new DatoInvalidoException("El archivo supera los 4 MB");
         }
         try {
             byte[] bytes = archivo.getBytes();

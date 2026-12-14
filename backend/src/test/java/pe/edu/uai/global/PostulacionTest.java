@@ -121,7 +121,7 @@ class PostulacionTest {
         assertThatThrownBy(() -> ArchivoPdf.de(archivo("falso.pdf", "<svg onload=alert(1)>")))
                 .isInstanceOf(DatoInvalidoException.class);
         assertThatThrownBy(() -> ArchivoPdf.de(archivo("grande.pdf", "%PDF-" + "x".repeat(ArchivoPdf.MAXIMO_BYTES))))
-                .hasMessageContaining("5 MB");
+                .hasMessageContaining("4 MB");
     }
 
     @Test

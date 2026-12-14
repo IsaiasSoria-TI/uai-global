@@ -108,6 +108,10 @@ cd frontend; pnpm build          # genera frontend/dist
 
 Las pruebas del backend simulan los repositorios, así que no necesitan base de datos.
 
+## Publicar
+
+Guía para Supabase y Vercel, con las variables necesarias: [docs/despliegue.md](docs/despliegue.md).
+
 ## API
 
 Todas las rutas, salvo el inicio de sesión, exigen el token (`Authorization: Bearer …`). Los errores responden con `{ fecha, estado, mensaje, errores }`.
@@ -159,8 +163,7 @@ Para probar, use los usuarios de prueba.
 **Configuración**
 - Base de datos con los scripts de producción. No ejecutar `02_datos_prueba.sql` ni `04_datos_prueba_diseno.sql`.
 - Supabase Storage con un bucket privado. Esta integración todavía no se probó contra un proyecto real.
-- HTTPS, con el frontend y la API en el mismo origen. Si no, hay que configurar CORS.
-- El servidor del frontend debe devolver `index.html` en las rutas de Angular y pasar `/api` al backend.
+- Publicación en Vercel preparada y sin estrenar: siga `docs/despliegue.md`.
 - Copias de seguridad de la base y del bucket, y un plazo de conservación de los documentos personales.
 
 **Límites conocidos**

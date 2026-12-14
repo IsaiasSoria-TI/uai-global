@@ -77,9 +77,9 @@ public class RevisionService {
                 .findByPostulacionIdInOrderBySubidoEn(lista.stream().map(Postulacion::getId).toList()).stream()
                 .collect(Collectors.groupingBy(d -> d.getPostulacion().getId(),
                         Collectors.mapping(PostulacionService::aDocumento, Collectors.toList())));
-        Map<Long, Long> aceptadas = lista.stream().map(p -> p.getConvocatoria().getId()).distinct()
-                .collect(Collectors.toMap(c -> c,
-                        c -> repository.countByConvocatoriaIdAndEstado(c, EstadoPostulacion.ACEPTADA)));
+        Map<Long, Long> aceptadas = PostulacionRepository.porConvocatoria(repository.contar(
+                lista.stream().map(p -> p.getConvocatoria().getId()).distinct().toList(),
+                List.of(EstadoPostulacion.ACEPTADA)));
         return lista.stream().map(p -> {
             var u = p.getUsuario();
             var c = p.getConvocatoria();
@@ -87,7 +87,7 @@ public class RevisionService {
                     c.getConvenio().getUniversidad().getNombre(), u.getNombres() + " " + u.getApellidos(),
                     u.getEmail(), u.getCarrera() == null ? null : u.getCarrera().getNombre(),
                     u.getSede() == null ? null : u.getSede().getNombre(), p.getEstado(), p.getObservacion(),
-                    p.getActualizadoEn(), c.getVacantes(), aceptadas.get(c.getId()),
+                    p.getActualizadoEn(), c.getVacantes(), aceptadas.getOrDefault(c.getId(), 0L),
                     adjuntos.getOrDefault(p.getId(), List.of()));
         }).toList();
     }

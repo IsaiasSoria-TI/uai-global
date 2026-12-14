@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { authGuard, guestGuard } from './core/guards/auth.guard';
+import { pantallasDe } from './core/guards/precarga';
 import { roleGuard } from './core/guards/role.guard';
 
 export const routes: Routes = [
@@ -29,7 +30,7 @@ export const routes: Routes = [
       {
         path: 'estudiante',
         canActivate: [roleGuard('ESTUDIANTE')],
-        children: [
+        children: pantallasDe('ESTUDIANTE', [
           { path: '', pathMatch: 'full', redirectTo: 'convocatorias' },
           {
             path: 'convocatorias',
@@ -57,12 +58,12 @@ export const routes: Routes = [
             loadComponent: () =>
               import('./features/estudiante/expediente/expediente').then((m) => m.Expediente),
           },
-        ],
+        ]),
       },
       {
         path: 'admin',
         canActivate: [roleGuard('ADMIN')],
-        children: [
+        children: pantallasDe('ADMIN', [
           { path: '', pathMatch: 'full', redirectTo: 'panel' },
           {
             path: 'panel',
@@ -101,7 +102,7 @@ export const routes: Routes = [
             loadComponent: () =>
               import('./features/admin/postulaciones/postulaciones').then((m) => m.Postulaciones),
           },
-        ],
+        ]),
       },
     ],
   },

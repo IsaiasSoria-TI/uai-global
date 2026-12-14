@@ -43,6 +43,8 @@ No hay linter ni pruebas de frontend configurados.
 
 **Alertas** (`alerta/`): se calculan al pedirlas (sin tabla ni correos); el frontend las consulta cada minuto y las muestra como avisos en el inicio.
 
+**Despliegue**: `vercel.json` (Angular y API en un proyecto) y `backend/Dockerfile`; guía en `docs/despliegue.md`. Vercel limita cada petición a 4,5 MB: los PDF, a 4 MB (`ArchivoPdf`, `application.properties` y `MAXIMO_PDF` deben coincidir). Los recursos externos nuevos deben permitirse en la CSP de `vercel.json`.
+
 **Pruebas del backend**: no usan base de datos; los repositorios se simulan. `LoginYConvocatoriasTest` es un `@WebMvcTest` con una lista `@Import` explícita: un servicio con dependencias nuevas obliga a importarlas o simularlas ahí.
 
 **Frontend** (`src/app`):
@@ -50,7 +52,7 @@ No hay linter ni pruebas de frontend configurados.
 - `core/interceptor` añade el token y, ante un 401, lleva al login con `returnUrl` y el aviso de sesión vencida.
 - En el catálogo los filtros viven solo en la URL (`queryParams`) y se aplican en el navegador (`filtros.ts`).
 - `shared/components/layout` tiene el menú lateral de ambos roles (plegado, se abre al pasar el cursor).
-- El tema está en `core/theme/uai-preset.ts`; en `styles.css` las capas dejan las utilidades de Tailwind por encima de PrimeNG.
+- El tema está en `core/theme/uai-preset.ts` e importa solo los componentes de PrimeNG en uso: uno nuevo hay que agregarlo ahí o sale sin estilos; en `styles.css` las capas dejan las utilidades de Tailwind por encima de PrimeNG.
 
 ## Estado del trabajo
 `docs/plan.md` tiene las fases y `docs/decisiones.md` las decisiones tomadas: leerlos antes de continuar y actualizarlos. Se trabaja en `feature/diseno-portal-convenio`, un commit por fase, sin push. `referencia/` (fuera de Git) es el prototipo PHP: solo referencia de diseño y funciones.

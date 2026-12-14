@@ -52,7 +52,7 @@ export class GestionFormatos implements OnInit {
   protected adjuntar(campo: HTMLInputElement): void {
     const archivo = campo.files?.[0] ?? null;
     if (archivo && (!archivo.name.toLowerCase().endsWith('.pdf') || archivo.size > MAXIMO_PDF)) {
-      this.toast.add({ severity: 'warn', summary: 'Solo se admiten archivos PDF de hasta 5 MB.' });
+      this.toast.add({ severity: 'warn', summary: 'Solo se admiten archivos PDF de hasta 4 MB.' });
       campo.value = '';
       this.archivo.set(null);
       return;

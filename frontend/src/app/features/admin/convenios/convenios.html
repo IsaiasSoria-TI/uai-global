@@ -25,6 +25,8 @@
       @for (c of pagina(); track c.id) {
         <article class="tarjeta flex gap-3 p-4">
           <img
+            loading="lazy"
+            decoding="async"
             [src]="c.imagenUrl || 'img/campus.svg'"
             alt=""
             (error)="imagenFallida($event)"
