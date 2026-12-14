@@ -3,6 +3,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 
 import { AuthService } from '../../../core/auth/auth.service';
+import { Logo } from '../logo/logo';
 
 interface Enlace {
   ruta: string;
@@ -27,7 +28,7 @@ const ADMIN: Enlace[] = [
 
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonModule],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonModule, Logo],
   templateUrl: './layout.html',
 })
 export class Layout {
