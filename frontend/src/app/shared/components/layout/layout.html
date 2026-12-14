@@ -19,20 +19,27 @@
   </header>
 
   <div class="flex flex-1 flex-col lg:flex-row">
-    <nav
-      class="flex shrink-0 gap-1 overflow-x-auto bg-linear-to-b from-[#0b192c] to-[#132a4a] p-3 text-slate-300 lg:w-56 lg:flex-col"
-      [attr.aria-label]="esAdmin() ? 'Administración' : 'Principal'"
-    >
-      @for (e of enlaces(); track e.ruta) {
-        <a
-          [routerLink]="e.ruta"
-          routerLinkActive="bg-sky-400/15 text-white"
-          class="shrink-0 rounded-lg px-3 py-2.5 font-medium hover:bg-sky-400/15 hover:text-white"
-        >
-          <i class="pi {{ e.icono }} mr-2" aria-hidden="true"></i>{{ e.texto }}
-        </a>
-      }
-    </nav>
+    <!-- En escritorio queda solo con iconos y se despliega sobre el contenido al pasar el cursor o al usar el teclado. -->
+    <div class="shrink-0 lg:relative lg:z-30 lg:w-16">
+      <nav
+        class="group h-full overflow-x-auto bg-linear-to-b from-[#0b192c] to-[#132a4a] p-3 text-slate-300 lg:absolute lg:inset-y-0 lg:left-0 lg:w-16 lg:overflow-clip lg:transition-[width,box-shadow] lg:duration-200 lg:hover:w-56 lg:hover:shadow-2xl lg:has-[:focus-visible]:w-56 motion-reduce:transition-none"
+        [attr.aria-label]="esAdmin() ? 'Administración' : 'Principal'"
+      >
+        <div class="flex gap-1 lg:sticky lg:top-3 lg:flex-col">
+          @for (e of enlaces(); track e.ruta) {
+            <a
+              [routerLink]="e.ruta"
+              routerLinkActive="bg-sky-400/15 text-white"
+              class="flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 font-medium whitespace-nowrap hover:bg-sky-400/15 hover:text-white"
+              [title]="e.texto"
+            >
+              <i class="pi {{ e.icono }} w-4 shrink-0 text-center" aria-hidden="true"></i>
+              <span class="lg:opacity-0 lg:transition-opacity lg:group-hover:opacity-100 lg:group-has-[:focus-visible]:opacity-100">{{ e.texto }}</span>
+            </a>
+          }
+        </div>
+      </nav>
+    </div>
 
     <main #contenido tabindex="-1" class="mx-auto w-full max-w-7xl min-w-0 flex-1 px-4 py-6">
       <router-outlet />
