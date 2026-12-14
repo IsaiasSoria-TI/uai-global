@@ -24,8 +24,8 @@
   </section>
 }
 
-<ng-template #panel>
-  <div class="flex flex-col gap-3">
+<ng-template #panel let-disposicion>
+  <div [class]="disposicion">
     @for (s of selectores(); track s.nombre) {
       <div class="flex flex-col gap-1">
         <label [for]="'filtro-' + s.nombre" class="text-sm font-semibold">{{ s.etiqueta }}</label>
@@ -44,30 +44,29 @@
   </div>
 </ng-template>
 
-<div class="mb-4 flex flex-wrap items-center gap-2">
-  <div class="flex overflow-hidden rounded-lg border border-slate-300 bg-white" role="group" aria-label="Filtro rápido de alcance">
+<p-button label="Filtros" icon="pi pi-filter" severity="secondary" class="mb-4 block lg:hidden" (onClick)="panelFiltros.set(true)" />
+
+<p-drawer header="Filtros" [visible]="panelFiltros()" (visibleChange)="panelFiltros.set($event)">
+  <ng-container [ngTemplateOutlet]="panel" [ngTemplateOutletContext]="{ $implicit: 'flex flex-col gap-3' }" />
+</p-drawer>
+
+<section class="tarjeta mb-5 hidden p-4 lg:block" aria-label="Filtros">
+  <h2 class="mb-3 font-bold"><i class="pi pi-filter mr-2 text-primary" aria-hidden="true"></i>Filtros</h2>
+  <ng-container [ngTemplateOutlet]="panel" [ngTemplateOutletContext]="{ $implicit: 'grid items-end gap-3 lg:grid-cols-4 2xl:grid-cols-6' }" />
+</section>
+
+<div class="flex flex-col items-start gap-5 lg:flex-row">
+  <div class="flex overflow-hidden rounded-lg border border-slate-300 bg-white lg:sticky lg:top-4 lg:w-48 lg:shrink-0 lg:flex-col" role="group" aria-label="Filtro rápido de alcance">
     @for (r of rapidos; track r.texto) {
-      <button type="button" class="cursor-pointer px-3 py-2 text-sm font-medium"
+      <button type="button" class="cursor-pointer px-3 py-2 text-left text-sm font-medium lg:py-3"
         [class]="filtros().alcance === r.valor ? 'bg-primary text-white' : 'hover:bg-slate-100'"
         [attr.aria-pressed]="filtros().alcance === r.valor" (click)="filtrarPor('alcance', r.valor)">
-        <i class="pi {{ r.icono }} mr-1 hidden sm:inline-block" aria-hidden="true"></i>{{ r.texto }}
+        <i class="pi {{ r.icono }} mr-2 hidden sm:inline-block" aria-hidden="true"></i>{{ r.texto }}
       </button>
     }
   </div>
-  <p-button label="Filtros" icon="pi pi-filter" severity="secondary" class="lg:hidden" (onClick)="panelFiltros.set(true)" />
-</div>
 
-<p-drawer header="Filtros" [visible]="panelFiltros()" (visibleChange)="panelFiltros.set($event)">
-  <ng-container [ngTemplateOutlet]="panel" />
-</p-drawer>
-
-<div class="flex items-start gap-5">
-  <aside class="tarjeta sticky top-4 hidden max-h-[calc(100vh-2rem)] w-64 shrink-0 overflow-y-auto p-4 lg:block" aria-label="Filtros">
-    <h2 class="mb-3 font-bold"><i class="pi pi-filter mr-2 text-primary" aria-hidden="true"></i>Filtros</h2>
-    <ng-container [ngTemplateOutlet]="panel" />
-  </aside>
-
-  <div class="min-w-0 flex-1">
+  <div class="w-full min-w-0 flex-1">
     <app-estado [cargando]="carga.cargando()" [error]="carga.error()" [vacio]="!resultados().length"
       textoVacio="No hay convocatorias con los filtros elegidos." (reintentar)="carga.cargar()">
       <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3">
