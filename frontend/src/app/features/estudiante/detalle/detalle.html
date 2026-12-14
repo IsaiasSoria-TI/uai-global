@@ -1,6 +1,6 @@
 <a
   routerLink="/estudiante/convocatorias"
-  class="mb-3 inline-block text-sm font-semibold text-primary hover:underline"
+  class="mb-1 inline-block py-2 text-sm font-semibold text-primary hover:underline"
 >
   <i class="pi pi-arrow-left mr-1" aria-hidden="true"></i>Volver a convocatorias
 </a>
@@ -16,15 +16,17 @@
   (reintentar)="carga.cargar()"
 >
   @if (carga.datos(); as c) {
-    <header class="relative mb-5 h-56 overflow-hidden rounded-2xl bg-marino">
+    <header
+      class="relative mb-5 flex min-h-56 flex-col justify-end overflow-hidden rounded-2xl bg-marino"
+    >
       <img
         fetchpriority="high"
         [src]="c.imagenUrl || 'img/campus.svg'"
         [alt]="'Campus de ' + c.universidad"
         (error)="imagenFallida($event)"
-        class="h-full w-full object-cover opacity-70"
+        class="absolute inset-0 h-full w-full object-cover opacity-70"
       />
-      <div class="absolute inset-x-0 bottom-0 bg-marino/85 p-5 text-white">
+      <div class="relative bg-marino/85 p-4 text-white sm:p-5">
         <div class="mb-2 flex flex-wrap gap-2">
           <app-etiqueta-alcance [valor]="c.alcance" />
           <app-etiqueta-estado [valor]="c.estado" />
@@ -34,11 +36,11 @@
       </div>
     </header>
 
-    <section class="tarjeta mb-4 p-5">
+    <section class="tarjeta mb-4 p-4 sm:p-5">
       <h2 class="text-lg font-semibold">{{ c.titulo }}</h2>
       <p class="mt-1 text-slate-600">{{ c.descripcion }}</p>
       <dl
-        class="mt-4 grid gap-3 text-sm sm:grid-cols-3 lg:grid-cols-4 [&_dt]:text-slate-500 [&_dd]:font-semibold"
+        class="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3 lg:grid-cols-4 [&_dt]:text-slate-500 [&_dd]:font-semibold"
       >
         <div>
           <dt>Apertura</dt>
@@ -81,7 +83,7 @@
       </ul>
     </section>
 
-    <section class="tarjeta mb-4 p-5" aria-labelledby="titulo-postulacion">
+    <section class="tarjeta mb-4 p-4 sm:p-5" aria-labelledby="titulo-postulacion">
       <h2 id="titulo-postulacion" class="mb-3 font-semibold text-primary">
         <i class="pi pi-folder-open mr-2" aria-hidden="true"></i>Postulación y formatos
       </h2>
@@ -90,7 +92,7 @@
         [error]="postulacion.error()"
         (reintentar)="postulacion.cargar()"
       >
-        <div class="grid gap-4 lg:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div>
             @if (postulacion.datos().elegibilidad; as e) {
               @if (e.puedePostular) {
@@ -106,7 +108,7 @@
                 @if (e.postulacionId) {
                   <a
                     routerLink="/estudiante/expediente"
-                    class="text-sm font-semibold text-primary hover:underline"
+                    class="inline-block py-2 text-sm font-semibold text-primary hover:underline"
                     >Ver en mi expediente</a
                   >
                 }
@@ -121,8 +123,8 @@
       </app-estado>
     </section>
 
-    <div class="mb-4 grid gap-4 lg:grid-cols-2">
-      <section class="tarjeta p-5">
+    <div class="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <section class="tarjeta p-4 sm:p-5">
         <h2 class="mb-2 font-semibold text-primary">
           <i class="pi pi-verified mr-2" aria-hidden="true"></i>Beneficio
         </h2>
@@ -133,7 +135,7 @@
         </h2>
         <p class="text-sm">{{ c.clima ?? 'Sin información' }}</p>
       </section>
-      <section class="tarjeta p-5">
+      <section class="tarjeta p-4 sm:p-5">
         <h2 class="mb-2 font-semibold text-primary">
           <i class="pi pi-send mr-2" aria-hidden="true"></i>Condiciones de viaje y documentos
         </h2>
@@ -158,7 +160,7 @@
       </section>
     </div>
 
-    <section class="tarjeta mb-4 p-5">
+    <section class="tarjeta mb-4 p-4 sm:p-5">
       <h2 class="mb-2 font-semibold text-primary">
         <i class="pi pi-graduation-cap mr-2" aria-hidden="true"></i>Convalidación y doble grado
       </h2>
@@ -182,7 +184,7 @@
       }
     </section>
 
-    <section class="tarjeta p-5">
+    <section class="tarjeta p-4 sm:p-5">
       <h2 class="mb-4 text-lg font-semibold">
         <i class="pi pi-calculator mr-2 text-green-700" aria-hidden="true"></i>Calcule su
         presupuesto

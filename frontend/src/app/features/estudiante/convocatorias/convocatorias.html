@@ -1,21 +1,21 @@
-<section class="fondo-hero mb-5 flex flex-col gap-4 rounded-2xl p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+<section class="fondo-hero mb-5 flex flex-col gap-4 rounded-2xl p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
   <div>
     <p class="mb-2 text-xs font-semibold text-teal-300">Movilidad nacional e internacional · Pregrado y posgrado</p>
     <h1 class="mb-2 text-2xl font-bold">Convocatorias de movilidad académica</h1>
     <p class="max-w-2xl text-slate-200">Filtre por destino, beneficio y carrera, compare opciones y revise el presupuesto estimado.</p>
   </div>
-  <div class="shrink-0 self-start rounded-2xl border border-white/10 bg-white/10 px-5 py-3 sm:self-center" aria-live="polite">
+  <div class="flex shrink-0 items-center gap-3 self-start rounded-2xl border border-white/10 bg-white/10 px-4 py-2 sm:block sm:self-center sm:px-5 sm:py-3" aria-live="polite">
     <p class="text-sm font-semibold text-teal-300">Resultados</p>
-    <p class="text-3xl font-bold">{{ resultados().length }}</p>
+    <p class="text-2xl font-bold sm:text-3xl">{{ resultados().length }}</p>
   </div>
 </section>
 
 @if (alertas.alertas().length) {
   <section class="mb-5 rounded-2xl border border-amber-300 bg-amber-50 p-4" aria-label="Avisos">
-    <ul class="flex flex-col gap-1 text-sm">
+    <ul class="flex flex-col text-sm">
       @for (a of alertas.alertas().slice(0, 3); track a.clave) {
         <li>
-          <a [routerLink]="['/estudiante/convocatorias', a.convocatoriaId]" class="hover:underline">
+          <a [routerLink]="['/estudiante/convocatorias', a.convocatoriaId]" class="block py-1.5 hover:underline">
             <i class="pi {{ iconos[a.tipo] }} mr-2 text-amber-700" aria-hidden="true"></i>{{ a.mensaje }}
           </a>
         </li>
@@ -56,9 +56,9 @@
 </section>
 
 <div class="flex flex-col items-start gap-5 lg:flex-row">
-  <div class="flex overflow-hidden rounded-lg border border-slate-300 bg-white lg:sticky lg:top-4 lg:w-48 lg:shrink-0 lg:flex-col" role="group" aria-label="Filtro rápido de alcance">
+  <div class="flex w-full overflow-hidden rounded-lg border border-slate-300 bg-white sm:w-auto lg:sticky lg:top-4 lg:w-48 lg:shrink-0 lg:flex-col" role="group" aria-label="Filtro rápido de alcance">
     @for (r of rapidos; track r.texto) {
-      <button type="button" class="cursor-pointer px-3 py-2 text-left text-sm font-medium lg:py-3"
+      <button type="button" class="grow cursor-pointer px-3 py-3 text-center text-sm font-medium lg:text-left"
         [class]="filtros().alcance === r.valor ? 'bg-primary text-white' : 'hover:bg-slate-100'"
         [attr.aria-pressed]="filtros().alcance === r.valor" (click)="filtrarPor('alcance', r.valor)">
         <i class="pi {{ r.icono }} mr-2 hidden sm:inline-block" aria-hidden="true"></i>{{ r.texto }}
@@ -69,7 +69,7 @@
   <div class="w-full min-w-0 flex-1">
     <app-estado [cargando]="carga.cargando()" [error]="carga.error()" [vacio]="!resultados().length"
       textoVacio="No hay convocatorias con los filtros elegidos." (reintentar)="carga.cargar()">
-      <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3">
+      <ul class="grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-3">
         @for (c of pagina(); track c.id) {
           <li>
             <app-tarjeta-convocatoria [convocatoria]="c" [seleccionada]="estaSeleccionada(c.id)" (comparar)="seleccionar(c.id, $event)" [puedeAgregar]="seleccionadas().length < maximo" (limite)="avisarLimite()" />
@@ -85,10 +85,10 @@
 
 @if (seleccionadas().length) {
   <div class="h-20" aria-hidden="true"></div>
-  <div class="fixed bottom-4 left-1/2 z-40 flex w-max max-w-[95vw] -translate-x-1/2 items-center gap-3 rounded-full bg-marino px-5 py-3 text-sm text-white shadow-2xl" role="status">
+  <div class="fixed bottom-4 left-1/2 z-40 flex w-max max-w-[95vw] -translate-x-1/2 items-center gap-3 rounded-full bg-marino px-4 py-3 text-sm text-white shadow-2xl sm:px-5" role="status">
     <span><strong>{{ seleccionadas().length }}</strong> seleccionadas</span>
     <p-button label="Comparar" size="small" [disabled]="seleccionadas().length < 2" (onClick)="comparando.set(true)" />
-    <button type="button" class="cursor-pointer underline" (click)="quitarSeleccion()">Quitar</button>
+    <button type="button" class="cursor-pointer py-2 underline" (click)="quitarSeleccion()">Quitar</button>
     @if (seleccionadas().length < 2) {
       <span class="hidden text-slate-300 sm:inline">Elija al menos 2</span>
     }
@@ -97,7 +97,7 @@
 
 <p-dialog closeAriaLabel="Cerrar" header="Comparación" [modal]="true" [visible]="comparando()" (visibleChange)="comparando.set($event)"
   [style]="{ width: '64rem' }" [breakpoints]="{ '1100px': '95vw' }" [dismissableMask]="true">
-  <div class="grid gap-4 md:grid-flow-col md:auto-cols-fr">
+  <div class="grid grid-cols-1 gap-4 md:auto-cols-fr md:grid-flow-col md:grid-cols-none">
     @for (c of seleccionadas(); track c.id) {
       <article class="tarjeta p-4">
         <h3 class="font-bold">{{ c.universidad }}</h3>

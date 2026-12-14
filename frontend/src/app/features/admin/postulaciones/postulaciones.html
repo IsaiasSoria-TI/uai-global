@@ -8,7 +8,7 @@
     textoVacio="Todavía no hay postulaciones enviadas."
     (reintentar)="carga.cargar()"
   >
-    <section class="tarjeta mb-4 grid gap-3 p-4 md:grid-cols-3" aria-label="Filtros">
+    <section class="tarjeta mb-4 grid grid-cols-1 gap-3 p-4 md:grid-cols-3" aria-label="Filtros">
       <input
         pInputText
         type="search"
@@ -38,7 +38,7 @@
     </section>
 
     @if (resultados().length) {
-      <div class="grid gap-4 md:grid-cols-2">
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
         @for (p of pagina(); track p.id) {
           <article class="tarjeta flex flex-col gap-2 p-4">
             <div class="flex items-start justify-between gap-2">
@@ -89,7 +89,7 @@
 >
   @if (abierta(); as p) {
     <p class="font-semibold">{{ p.estudiante }}</p>
-    <p class="text-sm text-slate-600">
+    <p class="text-sm wrap-anywhere text-slate-600">
       {{ p.email }} · {{ p.carrera ?? 'Sin carrera' }} · {{ p.sede ?? 'Sin sede' }}
     </p>
     <p class="mb-3 text-sm text-slate-600">{{ p.convocatoria }} · {{ p.universidad }}</p>
@@ -98,7 +98,7 @@
     <ul class="mb-4 divide-y divide-slate-100">
       @for (d of p.documentos; track d.id) {
         <li class="flex items-center justify-between gap-2 py-1 text-sm">
-          <span class="min-w-0 truncate"
+          <span class="min-w-0 wrap-anywhere"
             ><strong>{{ d.tipo }}</strong> · {{ d.nombreArchivo }} ({{
               d.tamanoBytes / 1024 | number: '1.0-0'
             }}

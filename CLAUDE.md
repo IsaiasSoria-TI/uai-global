@@ -51,7 +51,7 @@ No hay linter ni pruebas de frontend configurados.
 - `core/api/carga.ts` (`crearCarga`) + `shared/components/estado` son el patrón de toda pantalla: carga, error con «Reintentar» y vacío.
 - `core/interceptor` añade el token y, ante un 401, lleva al login con `returnUrl` y el aviso de sesión vencida.
 - En el catálogo los filtros viven solo en la URL (`queryParams`) y se aplican en el navegador (`filtros.ts`).
-- `shared/components/layout` tiene el menú lateral de ambos roles (plegado, se abre al pasar el cursor).
+- `shared/components/layout` tiene el menú lateral de ambos roles (plegado, se abre al pasar el cursor; bajo 1024 px, panel con botón ☰).
 - El tema está en `core/theme/uai-preset.ts` e importa solo los componentes de PrimeNG en uso: uno nuevo hay que agregarlo ahí o sale sin estilos; en `styles.css` las capas dejan las utilidades de Tailwind por encima de PrimeNG.
 
 ## Estado del trabajo
@@ -63,7 +63,7 @@ Las fases del plan están completas. Lo pendiente para producción está en `REA
 - El frontend solo consume `/api/...`; nunca Supabase directamente.
 - No modificar `database/01_tablas.sql`: los cambios van en otros scripts y no borran datos.
 - No agregar dependencias sin preguntar. PrimeNG y utilidades Tailwind antes que CSS propio.
-- En celular, tarjetas en vez de tablas.
+- En celular, tarjetas en vez de tablas. El portal se adapta desde 320 px: toda cuadrícula empieza con `grid-cols-1` (o `2`).
 - El portal solo inicia sesión: no crear registro, perfil ni gestión de contraseñas. Las cuentas vendrán de la universidad.
 - Sin campana de notificaciones; la cabecera lleva solo el logo (sin el texto «UAI Global»).
 - Los datos de prueba usan universidades ficticias y montos marcados como referenciales.

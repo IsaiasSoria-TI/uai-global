@@ -38,6 +38,16 @@
   }
 }
 
+/* iOS amplía la página al enfocar un campo con letra menor de 16px. */
+@layer components {
+  @media (pointer: coarse) {
+    input.p-inputtext,
+    textarea.p-textarea {
+      font-size: 1rem;
+    }
+  }
+}
+
 @utility tarjeta {
   @apply rounded-2xl border border-slate-200 bg-white;
 }

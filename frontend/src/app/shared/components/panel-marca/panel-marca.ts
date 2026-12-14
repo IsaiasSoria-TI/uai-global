@@ -7,7 +7,7 @@ import { Logo } from '../logo/logo';
   selector: 'app-panel-marca',
   imports: [Logo],
   template: `
-    <div class="grid min-h-screen lg:grid-cols-2">
+    <div class="grid min-h-dvh grid-cols-1 lg:grid-cols-2">
       <section class="fondo-hero hidden flex-col justify-center gap-6 p-12 text-white lg:flex">
         <app-logo alto="h-24" class="self-start" [claro]="true" />
         <div>
@@ -23,7 +23,7 @@ import { Logo } from '../logo/logo';
       </section>
 
       <main class="flex items-center justify-center p-4">
-        <div class="tarjeta w-full p-6 shadow-sm sm:p-8" [class]="ancho()">
+        <div class="tarjeta w-full p-5 shadow-sm sm:p-8" [class]="ancho()">
           <p class="mb-4 flex items-center gap-2 text-lg font-bold text-primary lg:hidden"><app-logo />UAI Global</p>
           <ng-content />
         </div>

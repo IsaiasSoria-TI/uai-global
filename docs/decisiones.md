@@ -17,7 +17,7 @@
 - Las convocatorias COIL son en línea: su presupuesto de viaje es cero.
 - El estado (Abierta, Próxima, Cerrada) se calcula al consultar. Un convenio inactivo se muestra como Cerrada.
 - El listado incluye las cerradas. Los filtros se aplican en el navegador y se reflejan en la URL.
-- El menú va en una barra lateral. En el catálogo, los filtros van arriba en horizontal y el filtro rápido de alcance a la izquierda (en celular: menú y filtro rápido arriba, filtros en un panel desplegable).
+- El menú va en una barra lateral. En el catálogo, los filtros van arriba en horizontal y el filtro rápido de alcance a la izquierda (en celular y tableta, el menú se abre con el botón ☰ y los filtros van en un panel desplegable).
 - No hay campana de notificaciones: las alertas se muestran como avisos en el inicio del estudiante.
 - Colores sólidos, sin degradados (reemplaza lo indicado en el prompt original).
 - Alertas: novedades de los últimos 14 días y cierres en 7 días, de la carrera y nivel del estudiante, y cambios de sus postulaciones. Sin correos.
@@ -56,3 +56,9 @@
 - El contenedor no arranca sin Supabase Storage, para no guardar documentos en un disco que se borra.
 - Las claves `sb_secret_…` de Supabase van solo en `apikey`; la `service_role`, también en `Authorization`.
 - El login muestra las cuentas de prueba solo en desarrollo (`MOSTRAR_CUENTAS_PRUEBA` en `angular.json`); la versión publicada no las contiene.
+
+## Diseño adaptable
+- El menú lateral fijo aparece desde 1024 px (`lg`); por debajo es un panel que se abre con ☰ y muestra el nombre del usuario.
+- Toda cuadrícula empieza con `grid-cols-1` o `grid-cols-2`: sin columnas explícitas, un texto largo ensancha la página.
+- Los nombres de archivo y los correos largos bajan de línea (`wrap-anywhere`) en vez de cortarse.
+- En pantallas táctiles los campos usan letra de 16 px para que iOS no amplíe la página al enfocarlos.

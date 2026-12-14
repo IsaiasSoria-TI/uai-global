@@ -1,13 +1,24 @@
-<div class="flex min-h-screen flex-col">
+<div class="flex min-h-dvh flex-col">
   <button type="button" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-2" (click)="saltarAlContenido(contenido)">
     Saltar al contenido
   </button>
 
   <header class="bg-marino text-white">
     <div class="flex items-center justify-between gap-3 px-4 py-3">
-      <a routerLink="/" class="flex items-center" aria-label="Inicio">
-        <app-logo alto="h-12" [claro]="true" />
-      </a>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          class="-ml-2 flex size-11 cursor-pointer items-center justify-center rounded-lg hover:bg-white/10 lg:hidden"
+          aria-label="Abrir menú"
+          [attr.aria-expanded]="menu()"
+          (click)="menu.set(true)"
+        >
+          <i class="pi pi-bars text-xl" aria-hidden="true"></i>
+        </button>
+        <a routerLink="/" class="flex items-center" aria-label="Inicio">
+          <app-logo alto="h-10 sm:h-12" [claro]="true" />
+        </a>
+      </div>
 
       @if (auth.usuario(); as usuario) {
         <div class="flex items-center gap-3">
@@ -18,25 +29,20 @@
     </div>
   </header>
 
-  <div class="flex flex-1 flex-col lg:flex-row">
+  <div class="flex flex-1">
     <!-- En escritorio queda solo con iconos y se despliega sobre el contenido al pasar el cursor o al usar el teclado. -->
-    <div class="shrink-0 lg:relative lg:z-30 lg:w-16">
+    <div class="relative z-30 hidden w-16 shrink-0 lg:block">
       <nav
-        class="group h-full overflow-x-auto bg-[#0b192c] p-3 text-slate-300 lg:absolute lg:inset-y-0 lg:left-0 lg:w-16 lg:overflow-clip lg:transition-[width,box-shadow] lg:duration-200 lg:hover:w-56 lg:hover:shadow-2xl lg:has-[:focus-visible]:w-56 motion-reduce:transition-none"
+        class="group absolute inset-y-0 left-0 w-16 overflow-clip bg-[#0b192c] p-3 text-slate-300 transition-[width,box-shadow] duration-200 hover:w-56 hover:shadow-2xl has-[:focus-visible]:w-56 motion-reduce:transition-none"
         [attr.aria-label]="esAdmin() ? 'Administración' : 'Principal'"
       >
-        <div class="flex gap-1 lg:sticky lg:top-3 lg:flex-col">
-          @for (e of enlaces(); track e.ruta) {
-            <a
-              [routerLink]="e.ruta"
-              routerLinkActive="bg-sky-400/15 text-white"
-              class="flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 font-medium whitespace-nowrap hover:bg-sky-400/15 hover:text-white"
-              [title]="e.texto"
-            >
-              <i class="pi {{ e.icono }} w-4 shrink-0 text-center" aria-hidden="true"></i>
-              <span class="lg:opacity-0 lg:transition-opacity lg:group-hover:opacity-100 lg:group-has-[:focus-visible]:opacity-100">{{ e.texto }}</span>
-            </a>
-          }
+        <div class="sticky top-3 flex flex-col gap-1">
+          <ng-container
+            [ngTemplateOutlet]="lista"
+            [ngTemplateOutletContext]="{
+              $implicit: 'opacity-0 transition-opacity group-hover:opacity-100 group-has-[:focus-visible]:opacity-100',
+            }"
+          />
         </div>
       </nav>
     </div>
@@ -53,3 +59,39 @@
 
 <p-toast [breakpoints]="{ '640px': { width: 'calc(100vw - 2rem)', right: '1rem' } }" />
 <p-confirmdialog [pt]="textoCerrar" [style]="{ width: '28rem' }" [breakpoints]="{ '640px': '95vw' }" />
+
+<!-- En celular y tableta, el mismo menú como panel lateral. -->
+<p-drawer
+  header="Menú"
+  ariaCloseLabel="Cerrar menú"
+  [visible]="menu()"
+  (visibleChange)="menu.set($event)"
+  [style]="{ width: '17rem', background: '#0b192c', color: '#ffffff' }"
+  [pt]="cerrarClaro"
+>
+  @if (auth.usuario(); as usuario) {
+    <p class="mb-3 text-sm break-words text-slate-300">{{ usuario.nombres }} {{ usuario.apellidos }}</p>
+  }
+  <nav
+    class="flex flex-col gap-1 text-slate-300"
+    [attr.aria-label]="esAdmin() ? 'Administración' : 'Principal'"
+  >
+    <ng-container [ngTemplateOutlet]="lista" [ngTemplateOutletContext]="{ $implicit: '' }" />
+  </nav>
+</p-drawer>
+
+<ng-template #lista let-claseTexto>
+  @for (e of enlaces(); track e.ruta) {
+    <a
+      [routerLink]="e.ruta"
+      routerLinkActive="bg-sky-400/15 text-white"
+      ariaCurrentWhenActive="page"
+      class="flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 font-medium whitespace-nowrap hover:bg-sky-400/15 hover:text-white"
+      [title]="e.texto"
+      (click)="menu.set(false)"
+    >
+      <i class="pi {{ e.icono }} w-4 shrink-0 text-center" aria-hidden="true"></i>
+      <span [class]="claseTexto">{{ e.texto }}</span>
+    </a>
+  }
+</ng-template>

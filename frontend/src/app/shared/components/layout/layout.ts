@@ -1,9 +1,12 @@
-import { Component, computed, DestroyRef, inject } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { DrawerModule } from 'primeng/drawer';
 import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogPassThrough } from 'primeng/types/confirmdialog';
+import { DrawerPassThrough } from 'primeng/types/drawer';
 
 import { AlertasService } from '../../../core/alertas/alertas.service';
 
@@ -33,7 +36,7 @@ const ADMIN: Enlace[] = [
 
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonModule, ConfirmDialogModule, ToastModule, Logo],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonModule, ConfirmDialogModule, DrawerModule, NgTemplateOutlet, ToastModule, Logo],
   templateUrl: './layout.html',
 })
 export class Layout {
@@ -41,6 +44,11 @@ export class Layout {
   protected readonly alertas = inject(AlertasService);
   protected readonly esAdmin = computed(() => this.auth.usuario()?.rol === 'ADMIN');
   protected readonly enlaces = computed(() => (this.esAdmin() ? ADMIN : ESTUDIANTE));
+  /** Menú desplegable de celular y tableta. */
+  protected readonly menu = signal(false);
+  protected readonly cerrarClaro = {
+    pcCloseButton: { root: { class: 'text-white! hover:bg-white/10!' } },
+  } as DrawerPassThrough;
   protected readonly anio = new Date().getFullYear();
   /** PrimeNG no da nombre accesible a la «X» de la confirmación. */
   protected readonly textoCerrar = {

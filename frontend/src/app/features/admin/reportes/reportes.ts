@@ -25,7 +25,7 @@ import { AdminService } from '../admin.service';
           </p>
         </section>
 
-        <div class="grid gap-4 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
           @for (g of grupos(); track g.titulo) {
             <section class="tarjeta p-5">
               <h2 class="mb-3 font-semibold">{{ g.titulo }}</h2>

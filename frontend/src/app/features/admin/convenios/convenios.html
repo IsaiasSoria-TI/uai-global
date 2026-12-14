@@ -21,7 +21,7 @@
   />
 
   @if (resultados().length) {
-    <div class="grid gap-4 md:grid-cols-2">
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
       @for (c of pagina(); track c.id) {
         <article class="tarjeta flex gap-3 p-4">
           <img
@@ -30,7 +30,7 @@
             [src]="c.imagenUrl || 'img/campus.svg'"
             alt=""
             (error)="imagenFallida($event)"
-            class="h-20 w-24 shrink-0 rounded-lg object-cover"
+            class="h-16 w-20 shrink-0 rounded-lg object-cover sm:h-20 sm:w-24"
           />
           <div class="min-w-0 grow">
             <h2 class="font-semibold">{{ c.universidad }}</h2>
@@ -87,7 +87,7 @@
   <form
     [formGroup]="formulario"
     (ngSubmit)="guardar()"
-    class="grid gap-3 sm:grid-cols-2"
+    class="grid grid-cols-1 gap-3 sm:grid-cols-2"
     novalidate
   >
     <div class="flex flex-col gap-1">

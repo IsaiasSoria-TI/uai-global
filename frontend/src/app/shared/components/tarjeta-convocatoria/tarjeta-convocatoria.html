@@ -29,7 +29,7 @@
       } @else {
         <div class="flex justify-between gap-2"><dt>Pasaje ida y vuelta</dt><dd class="font-semibold">S/ {{ c.costos.pasaje | number: '1.0-2' }}</dd></div>
         <div class="flex justify-between gap-2"><dt>Alojamiento mensual</dt><dd class="font-semibold">S/ {{ c.costos.alojamiento | number: '1.0-2' }}</dd></div>
-        <div class="flex justify-between gap-2"><dt class="shrink-0">Clima</dt><dd class="truncate text-right" [title]="c.clima ?? ''">{{ c.clima ?? 'Sin dato' }}</dd></div>
+        <div class="flex justify-between gap-2"><dt class="shrink-0">Clima</dt><dd class="min-w-0 text-right">{{ c.clima ?? 'Sin dato' }}</dd></div>
       }
     </dl>
 
@@ -49,13 +49,13 @@
     </p>
 
     <div class="mt-auto flex items-center justify-between gap-2 border-t border-slate-200 pt-3">
-      <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
+      <label class="flex cursor-pointer items-center gap-2 py-2 text-sm text-slate-600">
         <input type="checkbox" class="size-4 accent-[#1d4ed8]" [checked]="seleccionada()"
           (change)="alComparar($event)" />
         Comparar
       </label>
       <a [routerLink]="['/estudiante/convocatorias', c.id]"
-        class="rounded-lg border border-primary px-3 py-1.5 text-sm font-semibold text-primary hover:bg-blue-50">
+        class="rounded-lg border border-primary px-3 py-2 text-sm font-semibold text-primary hover:bg-blue-50">
         Ver detalles
       </a>
     </div>

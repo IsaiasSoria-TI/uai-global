@@ -30,8 +30,8 @@
     <p-button type="submit" label="Ingresar" [loading]="cargando()" styleClass="w-full" />
   </form>
 
-  <div class="mt-4 flex flex-col gap-2 text-sm">
-    <button type="button" class="cursor-pointer self-start text-primary underline" (click)="ayuda.set(!ayuda())" [attr.aria-expanded]="ayuda()">
+  <div class="mt-2 flex flex-col gap-2 text-sm">
+    <button type="button" class="cursor-pointer self-start py-2 text-primary underline" (click)="ayuda.set(!ayuda())" [attr.aria-expanded]="ayuda()">
       Olvidé mi contraseña
     </button>
     @if (ayuda()) {

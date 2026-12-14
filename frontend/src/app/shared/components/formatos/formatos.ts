@@ -8,7 +8,7 @@ import { Formato } from '../../models/postulacion.model';
   selector: 'app-formatos',
   template: `
     @if (formatos().length) {
-      <ul class="flex flex-col gap-1 text-sm">
+      <ul class="flex flex-col text-sm">
         @for (f of formatos(); track f.id) {
           <li>
             @if (f.url) {
@@ -16,14 +16,14 @@ import { Formato } from '../../models/postulacion.model';
                 [href]="f.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-semibold text-primary hover:underline"
+                class="inline-block py-1.5 font-semibold wrap-anywhere text-primary hover:underline"
               >
                 <i class="pi pi-external-link mr-2" aria-hidden="true"></i>{{ f.nombre }}
               </a>
             } @else {
               <button
                 type="button"
-                class="cursor-pointer text-left font-semibold text-primary hover:underline"
+                class="cursor-pointer py-1.5 text-left font-semibold wrap-anywhere text-primary hover:underline"
                 (click)="bajar(f)"
               >
                 <i class="pi pi-download mr-2" aria-hidden="true"></i>{{ f.nombre }} (PDF)

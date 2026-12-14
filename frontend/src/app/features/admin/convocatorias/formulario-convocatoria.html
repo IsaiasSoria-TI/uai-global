@@ -1,4 +1,9 @@
-<form [formGroup]="formulario" (ngSubmit)="guardar()" class="grid gap-3 sm:grid-cols-2" novalidate>
+<form
+  [formGroup]="formulario"
+  (ngSubmit)="guardar()"
+  class="grid grid-cols-1 gap-3 sm:grid-cols-2"
+  novalidate
+>
   <div class="flex flex-col gap-1 sm:col-span-2">
     <label for="convenio" class="text-sm font-semibold">Convenio *</label>
     <p-select
@@ -20,7 +25,7 @@
           [src]="v.imagenUrl || 'img/campus.svg'"
           [alt]="'Vista previa de la imagen de ' + v.universidad"
           (error)="imagenFallida($event)"
-          class="h-24 w-36 rounded-lg object-cover"
+          class="h-20 w-28 shrink-0 rounded-lg object-cover sm:h-24 sm:w-36"
         />
         <figcaption class="text-sm text-slate-500">
           {{ v.universidad }} · {{ v.ciudad }}, {{ v.pais }}<br />La imagen y los costos se editan

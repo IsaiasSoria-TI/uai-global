@@ -1,4 +1,4 @@
-<section class="tarjeta p-5" aria-labelledby="titulo-formatos">
+<section class="tarjeta p-4 sm:p-5" aria-labelledby="titulo-formatos">
   <h2 id="titulo-formatos" class="mb-3 text-lg font-semibold">Formatos descargables</h2>
   <app-estado
     [cargando]="convocatorias.cargando()"
@@ -30,7 +30,7 @@
           <ul class="divide-y divide-slate-100">
             @for (f of formatos.datos(); track f.id) {
               <li class="flex items-center justify-between gap-2 py-2 text-sm">
-                <span class="min-w-0 truncate font-semibold"
+                <span class="min-w-0 font-semibold wrap-anywhere"
                   >{{ f.nombre }}
                   <span class="font-normal text-slate-500"
                     >· {{ f.url ? 'Enlace' : 'PDF' }}</span
@@ -71,7 +71,7 @@
       </div>
 
       <form
-        class="mt-4 grid gap-3 border-t border-slate-100 pt-4 md:grid-cols-3"
+        class="mt-4 grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 md:grid-cols-3"
         (ngSubmit)="agregar(campo)"
       >
         <div class="flex flex-col gap-1">
@@ -106,7 +106,7 @@
             id="formato-archivo"
             type="file"
             accept="application/pdf,.pdf"
-            class="text-sm"
+            class="w-full py-2 text-sm"
             [disabled]="!!url()"
             (change)="adjuntar(campo)"
           />

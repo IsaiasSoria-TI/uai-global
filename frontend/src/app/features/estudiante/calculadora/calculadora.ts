@@ -25,7 +25,7 @@ interface Destino {
 
     <app-estado [cargando]="destinos.cargando()" [error]="destinos.error()" [vacio]="!destinos.datos().length"
       textoVacio="Todavía no hay destinos registrados." (reintentar)="destinos.cargar()">
-      <section class="tarjeta mb-4 grid gap-4 p-5 sm:grid-cols-2">
+      <section class="tarjeta mb-4 grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:p-5">
         <div class="flex min-w-0 flex-col gap-1">
           <label for="pais" class="text-sm font-medium">País</label>
           <p-select inputId="pais" [options]="paises()" [ngModel]="pais()" (ngModelChange)="elegirPais($event)"
@@ -39,7 +39,7 @@ interface Destino {
       </section>
 
       @if (elegido(); as d) {
-        <section class="tarjeta p-5">
+        <section class="tarjeta p-4 sm:p-5">
           <h2 class="mb-4 text-lg font-semibold">{{ d.universidad }} · {{ d.ciudad }}, {{ d.pais }}</h2>
           <app-calculadora-presupuesto [costos]="d.costos" />
         </section>

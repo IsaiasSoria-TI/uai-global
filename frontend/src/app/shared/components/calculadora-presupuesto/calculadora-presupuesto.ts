@@ -19,7 +19,7 @@ export function totalPresupuesto(v: Valores): number {
   selector: 'app-calculadora-presupuesto',
   imports: [DecimalPipe, FormsModule, ButtonModule, InputNumberModule],
   template: `
-    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
       @for (c of campos; track c.campo) {
         <div class="flex min-w-0 flex-col gap-1">
           <label [for]="'calc-' + c.campo" class="text-sm font-medium">{{ c.etiqueta }}</label>

@@ -15,7 +15,10 @@
   textoVacio="Todavía no hay convocatorias."
   (reintentar)="carga.cargar()"
 >
-  <section class="tarjeta mb-4 grid gap-3 p-4 md:grid-cols-[1fr_16rem]" aria-label="Filtros">
+  <section
+    class="tarjeta mb-4 grid grid-cols-1 gap-3 p-4 md:grid-cols-[minmax(0,1fr)_16rem]"
+    aria-label="Filtros"
+  >
     <input
       pInputText
       type="search"
@@ -152,7 +155,7 @@
 </ng-template>
 
 <ng-template #acciones let-c>
-  <div class="flex flex-wrap justify-end">
+  <div class="flex flex-wrap justify-end md:flex-nowrap">
     <p-button
       icon="pi pi-pencil"
       [text]="true"

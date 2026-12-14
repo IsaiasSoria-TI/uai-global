@@ -12,7 +12,7 @@ import { RouterLink } from '@angular/router';
       <p class="text-6xl font-bold text-primary">{{ codigo() }}</p>
       <h1 class="text-2xl font-semibold">{{ titulo() }}</h1>
       <p class="text-slate-600">{{ detalle() }}</p>
-      <a routerLink="/" class="font-semibold text-primary underline">Volver al inicio</a>
+      <a routerLink="/" class="py-2 font-semibold text-primary underline">Volver al inicio</a>
     </section>
   `,
 })
