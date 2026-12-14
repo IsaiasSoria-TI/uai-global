@@ -16,17 +16,9 @@ USER portal
 COPY --from=compilacion --chown=portal /codigo/extraido/lib lib
 COPY --from=compilacion --chown=portal /codigo/extraido/app.jar app.jar
 
-# Arranca una vez sin base de datos y guarda un caché que reduce a menos de la mitad el arranque.
-# Los valores son ficticios: solo existen en este paso y no abren ninguna conexión.
-RUN DB_URL=jdbc:postgresql://localhost/x DB_USERNAME=x DB_PASSWORD=x \
-    JWT_SECRET=solo-para-generar-el-cache-de-arranque \
-    java -XX:+UseSerialGC -XX:AOTCacheOutput=app.aot -Dspring.context.exit=onRefresh \
-    -Dspring.jpa.hibernate.ddl-auto=none \
-    -Dspring.jpa.properties.hibernate.boot.allow_jdbc_metadata_access=false \
-    -Dspring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect \
-    -jar app.jar
+# Sin caché de arranque (AOT): en Vercel la JVM falla al cargarlo y la API no inicia.
 
 # Sin Supabase Storage no arranca: los archivos del contenedor se pierden al apagarse.
 ENV PORT=8080 ALMACEN_SUPABASE_OBLIGATORIO=true
 EXPOSE 8080
-ENTRYPOINT ["java", "-XX:+UseSerialGC", "-XX:MaxRAMPercentage=60", "-XX:AOTCache=app.aot", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-XX:+UseSerialGC", "-XX:MaxRAMPercentage=60", "-jar", "app.jar"]

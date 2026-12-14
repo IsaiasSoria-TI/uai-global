@@ -6,10 +6,10 @@ Nada de esto se probó todavía contra un proyecto real de Supabase o de Vercel.
 
 ## 1. Supabase
 
-1. Cree el proyecto en la región **South America (São Paulo)**, la misma que usa `vercel.json` (`gru1`).
+1. El proyecto está en **us-east-1 (Virginia)**, junto a la región `iad1` de `vercel.json`. Si usa otra región, cambie también esa línea para que la API quede cerca de la base.
 2. En **SQL Editor** ejecute los scripts de producción, en orden: `01_tablas.sql`, `03_diseno_portal.sql`, `05_datos_base.sql`. No ejecute los `*_datos_prueba*`.
 3. En **Storage** confirme que existe el bucket `documentos` y que es **privado**.
-4. Botón **Connect** → **Session pooler** (puerto 5432): de ahí salen `DB_URL` y `DB_USERNAME`. No use el puerto 6543 (Transaction pooler): da errores con Hibernate.
+4. Botón **Connect** → **Session pooler** (puerto 5432): de ahí salen `DB_URL` y `DB_USERNAME`. La conexión directa (`db.….supabase.co`) solo funciona con IPv6. No use el puerto 6543 (Transaction pooler): da errores con Hibernate.
 5. **Project Settings → API Keys**: cree una clave secreta (`sb_secret_…`). También sirve la antigua `service_role`.
 6. Cargue el primer administrador (pendiente de definir con la universidad).
 
@@ -33,7 +33,10 @@ Complete `.env` en su equipo y arranque el backend desde `backend/`. Si arranca,
 | `SUPABASE_SERVICE_KEY` | Clave secreta (*Sensitive*) |
 | `SUPABASE_BUCKET` | `documentos` |
 | `PORT` | `8080`. Obligatoria: sin ella Vercel busca la API en el puerto 80 |
-| `ENABLE_EXPERIMENTAL_COREPACK` | `1`, para usar la versión de pnpm de `package.json` |
+
+No agregue `ENABLE_EXPERIMENTAL_COREPACK`: busca `package.json` en la raíz, no lo encuentra y la instalación falla con `ERR_PNPM_BROKEN_LOCKFILE`. Vercel ya detecta la versión de pnpm de `frontend/package.json`.
+
+En **Settings → Build and Deployment**, *Framework Preset* debe ser **Services** y *Root Directory*, la raíz del repositorio. Con `frontend` como raíz se ignora `vercel.json`.
 
 3. Publique y compruebe:
    - `/login` carga, e iniciar sesión funciona.
@@ -47,7 +50,7 @@ Las *Preview* no arrancan la API sin variables. Si las necesita, use otra base d
 
 - Los servicios con contenedor están en **beta** en Vercel.
 - El plan Hobby es para uso personal y no comercial: confirme con la universidad qué plan corresponde.
-- Tras unos 5 minutos sin uso la API se apaga y la siguiente visita espera el arranque. En local tarda unos 3 s con el caché del contenedor y 8 s sin él; en Vercel puede tardar más.
+- Tras unos 5 minutos sin uso la API se apaga y la siguiente visita espera el arranque. En local tarda unos 8 s; en Vercel puede tardar más. No se usa el caché de arranque de Java (AOT) porque en Vercel impide iniciar la API (`Unexpected exception when loading aot-linked classes`).
 - Vercel corta las peticiones y respuestas de más de 4,5 MB. Por eso los PDF se limitan a 4 MB.
 - El plan gratuito de Supabase permite unas 15 conexiones por el Session pooler. Cada instancia usa hasta `DB_POOL_MAX`.
 - El bloqueo por intentos de inicio de sesión está en memoria: se reinicia cuando la API se apaga y no se comparte entre instancias.
