@@ -8,12 +8,12 @@ import { Component, input, signal } from '@angular/core';
     @if (falta()) {
       <span class="flex items-center justify-center rounded border border-dashed border-current px-2 text-xs opacity-70" [class]="alto()">Logo</span>
     } @else {
-      <img src="img/marca/logo.png" alt="Universidad Autónoma de Ica" class="w-auto object-contain" [class]="alto()" (error)="falta.set(true)" />
+      <img src="img/marca/logo.png" alt="Universidad Autónoma de Ica" class="w-auto rounded-lg bg-white object-contain p-1.5" [class]="alto()" (error)="falta.set(true)" />
     }
   `,
 })
 export class Logo {
   /** Clase de altura de Tailwind. */
-  readonly alto = input('h-9');
+  readonly alto = input('h-11');
   protected readonly falta = signal(false);
 }

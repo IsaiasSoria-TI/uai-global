@@ -9,10 +9,9 @@ import { Logo } from '../logo/logo';
   template: `
     <div class="grid min-h-screen lg:grid-cols-2">
       <section class="degradado-hero hidden flex-col justify-center gap-6 p-12 text-white lg:flex">
-        <app-logo alto="h-20" class="self-start" />
+        <app-logo alto="h-24" class="self-start" />
         <div>
           <p class="text-4xl font-bold">UAI Global</p>
-          <p class="mt-1 text-slate-300">Universidad Autónoma de Ica</p>
         </div>
         <p class="max-w-md text-lg">Movilidad académica nacional e internacional para pregrado y posgrado.</p>
         <ul class="flex flex-col gap-3 text-slate-200">
