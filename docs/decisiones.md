@@ -11,3 +11,11 @@
 
 ## Pendiente de definir
 - Cómo se conectará el portal con la universidad (base de datos directa, API o inicio de sesión único).
+
+## Catálogo y costos (Fases 2 y 3)
+- Montos en soles (PEN); solo se suman costos mensuales en PEN.
+- Las convocatorias COIL son en línea: su presupuesto de viaje es cero.
+- El estado (Abierta, Próxima, Cerrada) se calcula al consultar. Un convenio inactivo se muestra como Cerrada.
+- El listado incluye las cerradas. Los filtros se aplican en el navegador y se reflejan en la URL.
+- Los filtros van en una barra lateral (en celular, en un panel desplegable).
+- Alertas: novedades de los últimos 14 días y cierres en 7 días, de la carrera y nivel del estudiante, y cambios de sus postulaciones. Sin correos.

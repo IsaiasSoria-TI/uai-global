@@ -20,6 +20,7 @@ import pe.edu.uai.global.convenio.Universidad;
 import pe.edu.uai.global.convocatoria.dto.CatalogosResponse;
 import pe.edu.uai.global.convocatoria.dto.ConvocatoriaResponse;
 import pe.edu.uai.global.costo.CostoService;
+import pe.edu.uai.global.costo.dto.DesgloseCostos;
 
 @Service
 @RequiredArgsConstructor
@@ -79,7 +80,16 @@ public class ConvocatoriaService {
                 c.getCarreras().stream().map(Carrera::getNombre).sorted().toList(), c.getNivel(),
                 c.getModalidad(), c.isDobleTitulacion(), c.cicloMinimoEfectivo(), c.getIdiomaRequerido(),
                 c.getRequisitosAcademicos(), c.getRutaConvalidacion(),
-                CostoService.desglose(u, mensuales.getOrDefault(u.getId(), Map.of()), c.getDuracionMeses()));
+                costosDe(c, mensuales.getOrDefault(u.getId(), Map.of())));
+    }
+
+    /** La modalidad COIL es en línea: no genera costos de viaje ni de estadía. */
+    private static DesgloseCostos costosDe(Convocatoria c, Map<String, BigDecimal> mensuales) {
+        if (c.getModalidad() == Modalidad.COIL) {
+            BigDecimal cero = BigDecimal.ZERO;
+            return DesgloseCostos.calcular(cero, cero, cero, cero, cero, cero, c.getDuracionMeses());
+        }
+        return CostoService.desglose(c.getConvenio().getUniversidad(), mensuales, c.getDuracionMeses());
     }
 
     private static List<String> distintos(List<ConvocatoriaResponse> lista,

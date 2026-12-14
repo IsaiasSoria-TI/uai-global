@@ -26,6 +26,29 @@
 
       @if (auth.usuario(); as usuario) {
         <div class="flex items-center gap-2">
+          @if (!esAdmin()) {
+            <button type="button" class="relative cursor-pointer rounded-lg p-2 hover:bg-white/10"
+              [attr.aria-label]="'Alertas, ' + alertas.sinVer() + ' sin ver'" (click)="panel.toggle($event); alertas.marcarVistas()">
+              <i class="pi pi-bell text-lg" aria-hidden="true"></i>
+              @if (alertas.sinVer()) {
+                <span class="absolute -top-0.5 -right-0.5 min-w-5 rounded-full bg-red-600 px-1 text-xs font-bold">{{ alertas.sinVer() }}</span>
+              }
+            </button>
+            <p-popover #panel>
+              <ul class="flex max-h-96 w-72 flex-col gap-2 overflow-y-auto">
+                @for (a of alertas.alertas(); track a.clave) {
+                  <li>
+                    <a [routerLink]="['/estudiante/convocatorias', a.convocatoriaId]" (click)="panel.hide()" class="flex gap-2 rounded-lg p-2 text-sm hover:bg-slate-100">
+                      <i class="pi {{ iconos[a.tipo] }} mt-0.5 text-primary" aria-hidden="true"></i>
+                      <span>{{ a.mensaje }}</span>
+                    </a>
+                  </li>
+                } @empty {
+                  <li class="p-2 text-sm text-slate-500">No tiene alertas por ahora.</li>
+                }
+              </ul>
+            </p-popover>
+          }
           <span class="hidden text-sm sm:inline">{{ usuario.nombres }} {{ usuario.apellidos }}</span>
           <p-button label="Salir" icon="pi pi-sign-out" severity="secondary" size="small" (onClick)="auth.logout()" />
         </div>
